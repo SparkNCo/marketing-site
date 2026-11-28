@@ -1,13 +1,12 @@
 ---
 // Meta Pixel base code, in every layout's <head> so PageView fires on every
-// page. Two pixels: the site's original one and the assessment campaign's
-// (Leads objective). Events like Lead go to both; /assessment fires Lead
+// page. Assessment campaign pixel (Leads objective). /assessment fires Lead
 // when the initial form is done (see technical-review/AssessmentFlow.tsx).
-const PIXEL_IDS = ["1416419010229959", "1223904389851488"];
+const PIXEL_ID = "1223904389851488";
 ---
 
 <!-- Meta Pixel Code -->
-<script is:inline define:vars={{ PIXEL_IDS }}>
+<script is:inline define:vars={{ PIXEL_ID }}>
   !(function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
     n = f.fbq = function () {
@@ -24,16 +23,10 @@ const PIXEL_IDS = ["1416419010229959", "1223904389851488"];
     s = b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t, s);
   })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-  PIXEL_IDS.forEach(function (id) {
-    fbq("init", id);
-  });
+  fbq("init", PIXEL_ID);
   fbq("track", "PageView");
 </script>
 <noscript>
-  {
-    PIXEL_IDS.map((id) => (
-      <img height="1" width="1" style="display:none" src={`https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1`} alt="" />
-    ))
-  }
+  <img height="1" width="1" style="display:none" src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`} alt="" />
 </noscript>
 <!-- End Meta Pixel Code -->
