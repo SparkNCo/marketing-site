@@ -1,4 +1,4 @@
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 
 export async function patchIgPost(blogId: string, updates: Record<string, any>) {
   const res = await fetch(
@@ -7,6 +7,7 @@ export async function patchIgPost(blogId: string, updates: Record<string, any>) 
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
+        ...supabaseFunctionsAuthHeaders(),
       },
       body: JSON.stringify(updates),
     }

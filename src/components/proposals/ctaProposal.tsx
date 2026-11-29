@@ -1,11 +1,10 @@
 "use client";
 
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import { useState } from "react";
-import { Card } from "../ui/card";
 import { SignatureModal } from "./SignatureModal";
 import { CheckCircle, Phone } from "lucide-react";
-import ProposalButton from "../ui/ProposalButton";
+import { backButtonClass, continueButtonClass } from "../landing/components/NextFormButton";
 
 export default function CtaProposal({
   proposalId,
@@ -26,6 +25,7 @@ export default function CtaProposal({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...supabaseFunctionsAuthHeaders(),
         },
         body: JSON.stringify({
           proposalId,
@@ -58,49 +58,38 @@ export default function CtaProposal({
   };
 
   return (
-    <div className="bg-foreground p-4 ">
-      <section className="mb-16 ">
-        <Card
-          className="p-0 bg-background text-foreground border-none p-4 rounded-xl "
-          rounded={false}
-        >
-          {/* Header */}
-          <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold">Build</h2>
-          </div>
-
-          {/* Description */}
-          <p className="mb-6 max-w-2xl">
-            Launch your new business or product line with Spark & Co's fully
-            managed software delivery system.
+    <div className="mt-10">
+      <section className="space-y-6 border-2 border-primary/60 p-6 md:p-8">
+        <header className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.2em] text-primary">Next step</p>
+          <h2 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+            Ready to build
+          </h2>
+          <p className="text-body text-foreground/85">
+            Launch your product with Spark & Co&apos;s fully managed software delivery.
           </p>
+        </header>
 
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 w-full">
-            <ProposalButton
-              icon={<CheckCircle className="w-5 h-5" />}
-              disabled={isSigning}
-              onClick={() => {
-                if (!isSigned && !signature_url) {
-                  setOpen(true);
-                }
-              }}
-              variant="primary"
-            >
-              {isSigned || signature_url
-                ? "Proposal Accepted"
-                : "Accept Proposal"}
-            </ProposalButton>
+        <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center">
+          <button
+            type="button"
+            disabled={isSigning}
+            onClick={() => {
+              if (!isSigned && !signature_url) {
+                setOpen(true);
+              }
+            }}
+            className={continueButtonClass}
+          >
+            <CheckCircle className="size-5" />
+            {isSigned || signature_url ? "Proposal accepted" : "Accept proposal"}
+          </button>
 
-            <ProposalButton
-              icon={<Phone className="w-5 h-5" />}
-              onClick={onScheduleCall}
-              variant="secondary"
-            >
-              Request a Call
-            </ProposalButton>
-          </div>
-        </Card>
+          <button type="button" onClick={onScheduleCall} className={backButtonClass}>
+            <Phone className="mr-2 inline size-5" />
+            Request a call
+          </button>
+        </div>
       </section>
 
       <SignatureModal

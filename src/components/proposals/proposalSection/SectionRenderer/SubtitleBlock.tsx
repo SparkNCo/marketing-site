@@ -59,7 +59,7 @@ export default function SubtitleBlock({
 
   if (!isEditing) {
     return (
-      <h3 className="text-base font-semibold text-background">{content}</h3>
+      <h3 className="text-body font-semibold text-foreground">{content}</h3>
     );
   }
 

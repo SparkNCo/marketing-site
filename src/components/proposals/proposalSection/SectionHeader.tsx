@@ -36,10 +36,10 @@ export default function SectionHeader({
     <button
       type="button"
       onClick={toggleOpen}
-      className="flex w-full items-center justify-between cursor-pointer text-background bg-card p-4"
+      className="flex w-full cursor-pointer items-center justify-between bg-background p-4 text-left text-foreground"
     >
       <div className="flex items-center gap-3">
-        <h2 className="text-heading2 font-bold text-background">{title}</h2>
+        <h2 className="text-body font-semibold text-foreground">{title}</h2>
       </div>
 
       <div className="flex flex-row gap-6 text-foreground ">
@@ -62,9 +62,9 @@ export default function SectionHeader({
           </Button>
         )}
         {isOpen ? (
-          <ChevronRight className="h-6 w-6 text-background" />
+          <ChevronRight className="h-6 w-6 text-foreground" />
         ) : (
-          <ChevronDown className="h-6 w-6 text-background" />
+          <ChevronDown className="h-6 w-6 text-foreground" />
         )}
       </div>
     </button>

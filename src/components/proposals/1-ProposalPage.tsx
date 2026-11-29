@@ -1,13 +1,12 @@
 "use client";
 
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import { useState, useRef } from "react";
 import CtaProposal from "./ctaProposal";
 import { DraftPlate } from "./DraftPlate";
 import ProposalSection from "./proposalSection/ProposalSection";
 import ProposalDrawer from "./ProposalDrawer";
 import ProposalSidebar from "./ProposalSidebar";
-import Footer from "../Footer";
 import DiscoveryForm from "../DiscoveryForm";
 
 function buildSectionsFromProposal(p: any) {
@@ -114,7 +113,7 @@ export default function ProposalPage({
     try {
       await fetch(supabaseFunctionsUrl("proposals"), {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
         body: JSON.stringify({
           passcode: proposal.passcode,
           updates,
@@ -206,7 +205,7 @@ export default function ProposalPage({
           className="bg-background 
 "
         >
-          <div className="mx-auto w-full max-w-4xl px-4 pb-12 pt-2 lg:pt-6 ">
+          <div className="mx-auto w-full max-w-3xl px-6 pb-24 pt-4">
             {/* Toggle */}
 
             {showFeatures && proposal?.stage !== "for-review" ? (
@@ -217,7 +216,7 @@ export default function ProposalPage({
                     onChange={(v) => setShowFeatures(v === "features")}
                     bgColor="bg-background"
                     textColor="text-foreground"
-                    rounded="rounded-t-xl"
+                    rounded="rounded-none"
                     options={[
                       {
                         value: "proposal",
@@ -251,7 +250,7 @@ export default function ProposalPage({
                     onChange={(v) => setShowFeatures(v === "features")}
                     bgColor="bg-background"
                     textColor="text-foreground"
-                    rounded="rounded-t-xl"
+                    rounded="rounded-none"
                     options={[
                       {
                         value: "proposal",
@@ -297,7 +296,7 @@ export default function ProposalPage({
                     value={localProposal.stage}
                     onChange={setStage}
                     bgColor="bg-primary"
-                    rounded="rounded-b-xl"
+                    rounded="rounded-none"
                     options={[
                       {
                         value: "draft",
@@ -315,7 +314,6 @@ export default function ProposalPage({
               </>
             )}
           </div>
-          <Footer mode="relative" />
         </div>
       </div>
     </div>

@@ -15,12 +15,14 @@ type AvailabilityDayMap = Record<string, Slot[]>;
 
 type CalendlyBookingProps = Readonly<{
   onSubmit: (data: CalendarSubmitData) => void;
+  onBack?: () => void;
   submitting: boolean;
   availability: AvailabilityDayMap;
 }>;
 
 export default function CalendlyBooking({
   onSubmit,
+  onBack,
   submitting,
   availability,
 }: CalendlyBookingProps) {
@@ -92,15 +94,27 @@ export default function CalendlyBooking({
 
   const canSubmit = Boolean(selectedDate && selectedSlot);
 
+  const choiceClass = (selected: boolean) =>
+    [
+      "border-2 px-4 py-3 text-smalltext font-body transition-colors",
+      selected
+        ? "border-primary bg-primary font-semibold text-black"
+        : "border-foreground/30 text-foreground hover:border-primary hover:text-primary",
+    ].join(" ");
+
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-10 text-foreground">
-      <h2 className="mb-4 text-heading2 ">
-        Schedule a Discovery Call
-      </h2>
+    <div className="space-y-10 text-foreground">
+      <header className="space-y-3">
+        <p className="text-sm uppercase tracking-[0.2em] text-primary">Discovery call</p>
+        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+          Schedule a discovery call
+        </h1>
+        <p className="text-body text-foreground/85">Pick a day and time that works for you.</p>
+      </header>
 
       {/* STEP 1 - SELECT DAY */}
       <section>
-        <h2 className="text-body font-semibold mb-4">Select a day</h2>
+        <h2 className="mb-4 text-body font-semibold text-foreground">Select a day</h2>
 
         {/* DESKTOP (unchanged layout) */}
         <div className="hidden md:flex items-center gap-3">
@@ -108,6 +122,7 @@ export default function CalendlyBooking({
             variant="outline"
             size="icon"
             disabled={dayOffset <= 1 || loadingTimes}
+            className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
             onClick={() => {
               const newOffset = Math.max(1, dayOffset - 5);
               setDayOffset(newOffset);
@@ -125,12 +140,7 @@ export default function CalendlyBooking({
                 <button
                   key={key}
                   onClick={() => setSelectedDate(key)}
-                  className={`p-3 rounded-xl border-2 transition
-                    ${
-                      selectedDate === key
-                        ? "bg-primary text-background border-primary"
-                        : "border-muted"
-                    }`}
+                  className={choiceClass(selectedDate === key)}
                 >
                   <div className="font-semibold">
                     {day.toLocaleDateString(undefined, {
@@ -147,6 +157,7 @@ export default function CalendlyBooking({
             variant="outline"
             size="icon"
             disabled={loadingTimes}
+            className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
             onClick={() => {
               const newOffset = dayOffset + 5;
               setDayOffset(newOffset);
@@ -167,12 +178,7 @@ export default function CalendlyBooking({
                 <button
                   key={key}
                   onClick={() => setSelectedDate(key)}
-                  className={`p-3 rounded-xl border-2 transition
-                    ${
-                      selectedDate === key
-                        ? "bg-primary text-background border-primary"
-                        : "border-muted"
-                    }`}
+                  className={choiceClass(selectedDate === key)}
                 >
                   <div className="font-semibold">
                     {day.toLocaleDateString(undefined, {
@@ -190,6 +196,7 @@ export default function CalendlyBooking({
               variant="outline"
               size="icon"
               disabled={dayOffset <= 1 || loadingTimes}
+              className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
               onClick={() => {
                 const newOffset = Math.max(1, dayOffset - 6);
                 setDayOffset(newOffset);
@@ -203,6 +210,7 @@ export default function CalendlyBooking({
               variant="outline"
               size="icon"
               disabled={loadingTimes}
+              className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
               onClick={() => {
                 const newOffset = dayOffset + 6;
                 setDayOffset(newOffset);
@@ -218,7 +226,7 @@ export default function CalendlyBooking({
       {/* TIMES */}
       {availableSlots && selectedDate && (
         <section>
-          <h2 className="text-body font-semibold mb-4">Available times</h2>
+          <h2 className="mb-4 text-body font-semibold text-foreground">Available times</h2>
 
           {slots.length ? (
             <>
@@ -227,12 +235,7 @@ export default function CalendlyBooking({
                   <button
                     key={slot.start}
                     onClick={() => setSelectedSlot(slot)}
-                    className={`p-3 rounded-xl border-2 transition
-                ${
-                  selectedSlot?.start === slot.start
-                    ? "bg-primary text-background border-primary"
-                    : "border-muted"
-                }`}
+                    className={choiceClass(selectedSlot?.start === slot.start)}
                   >
                     {new Date(slot.start).toLocaleTimeString([], {
                       hour: "2-digit",
@@ -265,14 +268,15 @@ export default function CalendlyBooking({
 
       {!selectedDate && (
         <section>
-          <h2 className="text-heading2 font-semibold mb-4">Available times</h2>
-          <div className="flex items-center justify-center h-32 rounded-xl text-body">
+          <h2 className="mb-4 text-body font-semibold text-foreground">Available times</h2>
+          <div className="flex h-32 items-center justify-center border-2 border-foreground/20 text-smalltext text-foreground/70">
             Select a date to see available time slots
           </div>
         </section>
       )}
 
       <NextButton
+        onBack={onBack}
         onClick={() =>
           onSubmit({
             selectedDate: selectedDate!,
@@ -284,14 +288,7 @@ export default function CalendlyBooking({
         }
         disabled={!canSubmit}
         loading={submitting}
-        text="Confirm meeting"
-        wrapperClassName="bg-transparent"
-        buttonClassName="
-    w-full
-    h-14 sm:h-16 lg:h-10
-    bg-foreground text-background
-    hover:bg-foreground active:bg-foreground 
-  "
+        text="Confirm Meeting"
       />
       {error && <p className="text-red-500">{error}</p>}
     </div>

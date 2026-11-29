@@ -8,28 +8,60 @@ import { AnimatePresence, motion } from "framer-motion";
 import IndexShell from "./IndexShell";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../lib/tanStack";
+import { FORM_PAGE_COUNT, parseFormPage } from "../components/utils/formPage";
 
 type Props = {
   user?: { email: string };
   location: string;
+  initialPage?: number;
 };
 
 type TransitionType = "slide" | "fade";
 
-export default function LandingShell({ user, location }: Props) {
-  const [mode, setMode] = React.useState<"index" | "form">("index");
+function readPageFromLocation() {
+  return parseFormPage(new URLSearchParams(window.location.search).get("page"));
+}
+
+function writePage(page: number) {
+  const url = new URL(window.location.href);
+  if (page < 1) url.searchParams.delete("page");
+  else url.searchParams.set("page", String(page));
+
+  const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+  const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (nextUrl === currentUrl) return;
+
+  window.history.pushState({ page }, "", nextUrl);
+}
+
+export default function LandingShell({ user, initialPage = 0 }: Props) {
+  const [page, setPage] = React.useState(() =>
+    initialPage < 1 ? 0 : Math.min(initialPage, FORM_PAGE_COUNT),
+  );
   const [transitionType, setTransitionType] =
     React.useState<TransitionType>("slide");
+  const mode = page >= 1 ? "form" : "index";
 
-  // 👉 functions passed DOWN
+  React.useEffect(() => {
+    const onPopState = () => setPage(readPageFromLocation());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigateToPage = (next: number) => {
+    const clamped = next < 1 ? 0 : Math.min(Math.floor(next), FORM_PAGE_COUNT);
+    setPage(clamped);
+    writePage(clamped);
+  };
+
   const goToFormSlide = () => {
     setTransitionType("slide");
-    setMode("form");
+    navigateToPage(1);
   };
 
   const goToFormFade = () => {
     setTransitionType("fade");
-    setMode("form");
+    navigateToPage(1);
   };
 
   const variants = {
@@ -96,7 +128,7 @@ export default function LandingShell({ user, location }: Props) {
                     : { duration: 0.4, ease: "easeInOut" }
                 }
               >
-                <IndexShell />
+                <IndexShell page={page} onPageChange={navigateToPage} />
               </motion.div>
             )}
           </AnimatePresence>

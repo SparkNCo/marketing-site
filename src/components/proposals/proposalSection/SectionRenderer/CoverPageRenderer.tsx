@@ -9,23 +9,23 @@ export default function CoverPageRenderer({ data, setData, isEditing }: any) {
   };
 
   return (
-    <div className="bg-background ">
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 divide-x divide-foreground/10">
+    <div className="border-2 border-foreground/20">
+      <div className="grid grid-cols-2 divide-x divide-y divide-foreground/20 lg:grid-cols-4">
         {entries.map(([key, value]: any) => {
           return (
-            <div key={key} className="flex flex-col gap-2 p-8 bg-card">
-              <div className="fontSize-smalltext font-bold text-background opacity-60">
+            <div key={key} className="flex flex-col gap-2 bg-background p-6">
+              <div className="text-sm uppercase tracking-[0.2em] text-primary">
                 {key}
               </div>
 
               {isEditing ? (
                 <input
-                  className="bg-transparent border-none outline-none font-semibold text-body text-blue"
+                  className="border-none bg-transparent text-body font-semibold text-foreground outline-none"
                   value={value || ""}
                   onChange={(e) => updateField(key, e.target.value)}
                 />
               ) : (
-                <span className="font-heading2 font-bold text-body">
+                <span className="text-body font-semibold text-foreground">
                   {value}
                 </span>
               )}

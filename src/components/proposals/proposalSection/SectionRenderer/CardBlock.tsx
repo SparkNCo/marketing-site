@@ -39,14 +39,14 @@ export default function CardBlock({
     };
 
     return (
-      <div className="border rounded-xl p-6 bg-muted/30 space-y-3">
+      <div className="border-2 border-foreground/20 p-6 space-y-3">
         {!isEditing ? (
           <p className="italic text-sm leading-relaxed">"{ref.quote}"</p>
         ) : (
           <textarea
             value={ref.quote}
             onChange={(e) => updateRef("quote", e.target.value)}
-            className="w-full border rounded-md px-2 py-1 text-sm"
+            className="w-full border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm"
           />
         )}
 
@@ -63,19 +63,19 @@ export default function CardBlock({
               <input
                 value={ref.author}
                 onChange={(e) => updateRef("author", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
 
               <input
                 value={ref.position}
                 onChange={(e) => updateRef("position", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
 
               <input
                 value={ref.company}
                 onChange={(e) => updateRef("company", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
             </>
           )}
@@ -88,14 +88,14 @@ export default function CardBlock({
 
   if (subtype === "Cases") {
     return (
-      <div className="border rounded-xl p-6 bg-muted/30 space-y-3">
+      <div className="border-2 border-foreground/20 p-6 space-y-3">
         {!isEditing ? (
           title && <h3 className="font-semibold">{title}</h3>
         ) : (
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-md px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -117,7 +117,7 @@ export default function CardBlock({
                       );
                       updateContent(newItems);
                     }}
-                    className="border rounded-md px-2 py-1 text-sm"
+                    className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm"
                   />
 
                   <textarea
@@ -128,7 +128,7 @@ export default function CardBlock({
                       );
                       updateContent(newItems);
                     }}
-                    className="border rounded-md px-2 py-1 text-sm"
+                    className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm"
                   />
                 </div>
               )}
@@ -149,14 +149,14 @@ export default function CardBlock({
     };
 
     return (
-      <div className="border rounded-xl p-6 bg-muted/30 space-y-3">
+      <div className="border-2 border-foreground/20 p-6 space-y-3">
         {!isEditing ? (
           <h3 className="font-semibold">{title}</h3>
         ) : (
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-md px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -169,7 +169,7 @@ export default function CardBlock({
               <input
                 value={tech.Purpose}
                 onChange={(e) => updateTech("Purpose", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -182,7 +182,7 @@ export default function CardBlock({
               <input
                 value={tech.Motive}
                 onChange={(e) => updateTech("Motive", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -201,14 +201,14 @@ export default function CardBlock({
     };
 
     return (
-      <div className="border rounded-xl p-6 bg-muted/30 space-y-3">
+      <div className="border-2 border-foreground/20 p-6 space-y-3">
         {!isEditing ? (
           <h3 className="font-semibold">{title}</h3>
         ) : (
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-md px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -221,7 +221,7 @@ export default function CardBlock({
               <input
                 value={member.Purpose}
                 onChange={(e) => updateMember("Purpose", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -234,7 +234,7 @@ export default function CardBlock({
               <input
                 value={member.Motive}
                 onChange={(e) => updateMember("Motive", e.target.value)}
-                className="border rounded-md px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -247,14 +247,14 @@ export default function CardBlock({
 
   if (subtype === "timeline") {
     return (
-      <div className="border rounded-xl p-6 bg-muted/30 space-y-3">
+      <div className="border-2 border-foreground/20 p-6 space-y-3">
         {!isEditing ? (
           <h3 className="font-semibold">{title}</h3>
         ) : (
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-md px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -266,7 +266,7 @@ export default function CardBlock({
             onChange={(e) =>
               updateContent({ ...content, text: e.target.value })
             }
-            className="w-full border rounded-md px-2 py-1 text-sm"
+            className="w-full border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm"
           />
         )}
       </div>
@@ -277,14 +277,14 @@ export default function CardBlock({
 
   if (subtype === "Deliverable") {
     return (
-      <div className="border rounded-xl p-6 bg-muted/30 space-y-3">
+      <div className="border-2 border-foreground/20 p-6 space-y-3">
         {!isEditing ? (
           <h3 className="font-semibold">{title}</h3>
         ) : (
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-md px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -296,7 +296,7 @@ export default function CardBlock({
             onChange={(e) =>
               updateContent({ ...content, text: e.target.value })
             }
-            className="w-full border rounded-md px-2 py-1 text-sm"
+            className="w-full border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm"
           />
         )}
 
@@ -314,7 +314,7 @@ export default function CardBlock({
                   acceptanceCriteria: e.target.value,
                 })
               }
-              className="w-full border rounded-md px-2 py-1 text-sm"
+              className="w-full border rounded-none bg-secondary text-[#0d0d0e] px-2 py-1 text-sm"
             />
           )}
         </div>

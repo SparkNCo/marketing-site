@@ -1,9 +1,14 @@
 "use client";
 
-import { Button } from "../../ui/button";
+export const backButtonClass =
+  "border-2 border-foreground px-6 py-3 text-smalltext font-semibold text-foreground transition-colors hover:border-primary hover:text-primary";
+
+export const continueButtonClass =
+  "inline-flex items-center gap-2 bg-primary px-6 py-3 text-smalltext font-bold text-black transition-opacity hover:opacity-90 disabled:opacity-50";
 
 type NextButtonProps = {
   onClick: () => void;
+  onBack?: () => void;
   disabled?: boolean;
   loading?: boolean;
   wrapperClassName?: string;
@@ -13,46 +18,35 @@ type NextButtonProps = {
 
 export function NextButton({
   onClick,
+  onBack,
   disabled,
   loading,
   wrapperClassName = "",
   buttonClassName = "",
-  text = "Next",
+  text = "Continue",
 }: Readonly<NextButtonProps>) {
   return (
-    <div
-      className={`
-        mt-10 sm:mt-12 flex flex-col gap-6 font-body  
-        lg:flex-row lg:justify-center w-full  
-        ${wrapperClassName}
-      `}
-    >
-      <Button
-        size="lg"
+    <div className={`flex w-full items-center gap-4 ${wrapperClassName}`}>
+      {onBack && (
+        <button type="button" onClick={onBack} className={backButtonClass}>
+          Back
+        </button>
+      )}
+      <button
+        type="button"
         onClick={onClick}
         disabled={disabled || loading}
-        className={`
-          mx-auto font-bold py-5 sm:py-6
-          flex items-center justify-center gap-2
-          text-[24px] md:text-[20px]
-          bg-transparent
-          hover:bg-transparent
-          active:scale-100
-          hover:scale-100
-          transition-none
-
-          ${buttonClassName}
-        `}
+        className={`${continueButtonClass} ml-auto ${buttonClassName}`}
       >
         {loading ? (
           <>
-            <span className="animate-spin h-5 w-5 border-2 border-current border-t-transparent rounded-full" />
+            <span className="size-4 animate-spin border-2 border-current border-t-transparent" />
             <span>Loading...</span>
           </>
         ) : (
           text
         )}
-      </Button>
+      </button>
     </div>
   );
 }

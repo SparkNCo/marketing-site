@@ -42,11 +42,12 @@ const Card = ({
     onClick={onCardClick}
     animate={{ width: "100%" }}
     className={`
-      w-full lg:w-auto
-      rounded-md shadow-md cursor-pointer overflow-hidden
-      transition-colors duration-300 p-6
-      ${isSelected ? "bg-white text-black" : "bg-black text-white"}
-      ${isSelected ? "" : "opacity-90 hover:opacity-100"}
+      w-full cursor-pointer overflow-hidden border-2 p-6 text-left transition-colors
+      ${
+        isSelected
+          ? "border-primary bg-primary text-black"
+          : "border-foreground/30 bg-transparent text-foreground hover:border-primary hover:text-primary"
+      }
     `}
     whileTap={{ scale: 0.97 }}
   >
@@ -61,7 +62,7 @@ const Card = ({
           }`}
           transition={spring}
         />
-        <h2 className="text-xl font-bold">{title}</h2>
+        <h2 className="text-body font-semibold">{title}</h2>
       </div>
     </div>
 
@@ -73,7 +74,7 @@ const Card = ({
           initial="initial"
           animate="animate"
           exit="exit"
-          className="leading-relaxed mt-2"
+          className="mt-2 text-smalltext leading-relaxed"
         >
           Launch your new business or product line with Spark & Co's fully
           managed software delivery system.
@@ -105,8 +106,8 @@ export default function BuildScaleToggle({
     <div
       className={`
         flex flex-col lg:flex-row
-        gap-6
-        items-stretch lg:items-start
+        gap-3
+        items-stretch
         w-full
         ${centerExpanded ? "justify-center" : "justify-start"}
       `}
@@ -114,7 +115,7 @@ export default function BuildScaleToggle({
       {cardsOrder.map((type) => (
         <div
           key={type}
-          className="w-full lg:w-[480px] flex justify-center"
+          className="w-full"
         >
           <Card
             type={type}

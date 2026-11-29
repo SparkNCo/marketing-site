@@ -7,7 +7,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import type { Proposal } from "../proposals/Proposal";
 import { SortableFeatureCard, type Feature } from "./SortableFeatureCard";
 import type { DiscoveryFormState } from "../discorveryForm/DiscoveryFormProps";
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import { generateUUID } from "./features-collection";
 
 type FeaturesCollectionProps = Readonly<{
@@ -35,6 +35,7 @@ export function FeaturesCollectionMobile({
     queryFn: async () => {
       const response = await fetch(
         `${supabaseFunctionsUrl("features")}?submission_id=${encodeURIComponent(submissionId)}`,
+        { headers: supabaseFunctionsAuthHeaders() },
       );
       if (!response.ok) throw new Error("Failed to load features");
       return response.json();
@@ -57,7 +58,7 @@ export function FeaturesCollectionMobile({
         supabaseFunctionsUrl("features"),
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
           body: JSON.stringify({
             submission_id: submissionId,
             features,

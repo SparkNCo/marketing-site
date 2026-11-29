@@ -8,6 +8,8 @@ export interface FormData {
   email: string;
   companyName: string;
   industry: string;
+  role: string;
+  stage: string;
   monthlybudget: {
     min: number;
     max: number;
@@ -47,6 +49,8 @@ export type CalendarSubmitData = {
 export interface FormIslandProps {
   initialStep: FormStage;
   submissionId: string;
+  page?: number;
+  onPageChange?: (page: number) => void;
 }
 
 export interface LandingIslandProps {

@@ -43,7 +43,7 @@ export default function ProposalSidebar({
                 type="button"
                 onClick={() => onSelect(key)}
                 className="
-                  w-full rounded-md px-2 py-2 text-left text-smalltext text-foreground/80
+                  w-full px-2 py-2 text-left text-smalltext text-foreground/80
                   transition-colors hover:bg-foreground/5 hover:text-primary
                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
                 "

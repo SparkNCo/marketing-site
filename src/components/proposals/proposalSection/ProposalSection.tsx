@@ -47,7 +47,7 @@ export default function ProposalSection({
 
   if (title === "Cover Page") {
     return (
-      <section className="  ">
+      <section className="mb-6">
         <CoverPageRenderer
           data={localData}
           setData={setLocalData}
@@ -58,7 +58,7 @@ export default function ProposalSection({
   }
 
   return (
-    <section className="  bg-card ">
+    <section className="mb-3 border-2 border-foreground/20">
       <SectionHeader
         title={title}
         isOpen={isOpen}

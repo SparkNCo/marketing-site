@@ -82,7 +82,7 @@ const WelcomeProposalTemplate = ({
                 href={schedulingUrl}
                 className="bg-black text-white px-4 py-2 rounded no-underline text-[14px]"
               >
-                Confirm meeting time
+                Confirm Meeting Time
               </Link>
             </Section>
 

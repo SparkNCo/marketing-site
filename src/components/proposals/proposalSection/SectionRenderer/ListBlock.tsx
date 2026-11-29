@@ -80,19 +80,19 @@ export default function ListBlock({
 
   if (subtype === "titled") {
     return (
-      <div className="space-y-5 text-background">
+      <div className="space-y-5 text-foreground">
         {title && <h3 className="font-semibold text-lg">{title}</h3>}
 
         <div className="space-y-4">
           {(items as TitledItem[]).map((item, i) => (
             <div key={item.title} className="space-y-2">
               {isEditing ? (
-                <div className="flex flex-col gap-2 border p-2 rounded-md">
+                <div className="flex flex-col gap-2 border p-2 rounded-none">
                   <div className="flex justify-between items-start gap-2">
                     <input
                       value={item.title}
                       onChange={(e) => handleChange(e.target.value, i, "title")}
-                      className="border rounded-md px-2 py-1 text-sm w-full"
+                      className="border rounded-none px-2 py-1 text-sm w-full"
                     />
 
                     <button
@@ -108,13 +108,13 @@ export default function ListBlock({
                   <textarea
                     value={item.content}
                     onChange={(e) => handleChange(e.target.value, i, "content")}
-                    className="border rounded-md px-2 py-1 text-sm"
+                    className="border rounded-none px-2 py-1 text-sm"
                   />
                 </div>
               ) : (
                 <>
                   <h4 className="font-semibold">{item.title}</h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-smalltext text-foreground/70">
                     {item.content}
                   </p>
                 </>
@@ -139,7 +139,7 @@ export default function ListBlock({
 
   if (subtype === "checked") {
     return (
-      <div className="space-y-4 text-background">
+      <div className="space-y-4 text-foreground">
         {title && <h3 className="font-semibold text-lg">{title}</h3>}
 
         <div className="space-y-3">
@@ -152,7 +152,7 @@ export default function ListBlock({
                   <input
                     value={item}
                     onChange={(e) => handleChange(e.target.value, i)}
-                    className="w-full border rounded-md px-2 py-1 text-sm"
+                    className="w-full border rounded-none px-2 py-1 text-sm"
                   />
 
                   <button
@@ -207,7 +207,7 @@ export default function ListBlock({
                 <input
                   value={item}
                   onChange={(e) => handleChange(e.target.value, i)}
-                  className="w-full border rounded-md px-2 py-1 text-sm"
+                  className="w-full border rounded-none px-2 py-1 text-sm"
                 />
 
                 <button

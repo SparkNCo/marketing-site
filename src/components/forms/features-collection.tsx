@@ -1,5 +1,5 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
-import { Button } from "../../components/ui/button";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { backButtonClass, continueButtonClass } from "../landing/components/NextFormButton";
 import { Plus, Loader2 } from "lucide-react";
 import {
   DndContext,
@@ -22,10 +22,37 @@ import { toast } from "react-hot-toast";
 import type { Proposal } from "../proposals/Proposal";
 import { SortableFeatureCard, type Feature } from "./SortableFeatureCard";
 import type { DiscoveryFormState } from "../discorveryForm/DiscoveryFormProps";
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 
 export const inputBaseClass =
   "mt-3 h-16 lg:h-10 text-body lg:text-body placeholder:text-3xl lg:placeholder:text-sm placeholder:text-body bg-secondary text-body focus:ring-2 focus:ring-primary selection:bg-primary selection:text-body";
+
+type SavedFeature = {
+  id: string;
+  feature_name?: string | null;
+  description?: string | null;
+  purpose?: string | null;
+  integration_text?: string | null;
+  tech_constraints?: string | null;
+};
+
+type SuggestedFeature = {
+  title?: string;
+  description?: string;
+};
+
+function mapSavedFeature(raw: SavedFeature, index: number): Feature {
+  return {
+    id: raw.id,
+    title: raw.feature_name ?? "",
+    feature_name: raw.feature_name ?? undefined,
+    purpose: raw.purpose ?? "",
+    description: raw.description ?? "",
+    integrations: raw.integration_text ?? "",
+    tech_constraints: raw.tech_constraints ?? "",
+    sort_order: index,
+  };
+}
 
 export function generateUUID() {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replaceAll(/[xy]/g, function (c) {
@@ -54,6 +81,13 @@ export function FeaturesCollection({
   readOnly = false,
 }: FeaturesCollectionProps) {
   const [features, setFeatures] = useState<Feature[]>(initialFeatures ?? []);
+  const [savedIds, setSavedIds] = useState<Set<string>>(
+    () => new Set((initialFeatures ?? []).map((feature) => feature.id)),
+  );
+  const [suggesting, setSuggesting] = useState(false);
+  const discoveryRef = useRef(discoveryState);
+  discoveryRef.current = discoveryState;
+  const suggestionRequested = useRef(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -72,15 +106,76 @@ export function FeaturesCollection({
       const response = await fetch(
         //`http://127.0.0.1:54321/functions/v1/features/?submission_id=${submissionId}`,
         `${supabaseFunctionsUrl("features")}?submission_id=${encodeURIComponent(submissionId)}`,
+        { headers: supabaseFunctionsAuthHeaders() },
       );
 
       if (!response.ok) {
         throw new Error("Failed to load features");
       }
 
-      return response.json();
+      return response.json() as Promise<SavedFeature[]>;
     },
   });
+
+  useEffect(() => {
+    if (!featuresQuery.isSuccess) return;
+    const rows = Array.isArray(featuresQuery.data) ? featuresQuery.data : [];
+    if (rows.length > 0) {
+      const mapped = rows.map(mapSavedFeature);
+      setFeatures(mapped);
+      setSavedIds(new Set(mapped.map((feature) => feature.id)));
+      return;
+    }
+    if (readOnly || (initialFeatures?.length ?? 0) > 0 || suggestionRequested.current) return;
+
+    const draft = discoveryRef.current;
+    let cancelled = false;
+    let finished = false;
+    suggestionRequested.current = true;
+    setSuggesting(true);
+    fetch(supabaseFunctionsUrl("feature-suggestions"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
+      body: JSON.stringify({
+        description: draft?.description ?? "",
+        estimateTime_min: Number(draft?.estimateTime_min ?? 0),
+        estimateTime_max: Number(draft?.estimateTime_max ?? 0),
+        budget_min: Number(draft?.budget_min ?? 0),
+        budget_max: Number(draft?.budget_max ?? 0),
+      }),
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Failed to draft features");
+        return response.json() as Promise<{ features?: SuggestedFeature[] }>;
+      })
+      .then((json) => {
+        if (cancelled) return;
+        const drafted = (json.features ?? []).slice(0, 3).map((item, index) => ({
+          id: generateUUID(),
+          title: item.title ?? "",
+          description: item.description ?? "",
+          purpose: "",
+          integrations: "",
+          tech_constraints: "",
+          sort_order: index,
+        }));
+        setFeatures(drafted);
+        setSavedIds(new Set());
+      })
+      .catch((error) => {
+        console.error(error);
+        if (!cancelled) toast.error("Could not draft starting features");
+      })
+      .finally(() => {
+        finished = true;
+        if (!cancelled) setSuggesting(false);
+      });
+
+    return () => {
+      cancelled = true;
+      if (!finished) suggestionRequested.current = false;
+    };
+  }, [featuresQuery.isSuccess, featuresQuery.data, initialFeatures, readOnly]);
 
   /* --------------------------------
    * Save features
@@ -91,7 +186,7 @@ export function FeaturesCollection({
         supabaseFunctionsUrl("features"),
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
           body: JSON.stringify({
             submission_id: submissionId,
             features,
@@ -138,7 +233,7 @@ export function FeaturesCollection({
     mutationFn: async (id: string) => {
       const response = await fetch(
         `${supabaseFunctionsUrl("features")}?id=${encodeURIComponent(id)}`,
-        { method: "DELETE" },
+        { method: "DELETE", headers: supabaseFunctionsAuthHeaders() },
       );
 
       if (!response.ok) {
@@ -180,7 +275,7 @@ export function FeaturesCollection({
     const reordered = filtered.map((f, idx) => ({ ...f, sort_order: idx }));
     setFeatures(reordered);
 
-    deleteFeatureMutation.mutate(id);
+    if (savedIds.has(id)) deleteFeatureMutation.mutate(id);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -203,12 +298,13 @@ export function FeaturesCollection({
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-0 sm:px-6 lg:px-0  mt-0  space-y-6 font-body ">
-      <div className="text-center md:px-2">
-        <p className="text-heading2 font-title font-bold leading-snug text-secondary">
-          Add features you are interested in implementing in your project
-        </p>
-      </div>
+    <div className="w-full space-y-6 font-body">
+      <h3 className="text-body font-semibold text-foreground">
+        Share some of your product ideas and requirements here:
+      </h3>
+      {suggesting && (
+        <p className="text-smalltext text-foreground/70">Drafting three starting features…</p>
+      )}
 
       {/* Feature List */}
       <DndContext
@@ -236,31 +332,27 @@ export function FeaturesCollection({
 
       {/* Actions */}
       {!readOnly && (
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-center justify-center">
-          <Button
-            variant="outline"
-            onClick={() => addFeature()}
-            className=" w-full sm:w-fit px-4 sm:px-5 py-6 sm:py-3 text-xs sm:text-sm text-foreground hover:text-primary border-2 bg-transparent "
-          >
-            <Plus className="mr-2 h-3 w-3 sm:h-4 sm:w-4 " />
-            Add Feature
-          </Button>
-
-          <Button
+        <div className="flex w-full items-center gap-4">
+          <button type="button" onClick={() => addFeature()} className={backButtonClass}>
+            <Plus className="mr-2 inline size-4" />
+            Add feature
+          </button>
+          <button
+            type="button"
             onClick={handleSaveFeatures}
             disabled={isSaving}
             title="Complete at least one feature before saving"
-            className="w-full sm:w-fit px-4 sm:px-5 py-6 sm:py-3 text-xs sm:text-sm font-bold"
+            className={`${continueButtonClass} ml-auto`}
           >
             {isSaving ? (
               <span className="flex items-center justify-center">
-                <Loader2 className="mr-2 h-3 w-3 sm:h-4 sm:w-4 animate-spin" />
+                <Loader2 className="mr-2 size-4 animate-spin" />
                 Saving...
               </span>
             ) : (
-              "Save All Features"
+              "Save features"
             )}
-          </Button>
+          </button>
         </div>
       )}
     </div>

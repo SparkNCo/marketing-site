@@ -24,10 +24,11 @@ export function RangeSliderSection({
   readOnly = false,
 }: Readonly<Props>) {
   return (
-    <div>
-      <h3 className="mb-2 text-heading2 font-bold text-secondary">{title}</h3>
+    <fieldset className="space-y-3">
+      <legend className="text-body font-semibold text-foreground">{title}</legend>
 
       <Slider
+        sharp
         min={min}
         max={max}
         step={step}
@@ -36,15 +37,14 @@ export function RangeSliderSection({
         disabled={readOnly}
       />
 
-      <div className="mt-4 flex items-center justify-between">
-        <span className="text-body font-bold text-primary">
-          {format(value[0])}
-        </span>
-        <span className="text-foreground">to</span>
-        <span className="text-body font-bold text-primary">
+      <div className="flex items-center justify-between text-smalltext">
+        <span className="font-bold text-primary">{format(value[0])}</span>
+        <span className="text-foreground/60">to</span>
+        <span className="font-bold text-primary">
           {format(value[1])}
+          {value[1] >= max ? "+" : ""}
         </span>
       </div>
-    </div>
+    </fieldset>
   );
 }

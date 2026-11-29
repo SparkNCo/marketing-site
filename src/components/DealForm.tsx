@@ -5,14 +5,15 @@ import type {
   FormData,
   FormStep,
 } from "./utils/interfaces";
+import { formStepFromPage, pageFromFormStep } from "./utils/formPage";
 import { ContactForm } from "./forms/contact-form";
 import { CompanyDetailsForm } from "./forms/company-details-form";
 import { ProductIdeaForm } from "./forms/product-idea-form";
 import { SuccessMessage } from "./utils/success-message";
-import AnimatedStepper, { MobileStepper } from "./utils/animated-stepper";
+import AnimatedStepper from "./utils/animated-stepper";
 import CalendlyBooking, { type Slot } from "./utils/CalendlyBooking";
 import { useApp } from "../lib/AppProvider";
-import { supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
 import { trackMetaPixel } from "../lib/metaPixel";
 
 type AvailabilityResponse = {
@@ -20,15 +21,31 @@ type AvailabilityResponse = {
   days: Record<string, Slot[]>;
 };
 
-export default function DealForm() {
-  const [currentStep, setCurrentStep] = useState<FormStep>("contact");
+export default function DealForm({
+  page,
+  onPageChange,
+}: {
+  page?: number;
+  onPageChange?: (page: number) => void;
+}) {
+  const [uncontrolledStep, setUncontrolledStep] = useState<FormStep>("contact");
+  const controlled = typeof onPageChange === "function";
+  const currentStep = controlled
+    ? formStepFromPage(page ?? 1)
+    : uncontrolledStep;
+  const setCurrentStep = (step: FormStep) => {
+    if (controlled) onPageChange(pageFromFormStep(step));
+    else setUncontrolledStep(step);
+  };
   const { leadEmail } = useApp();
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: leadEmail || "",
     companyName: "",
     industry: "",
-    monthlybudget: { min: 10000, max: 40000 },
+    role: "",
+    stage: "",
+    monthlybudget: { min: 200, max: 20000 },
     estimateTimeline: { min: 1, max: 24 },
     mode: "",
     productIdea: "",
@@ -74,7 +91,7 @@ export default function DealForm() {
     mutationFn: async (finalData: FormData) => {
       const res = await fetch(supabaseFunctionsUrl("update-lead"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
         body: JSON.stringify(finalData),
       });
 
@@ -132,47 +149,28 @@ export default function DealForm() {
   return (
     <main
       data-header="light"
-      className="
-        min-h-[88vh]
-        flex flex-col items-center justify-center
-        px-4 py-6 bg-background  
-      "
+      className="min-h-[88vh] bg-background px-6 pb-24 pt-28 font-body text-foreground"
     >
-      <div className="min-h-[10vh] sm:min-h-[15vh]  lg:min-h-[10vh]  " />
-
-      {/* 📱 Mobile & Tablet (< lg) */}
-      <div className="sm:hidden w-full px-2 mx-auto  ">
-        <MobileStepper
-          currentStep={stepIndex}
-          totalSteps={5}
-          setCurrentStep={setCurrentStep}
-        />
-      </div>
-
-      {/* 💻 Desktop (lg+) */}
-      <div className="hidden sm:flex my-8 mx-auto  ">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-10">
         <AnimatedStepper
           currentStep={stepIndex}
           totalSteps={5}
           setCurrentStep={setCurrentStep}
         />
-      </div>
 
-      <div
-        className={` w-full lg:max-w-2xl px-2 lg:p-8 shadow-xl rounded-xl bg-background`}
-      >
         {currentStep === "contact" && (
           <ContactForm
-            currentStep={currentStep}
             setCurrentStep={setCurrentStep}
             name={formData.name}
             email={formData.email}
             company={formData.companyName}
-            industry={formData.industry}
+            role={formData.role}
+            stage={formData.stage}
             setName={(v) => setFormData((p) => ({ ...p, name: v }))}
             setEmail={(v) => setFormData((p) => ({ ...p, email: v }))}
             setCompany={(v) => setFormData((p) => ({ ...p, companyName: v }))}
-            setIndustry={(v) => setFormData((p) => ({ ...p, industry: v }))}
+            setRole={(v) => setFormData((p) => ({ ...p, role: v }))}
+            setStage={(v) => setFormData((p) => ({ ...p, stage: v }))}
           />
         )}
 
@@ -217,12 +215,15 @@ export default function DealForm() {
         {currentStep === "calendar" && (
           <CalendlyBooking
             onSubmit={handleCalendarSubmit}
+            onBack={() => setCurrentStep("company")}
             submitting={submitMutation.isPending}
             availability={availabilityQuery.data?.days ?? {}}
           />
         )}
 
-        {currentStep === "success" && <SuccessMessage />}
+        {currentStep === "success" && (
+          <SuccessMessage />
+        )}
       </div>
     </main>
   );

@@ -37,52 +37,42 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
   );
 
   return (
-    <div>
-      <h3 className="mb-2 text-heading2 font-bold text-secondary">{title}</h3>
+    <fieldset className="space-y-4">
+      <legend className="text-body font-semibold text-foreground">{title}</legend>
 
-      <div className="relative">
-        <AIAnalyzedTextarea
-          value={value}
-          onChange={onChange}
-          endpoint={endpoint}
-          onAnalysis={(data) => setAnalysis(data as unknown as T)}
-          placeholder={placeholder}
-          wait={2000}
-          readOnly={readOnly}
-        />
+      <AIAnalyzedTextarea
+        value={value}
+        onChange={onChange}
+        endpoint={endpoint}
+        onAnalysis={(data) => setAnalysis(data as unknown as T)}
+        placeholder={placeholder}
+        wait={2000}
+        readOnly={readOnly}
+        className="min-h-28 resize-y text-smalltext text-[#0d0d0e] placeholder:text-[#0d0d0e]/50"
+      />
 
-        <div className="pointer-events-none absolute left-2 right-2 bottom-2 h-1.5 rounded-full bg-muted overflow-hidden">
-          <div
-            className="h-full bg-primary transition-all duration-300"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+      <div
+        className="h-1.5 w-full bg-foreground/10"
+        role="progressbar"
+        aria-valuenow={progress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="How complete this description is"
+      >
+        <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="mt-3 space-y-1.5 flex flex-col items-end">
+      <ul className="space-y-2">
         {tips.map((tip) => {
           const isDone = analysis[tip.key];
           return (
-            <div
-              key={tip.key as string}
-              className="flex items-start gap-2 text-body"
-            >
-              <Check
-                className={`mt-0.5 h-4 w-4 ${
-                  isDone ? "text-primary" : "text-secondary"
-                }`}
-              />
-              <span
-                className={
-                  isDone ? "text-primary" : "text-secondary"
-                }
-              >
-                {tip.text}
-              </span>
-            </div>
+            <li key={tip.key as string} className="flex items-start gap-2 text-smalltext">
+              <Check className={`mt-0.5 size-4 ${isDone ? "text-primary" : "text-foreground/40"}`} />
+              <span className={isDone ? "text-foreground" : "text-foreground/60"}>{tip.text}</span>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </fieldset>
   );
 }

@@ -23,86 +23,65 @@ export function CompanyDetailsForm({
   setBuildScale,
 }: CompanyDetailsFormProps) {
   return (
-    <form className="animate-fade-in flex flex-col h-full font-body">
-      {/* Top Content */}
-      <div>
-        <h2 className="mb-4 text-heading2 text-foreground font-bold">
-          Set Project Targets
-        </h2>
-
-        <div className="mx-auto w-[full] md:w-[420px] lg:w-[600px] ">
-          <BuildScaleToggle
-            centerExpanded={true}
-            onClick={(value) => setBuildScale(value)}
-          />
-        </div>
-
-        <div className="flex-1 space-y-8 mt-8">
-          <div>
-            <p className=" text-foreground text-body">
-              Enter your projected monthly spend
-            </p>
-
-            <div className="space-y-6 pt-4 mb-8">
-              <Slider
-                min={1000}
-                max={50000}
-                step={1000}
-                value={budgetRange}
-                onValueChange={(value) =>
-                  setBudgetRange(value as [number, number])
-                }
-                className="mt-6"
-              />
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xl font-bold text-primary">
-                    ${budgetRange[0].toLocaleString()}
-                  </span>
-                  <span className="text-foreground">to</span>
-                  <span className="text-xl font-bold text-primary">
-                    ${budgetRange[1].toLocaleString()}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p className="text-foreground text-body">
-          Enter your estimated project timeline
+    <form className="space-y-10 font-body">
+      <header className="space-y-3">
+        <p className="text-sm uppercase tracking-[0.2em] text-primary">Project targets</p>
+        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+          Set project targets
+        </h1>
+        <p className="text-body text-foreground/85">
+          Tell us whether you&apos;re launching something new or growing what you already have.
         </p>
+      </header>
 
-        <div className="space-y-4 pt-4">
-          <Slider
-            min={1}
-            max={24}
-            step={1}
-            value={timelineRange}
-            onValueChange={(v) => setTimelineRange(v as [number, number])}
-          />
-          <div className="flex items-center justify-between">
-            <span className="text-xl font-bold text-primary">
-              {timelineRange[0]} month{timelineRange[0] > 1 && "s"}
-            </span>
-            <span className="text-foreground">to</span>
-            <span className="text-xl font-bold text-primary">
-              {timelineRange[1]} month{timelineRange[1] > 1 && "s"}
-            </span>
-          </div>
+      <BuildScaleToggle onClick={(value) => setBuildScale(value)} />
+
+      <fieldset className="space-y-3">
+        <legend className="text-body font-semibold text-foreground">Projected Monthly Budget</legend>
+        <Slider
+          sharp
+          min={200}
+          max={20000}
+          step={200}
+          value={budgetRange}
+          onValueChange={(value) => setBudgetRange(value as [number, number])}
+        />
+        <div className="flex items-center justify-between text-smalltext">
+          <span className="font-bold text-primary">${budgetRange[0].toLocaleString()}</span>
+          <span className="text-foreground/60">to</span>
+          <span className="font-bold text-primary">
+            ${budgetRange[1].toLocaleString()}
+            {budgetRange[1] >= 20000 ? "+" : ""}
+          </span>
         </div>
-      </div>
+      </fieldset>
+
+      <fieldset className="space-y-3">
+        <legend className="text-body font-semibold text-foreground">Estimated Project Timeline</legend>
+        <Slider
+          sharp
+          min={1}
+          max={24}
+          step={1}
+          value={timelineRange}
+          onValueChange={(v) => setTimelineRange(v as [number, number])}
+        />
+        <div className="flex items-center justify-between text-smalltext">
+          <span className="font-bold text-primary">
+            {timelineRange[0]} month{timelineRange[0] > 1 ? "s" : ""}
+          </span>
+          <span className="text-foreground/60">to</span>
+          <span className="font-bold text-primary">
+            {timelineRange[1]} month{timelineRange[1] > 1 ? "s" : ""}
+            {timelineRange[1] >= 24 ? "+" : ""}
+          </span>
+        </div>
+      </fieldset>
 
       {currentStep === "company" && (
         <NextButton
+          onBack={() => setCurrentStep("product")}
           onClick={() => setCurrentStep("calendar")}
-          buttonClassName="
-    w-full
-    h-14 sm:h-16 lg:h-10
-    bg-foreground text-background
-    hover:bg-foreground active:bg-foreground 
-  "
         />
       )}
     </form>

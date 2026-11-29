@@ -1,6 +1,6 @@
 "use client";
 
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { debounce } from "@tanstack/pacer";
 
@@ -20,6 +20,7 @@ type Props = {
   minLength?: number;
   wait?: number;
   readOnly?: boolean;
+  className?: string;
 };
 
 export function AIAnalyzedTextarea({
@@ -31,6 +32,7 @@ export function AIAnalyzedTextarea({
   minLength = 20,
   wait = 500,
   readOnly = false,
+  className = "",
 }: Readonly<Props>) {
   const [loading, setLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -71,6 +73,7 @@ export function AIAnalyzedTextarea({
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
+                  ...supabaseFunctionsAuthHeaders(),
                 },
                 body: JSON.stringify({ message: text }),
               },
@@ -105,7 +108,7 @@ export function AIAnalyzedTextarea({
         placeholder={placeholder}
         readOnly={readOnly}
         disabled={readOnly}
-        className="w-full min-h-48 p-4 border-input bg-secondary text-body focus:outline-none focus:ring-2 focus:ring-primary resize-none disabled:opacity-70 disabled:cursor-default"
+        className={`w-full min-h-48 bg-secondary p-4 text-body focus:outline-none focus:ring-2 focus:ring-primary resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
       />
 
       {showSpinner && (

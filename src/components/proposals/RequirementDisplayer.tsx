@@ -1,6 +1,6 @@
 "use client";
 
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -33,7 +33,7 @@ export default function RequirementDisplayer({
         `${supabaseFunctionsUrl("features")}?submission_id=${encodeURIComponent(submissionId)}`,
         {
           method: "GET",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
         },
       );
 

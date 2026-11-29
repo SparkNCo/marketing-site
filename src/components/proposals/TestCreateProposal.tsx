@@ -1,6 +1,6 @@
 "use client";
 
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import { Card } from "../ui/card";
 import { useMutation } from "@tanstack/react-query";
 import { Menu, Save } from "lucide-react";
@@ -65,6 +65,7 @@ export default function CreateProposalCta({
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
+          ...supabaseFunctionsAuthHeaders(),
         },
         body: JSON.stringify({
           passcode: submissionId,

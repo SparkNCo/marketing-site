@@ -33,38 +33,37 @@ export function SignatureModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="bg-background rounded-xl p-6 w-full max-w-xl shadow-2xl space-y-6 animate-fade-in">
-        {/* Header */}
-        <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold text-title">Sign the proposal</h2>
-          <button onClick={onClose}>
-            <X className="w-6 h-6 text-foreground" />
+      <div className="w-full max-w-xl space-y-6 border-2 border-foreground/30 bg-background p-6 text-foreground">
+        <div className="flex items-center justify-between">
+          <h2 className="text-heading2 font-bold text-foreground">Sign the proposal</h2>
+          <button type="button" onClick={onClose} aria-label="Close">
+            <X className="size-6 text-foreground" />
           </button>
         </div>
 
-        {/* Canvas */}
-        <div className="border  bg-foreground">
+        <div className="border-2 border-foreground/20 bg-foreground">
           <SignatureCanvas
             ref={sigRef}
             penColor="black"
             canvasProps={{
-              className: "w-full h-48",
+              className: "h-48 w-full",
             }}
           />
         </div>
 
-        {/* Actions */}
-        <div className="flex justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <button
+            type="button"
             onClick={handleClear}
-            className="px-4 py-2  text-foreground  rounded-md hover:bg-muted"
+            className="border-2 border-foreground px-6 py-3 text-smalltext font-semibold text-foreground hover:border-primary hover:text-primary"
           >
             Clear
           </button>
 
           <button
+            type="button"
             onClick={handleConfirm}
-            className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-md hover:opacity-90"
+            className="bg-primary px-6 py-3 text-smalltext font-bold text-black hover:opacity-90"
           >
             Confirm signature
           </button>

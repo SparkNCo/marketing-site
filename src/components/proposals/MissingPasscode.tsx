@@ -44,18 +44,19 @@ export const MissingPasscode = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="rounded-xl bg-foreground text-center space-y-8 py-8 px-10 max-w-lg w-full shadow-2xl">
-        {/* Title */}
-        <div className="space-y-2">
-          <h2 className="text-4xl font-bold text-title">Passcode missing</h2>
-          <p className="text-xl text-background">
-            We need a passcode to display the proper proposal
+    <div className="mx-auto flex min-h-screen w-full max-w-3xl -mt-24 items-center px-6 font-body sm:-mt-[6.5rem]">
+      <div className="w-full space-y-8 border-2 border-primary/60 p-6 md:p-8">
+        <header className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.2em] text-primary">Proposal</p>
+          <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+            Passcode missing
+          </h1>
+          <p className="text-body text-foreground/85">
+            Enter the 6-character passcode from your email.
           </p>
-        </div>
+        </header>
 
-        {/* Passcode inputs */}
-        <div className="flex justify-center gap-4">
+        <div className="flex justify-start gap-3">
           {PASSCODE_SLOT_KEYS.map((slotKey, index) => (
             <input
               key={slotKey}
@@ -66,15 +67,10 @@ export const MissingPasscode = () => {
               autoFocus={index === 0}
               onChange={(e) => handleChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="w-12 h-14 text-2xl text-center font-semibold  bg-background text-foreground border border-border focus:outline-none focus:ring-2 focus:ring-primary"
+              className="size-14 bg-secondary text-center text-body font-semibold text-[#0d0d0e] focus:outline-none focus:ring-2 focus:ring-primary"
             />
           ))}
         </div>
-
-        {/* Hint */}
-        <p className="text-sm text-muted-foreground">
-          Enter the 6-digit passcode provided in your email
-        </p>
       </div>
     </div>
   );
@@ -82,25 +78,18 @@ export const MissingPasscode = () => {
 
 export const InvalidPasscode = () => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="rounded-xl bg-foreground text-center space-y-8 py-8 px-10 max-w-lg w-full shadow-2xl">
-        {/* Icon */}
-        <div className="flex justify-center">
-          <XCircle className="w-20 h-20 text-red-500" />
-        </div>
-
-        {/* Text */}
-        <div className="space-y-2">
-          <h2 className="text-4xl font-bold text-title">Access denied</h2>
-          <p className="text-xl text-background">
-            We were not able to find a proposal with the supplied passcode
+    <div className="mx-auto flex min-h-screen w-full max-w-3xl -mt-24 items-center px-6 font-body sm:-mt-[6.5rem]">
+      <div className="w-full space-y-6 border-2 border-primary/60 p-6 md:p-8">
+        <XCircle className="size-10 text-primary" />
+        <header className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.2em] text-primary">Proposal</p>
+          <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+            Access denied
+          </h1>
+          <p className="text-body text-foreground/85">
+            We couldn&apos;t find a proposal for that passcode. Check the code or request a new link.
           </p>
-        </div>
-
-        {/* Hint */}
-        <p className="text-sm text-muted-foreground">
-          Please double-check the code or request a new access link
-        </p>
+        </header>
       </div>
     </div>
   );
@@ -108,25 +97,18 @@ export const InvalidPasscode = () => {
 
 export const ProposalInProgress = () => {
   return (
-    <div className="flex min-h-[60vh] w-full items-center justify-center px-4 py-16 animate-fade-in">
-      <div className="w-full max-w-lg space-y-8 rounded-xl bg-foreground px-8 py-10 text-center shadow-xl">
-        <div className="flex items-center justify-center gap-4">
-          <Settings className="h-16 w-16 text-primary animate-spin [animation-duration:5.5s] md:h-20 md:w-20" />
-          <Settings className="h-12 w-12 text-primary/70 animate-spin [animation-duration:7s] md:h-14 md:w-14" />
-        </div>
-
-        <div className="space-y-3">
-          <h2 className="text-heading2 font-title font-bold text-title sm:text-[1.75rem] sm:leading-snug">
+    <div className="mx-auto w-full max-w-3xl px-6 font-body">
+      <div className="w-full space-y-6 border-2 border-primary/60 p-6 md:p-8">
+        <Settings className="size-10 animate-spin text-primary [animation-duration:5.5s]" />
+        <header className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.2em] text-primary">Proposal</p>
+          <h1 className="text-heading1 font-bold leading-tight text-[#f7f4f0] md:text-[48px]">
             Proposal in progress
-          </h2>
-          <p className="text-body text-background/95">
-            We are currently working on this proposal
+          </h1>
+          <p className="text-body text-[#f7f4f0]">
+            We&apos;re still putting this together. Check back soon, and we&apos;ll let you know when it&apos;s ready.
           </p>
-        </div>
-
-        <p className="text-smalltext text-muted-foreground">
-          Please check back soon. We&apos;ll notify you once it&apos;s ready
-        </p>
+        </header>
       </div>
     </div>
   );
@@ -162,7 +144,7 @@ export const LoadingWrapper = ({
 
 export const LoadingProposal = () => {
   return (
-    <div className="w-full flex items-center justify-center py-24 animate-fade-in min-h-[90vh] ">
+    <div className="flex min-h-screen w-full -mt-24 animate-fade-in items-center justify-center sm:-mt-[6.5rem]">
       <div className="flex flex-col items-center gap-6 ">
         <div className="relative flex items-center justify-center ">
           {/* Outer ring (bigger, thinner) */}
@@ -174,10 +156,8 @@ export const LoadingProposal = () => {
 
         {/* Text */}
         <div className="space-y-1 text-center">
-          <p className="text-heading2 font-title font-semibold text-primary">
-            Loading proposal…
-          </p>
-          <p className="text-smalltext text-foreground">Please wait a moment</p>
+          <p className="text-body font-semibold text-foreground">Loading proposal…</p>
+          <p className="text-smalltext text-foreground/70">Please wait a moment</p>
         </div>
       </div>
     </div>

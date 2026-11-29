@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ProposalIslandProps } from "../utils/interfaces";
 import { useApp } from "../../lib/AppProvider";
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 import {
   InvalidPasscode,
   LoadingProposal,
@@ -12,7 +12,6 @@ import {
 } from "./MissingPasscode";
 import DiscoveryForm from "../DiscoveryForm";
 import ProposalPage from "./1-ProposalPage";
-import Footer from "../Footer";
 
 type PageMode = "features" | "loading" | "view" | "draft" | "waiting";
 
@@ -91,6 +90,7 @@ const slideVariants = {
 async function fetchProposal(passcode: string) {
   const res = await fetch(
     `${supabaseFunctionsUrl("proposals")}?passcode=${encodeURIComponent(passcode)}`,
+    { headers: supabaseFunctionsAuthHeaders() },
   );
 
   const json = await res.json();
@@ -99,7 +99,30 @@ async function fetchProposal(passcode: string) {
     throw new Error(json?.error || "Unable to load proposal");
   }
 
-  return json.data as Proposal;
+  const proposal = json.data as Proposal;
+  // The proposals function does not always return lead.build_scale.
+  if (proposal?.lead_id && proposal.lead?.build_scale == null) {
+    const base = import.meta.env.PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+    const leadRes = await fetch(
+      `${base}/rest/v1/leads?lead_id=eq.${encodeURIComponent(proposal.lead_id)}&select=build_scale`,
+      {
+        headers: {
+          ...supabaseFunctionsAuthHeaders(),
+          Accept: "application/json",
+          "Accept-Profile": "marketing",
+        },
+      },
+    );
+    if (leadRes.ok) {
+      const rows = (await leadRes.json()) as { build_scale?: string | null }[];
+      const buildScale = rows?.[0]?.build_scale;
+      if (buildScale) {
+        proposal.lead = { ...(proposal.lead ?? {}), build_scale: buildScale };
+      }
+    }
+  }
+
+  return proposal;
 }
 
 const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
@@ -126,7 +149,7 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
     enabled: !!passcode,
   });
 
-  if ((mode === "features" || mode === "draft") && !passcode) {
+  if (!passcode) {
     return <MissingPasscode />;
   }
 
@@ -137,15 +160,12 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
 
     if (errMsg === "Proposal not found") {
       return (
-        <div className="min-h-[90vh]">
-          <InvalidPasscode />
-          <Footer mode="bottom" />
-        </div>
+        <InvalidPasscode />
       );
     }
 
     return (
-      <div className="flex min-h-[90vh] flex-col items-center justify-center gap-3 px-4">
+      <div className="flex min-h-screen -mt-24 flex-col items-center justify-center gap-3 px-4 sm:-mt-[6.5rem]">
         <p className="text-center text-body text-red-500" role="alert">
           Something went wrong
         </p>
@@ -154,7 +174,6 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
             {errMsg}
           </p>
         )}
-        <Footer mode="bottom" />
       </div>
     );
   }
@@ -175,6 +194,7 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
             initial="initial"
             animate="animate"
             exit="exit"
+            className="mx-auto w-full max-w-3xl px-6 pb-24"
           >
             {proposal.lead_id && (
               <DiscoveryForm
@@ -195,12 +215,11 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
           initial="initial"
           animate="animate"
           exit="exit"
-          className="flex min-h-[85vh] flex-col"
+          className="flex min-h-screen -mt-24 flex-col sm:-mt-[6.5rem]"
         >
-          <div className="flex flex-1 flex-col justify-center">
+          <div className="flex flex-1 items-center">
             <ProposalInProgress />
           </div>
-          <Footer mode="bottom" />
         </motion.div>
       )}
       {/* Proposal Page  */}
@@ -238,9 +257,10 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ mode, passcode }) => {
                 />
               </div>
             ) : (
-              <div className="min-h-[90vh]">
-                <ProposalInProgress />
-                <Footer mode={"bottom"} />
+              <div className="flex min-h-screen -mt-24 flex-col sm:-mt-[6.5rem]">
+                <div className="flex flex-1 items-center">
+                  <ProposalInProgress />
+                </div>
               </div>
             )}
           </motion.div>

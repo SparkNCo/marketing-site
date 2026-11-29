@@ -1,10 +1,11 @@
 "use client";
 
-import { FileText } from "lucide-react";
-import { Card } from "./ui/card";
 import { FeaturesCollection } from "./forms/features-collection";
 import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import type { AIResponse } from "./forms/product-idea-form";
+import { continueButtonClass } from "./landing/components/NextFormButton";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
 
 import { RangeSliderSection } from "./discorveryForm/RangeSliderSection";
 import { AnalyzedTextareaSection } from "./discorveryForm/AnalyzedTextareaSection";
@@ -66,6 +67,8 @@ export default function DiscoveryForm({
     reason: false,
     limitations: false,
   });
+  const [saving, setSaving] = useState(false);
+  const isScale = proposal?.lead?.build_scale === "scale";
 
   useEffect(() => {
     if (discoveryStateProp) return;
@@ -80,6 +83,37 @@ export default function DiscoveryForm({
       currentState: proposal.lead.discovery_state ?? "",
     });
   }, [proposal, discoveryStateProp, formatted_date]);
+
+  const saveDiscovery = async () => {
+    if (!state || !proposal?.lead_id) return;
+    setSaving(true);
+    try {
+      const response = await fetch(supabaseFunctionsUrl("features"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
+        body: JSON.stringify({
+          submission_id: passcode,
+          features: [],
+          proposal_id: proposal.proposal_id,
+          discovery_state: state.currentState,
+          estimateTime_min: Number(state.estimateTime_min),
+          estimateTime_max: Number(state.estimateTime_max),
+          budget_min: String(state.budget_min),
+          budget_max: String(state.budget_max),
+          description: state.description,
+          lead_id: proposal.lead_id,
+        }),
+      });
+      if (!response.ok) throw new Error("Failed to save");
+      toast.success("Saved");
+      setPageMode("waiting");
+    } catch (error) {
+      console.error(error);
+      toast.error("Could not save");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   if (!state) return null;
 
@@ -100,36 +134,25 @@ export default function DiscoveryForm({
       .toLocaleString("en-US", { month: "short" })
       .toUpperCase()} - ${date.getFullYear()}`;
   };
-  return (
-    <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 pb-12 md:pb-16 font-body">
-      <div className="space-y-8 md:space-y-10 ">
-        <header className="flex flex-col items-center gap-4 text-center text-foreground">
-          <div className="flex items-center justify-center gap-3">
-            <FileText
-              className="h-8 w-8 shrink-0 text-primary md:h-9 md:w-9"
-              aria-hidden
-            />
-            <h2 className="text-heading2 font-title font-bold tracking-tight text-foreground">
-              Discovery
-            </h2>
-          </div>
-          <p className="text-body max-w-2xl leading-relaxed text-foreground/90">
-            Here&apos;s an outline of what we&apos;ll be discussing on our call
-            at{" "}
-            {state.formatted_date === "" ? (
-              <span className="font-semibold text-primary">
-                {formatReadableDate(formatted_date)}
-              </span>
-            ) : (
-              <span className="font-semibold text-primary">
-                {formatReadableDate(state.formatted_date)}
-              </span>
-            )}
-            . Please add as much detail as you can before we meet. See you soon!
-          </p>
-        </header>
+  const callDate =
+    state.formatted_date === ""
+      ? formatReadableDate(formatted_date)
+      : formatReadableDate(state.formatted_date);
 
-        <Card className="space-y-6 border border-foreground/10 p-4 shadow-sm sm:p-6 md:space-y-8 md:p-8">
+  return (
+    <section className="space-y-10 font-body text-foreground">
+      <header className="space-y-3 pt-8">
+        <p className="text-sm uppercase tracking-[0.2em] text-primary">Discovery</p>
+        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+          Before we meet
+        </h1>
+        <p className="text-body text-foreground/85">
+          Add as much as you can before our call on{" "}
+          <span className="font-semibold text-primary">{callDate}</span>.
+        </p>
+      </header>
+
+      <div className="space-y-10">
           {/* Description */}
           <AnalyzedTextareaSection
             title="Requirement Overview"
@@ -149,7 +172,7 @@ export default function DiscoveryForm({
           />
 
           {/* Timeline + Budget (GRID on desktop) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             <RangeSliderSection
               title="Timeline"
               min={1}
@@ -179,35 +202,48 @@ export default function DiscoveryForm({
             />
           </div>
 
-          {/* Current State */}
-          <AnalyzedTextareaSection
-            title="Current State"
-            value={state.currentState}
-            onChange={updateField("currentState")}
-            endpoint="/debounce?type=current-state"
-            analysis={currentStateAnalysis}
-            setAnalysis={setCurrentStateAnalysis}
-            tips={[
-              { key: "user", text: "Who will use the system?" },
-              { key: "capability", text: "What capabilities exist?" },
-              { key: "reason", text: "Why now?" },
-              { key: "limitations", text: "Any limitations?" },
-            ]}
-            placeholder="Current resources, tools..."
-            readOnly={readOnly}
-          />
-
-          {/* Features */}
-          <FeaturesCollection
-            proposal={proposal}
-            submissionId={passcode}
-            pageMode={pageMode}
-            setPageMode={setPageMode}
-            discoveryState={state}
-            initialFeatures={mappedFeatures}
-            readOnly={readOnly}
-          />
-        </Card>
+          {isScale ? (
+            <>
+              <AnalyzedTextareaSection
+                title="Current system"
+                value={state.currentState}
+                onChange={updateField("currentState")}
+                endpoint="/debounce?type=current-state"
+                analysis={currentStateAnalysis}
+                setAnalysis={setCurrentStateAnalysis}
+                tips={[
+                  { key: "user", text: "Who will use the system?" },
+                  { key: "capability", text: "What capabilities exist?" },
+                  { key: "reason", text: "Why are you looking to scale now?" },
+                  { key: "limitations", text: "What are the current limitations?" },
+                ]}
+                placeholder="Current resources, tools..."
+                readOnly={readOnly}
+              />
+              {!readOnly && (
+                <div className="flex w-full">
+                  <button
+                    type="button"
+                    onClick={saveDiscovery}
+                    disabled={saving}
+                    className={`${continueButtonClass} ml-auto`}
+                  >
+                    {saving ? "Saving..." : "Save"}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <FeaturesCollection
+              proposal={proposal}
+              submissionId={passcode}
+              pageMode={pageMode}
+              setPageMode={setPageMode}
+              discoveryState={state}
+              initialFeatures={mappedFeatures}
+              readOnly={readOnly}
+            />
+          )}
       </div>
     </section>
   );

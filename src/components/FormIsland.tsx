@@ -10,8 +10,12 @@ const StepOne = lazy(() => import("./DealForm"));
 
 /* ───────────────── Component ───────────────── */
 
-const FormIsland: React.FC<FormIslandProps> = () => {
-  return <div className="bg-secondary">{<StepOne />}</div>;
+const FormIsland: React.FC<FormIslandProps> = ({ page, onPageChange }) => {
+  return (
+    <div className="bg-secondary">
+      <StepOne page={page} onPageChange={onPageChange} />
+    </div>
+  );
 };
 
 export default FormIsland;

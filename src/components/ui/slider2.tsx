@@ -19,8 +19,9 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  sharp = false,
   ...props
-}: SliderProps) {
+}: SliderProps & { sharp?: boolean }) {
   const _values = React.useMemo<number[]>(() => {
     if (Array.isArray(value)) return [...value];
     if (Array.isArray(defaultValue)) return [...defaultValue];
@@ -44,14 +45,11 @@ function Slider({
       {/* TRACK */}
       <SliderPrimitive.Track
         data-slot="slider-track"
-        className="
-          bg-card
-          relative grow overflow-hidden rounded-full
-          data-[orientation=horizontal]:h-2
-          data-[orientation=horizontal]:w-full
-          data-[orientation=vertical]:h-full
-          data-[orientation=vertical]:w-2
-        "
+        className={
+          sharp
+            ? "relative h-1.5 w-full grow overflow-hidden bg-foreground/10"
+            : "relative grow overflow-hidden rounded-full bg-card data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2"
+        }
       >
         {/* RANGE */}
         <SliderPrimitive.Range
@@ -70,19 +68,11 @@ function Slider({
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
-          className="
-            block size-5 shrink-0 rounded-full
-            bg-secondary
-            border-2 border-primary
-            shadow-sm
-            transition-[color,box-shadow]
-
-            hover:ring-4 hover:ring-[#FAF3DD]/40
-            focus-visible:ring-4 focus-visible:ring-[#FAF3DD]/60
-            focus-visible:outline-none
-
-            disabled:pointer-events-none disabled:opacity-50
-          "
+          className={
+            sharp
+              ? "block size-4 shrink-0 border-2 border-primary bg-primary focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              : "block size-5 shrink-0 rounded-full border-2 border-primary bg-secondary shadow-sm transition-[color,box-shadow] hover:ring-4 hover:ring-[#FAF3DD]/40 focus-visible:ring-4 focus-visible:ring-[#FAF3DD]/60 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+          }
         />
       ))}
     </SliderPrimitive.Root>

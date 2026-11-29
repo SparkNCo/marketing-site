@@ -5,7 +5,6 @@ import Header from "../components/Header";
 import ProposalIsland from "../components/proposals/Proposal";
 import { AppProvider } from "../lib/AppProvider";
 import { queryClient } from "../lib/tanStack";
-import Footer from "../components/Footer";
 import ToastLayout from "../components/layouts/ToastLayout";
 
 type Props = {

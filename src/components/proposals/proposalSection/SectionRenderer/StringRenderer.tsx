@@ -2,7 +2,7 @@ export default function StringRenderer({ data, setData, isEditing }: any) {
   if (isEditing) {
     return (
       <textarea
-        className="w-full  p-3 text-background border-none outline-none focus:outline-none"
+        className="w-full border-none bg-transparent p-3 text-foreground outline-none focus:outline-none"
         value={data || ""}
         onChange={(e) => setData(e.target.value)}
       />
@@ -10,7 +10,7 @@ export default function StringRenderer({ data, setData, isEditing }: any) {
   }
 
   return (
-    <p className="leading-relaxed text-background">
+    <p className="text-body leading-relaxed text-foreground/85">
       {data}
     </p>
   );

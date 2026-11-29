@@ -1,4 +1,3 @@
-import { Card } from "../../ui/card";
 import SectionRenderer from "./SectionRenderer/SectionRenderer";
 
 export default function SectionCard({
@@ -8,13 +7,13 @@ export default function SectionCard({
   isEditing,
 }: any) {
   return (
-    <Card className=" bg-card p-8">
+    <div className="border-t-2 border-foreground/20 bg-background p-6 text-body text-foreground">
       <SectionRenderer
         sectionKey={key}
         data={localData}
         setData={setLocalData}
         isEditing={isEditing}
       />
-    </Card>
+    </div>
   );
 }

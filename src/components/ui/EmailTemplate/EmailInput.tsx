@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import PrimaryButton from "../primary-button";
 import { useApp } from "../../../lib/AppProvider";
-import { supabaseFunctionsUrl } from "../../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../../lib/supabaseFunctionsUrl";
 import { trackMetaPixel } from "../../../lib/metaPixel";
 
 interface EmailCaptureProps {
@@ -34,7 +34,7 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
       console.log("submitting");
       const res = await fetch(supabaseFunctionsUrl("lead"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
         body: JSON.stringify({
           email,
           lead_id,

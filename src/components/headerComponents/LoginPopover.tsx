@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useApp } from "../../lib/AppProvider";
 import { Menu, X } from "lucide-react";
-import { supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
+import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 
 type AuthPopoverProps = {
   mode: "light" | "dark";
@@ -62,7 +62,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
     try {
       const res = await fetch(supabaseFunctionsUrl("reset-password"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
         body: JSON.stringify({
           email: resetEmail,
           redirectTo: `${globalThis.location.origin}/reset-password`,
