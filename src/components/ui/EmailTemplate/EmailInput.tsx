@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import PrimaryButton from "../primary-button";
 import { useApp } from "../../../lib/AppProvider";
-import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../../lib/supabaseFunctionsUrl";
 import { trackMetaPixel } from "../../../lib/metaPixel";
+import { startLead } from "../../../lib/leadProgress";
 
 interface EmailCaptureProps {
   onValidSubmit?: (email: string) => void;
@@ -22,30 +22,15 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
   inputWrapperClassName = "",
   buttonClassName = "",
 }) => {
-  const { leadEmail, setLeadEmail } = useApp();
+  const { leadEmail, setLeadEmail, setLeadId } = useApp();
 
   const [email, setEmail] = useState(leadEmail || "");
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
 
   const submitMutation = useMutation({
-    mutationFn: async (email: string) => {
-      const lead_id = crypto.randomUUID();
-      console.log("submitting");
-      const res = await fetch(supabaseFunctionsUrl("lead"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", ...supabaseFunctionsAuthHeaders() },
-        body: JSON.stringify({
-          email,
-          lead_id,
-        }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Failed to submit");
-      }
-
-      return res.json();
+    mutationFn: async ({ email, leadId }: { email: string; leadId: string }) => {
+      await startLead(leadId, email);
     },
     onError: (err) => {
       console.error(err);
@@ -71,13 +56,15 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
 
     // ✅ Save globally
     setLeadEmail(cleanEmail);
+    const leadId = crypto.randomUUID();
+    setLeadId(leadId);
 
     // ✅ 🚀 IMMEDIATE navigation / UI change
     onValidSubmit?.(cleanEmail);
 
     trackMetaPixel("Lead");
     // ✅ Fire request in background (don't block UX)
-    submitMutation.mutate(cleanEmail);
+    submitMutation.mutate({ email: cleanEmail, leadId });
   };
 
   return (

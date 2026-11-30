@@ -20,6 +20,7 @@ export interface FormData {
   };
   mode: string;
   productIdea: string;
+  currentState: string;
   selectedDate: string;
   selectedTime: {
     start: string;

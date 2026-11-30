@@ -6,12 +6,11 @@ export type ContactFormProps = Readonly<{
   email: string;
   company: string;
   role: string;
-  stage: string;
+  saving?: boolean;
   setName: (v: string) => void;
   setEmail: (v: string) => void;
   setCompany: (v: string) => void;
   setRole: (v: string) => void;
-  setStage: (v: string) => void;
 }>;
 
 export type CompanyDetailsFormProps = Readonly<{

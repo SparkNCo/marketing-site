@@ -44,18 +44,6 @@ const INTRO_QUESTIONS: Question[] = [
       { value: "other", label: "Other" },
     ],
   },
-  {
-    id: "stage",
-    text: "Where is your product today?",
-    type: "single",
-    required: true,
-    options: [
-      { value: "idea", label: "Just an idea — haven't started building" },
-      { value: "building", label: "Building — work has started, not yet in users' hands" },
-      { value: "mvp", label: "MVP — live with early users or customers" },
-      { value: "scaling", label: "Scaling — growing usage, team or customers" },
-    ],
-  },
 ];
 
 export function ContactForm({
@@ -64,12 +52,11 @@ export function ContactForm({
   email,
   company,
   role,
-  stage,
+  saving = false,
   setName,
   setEmail,
   setCompany,
   setRole,
-  setStage,
 }: ContactFormProps) {
   const [showMissing, setShowMissing] = useState(false);
 
@@ -78,7 +65,6 @@ export function ContactForm({
     intro_name: name,
     intro_company: company,
     intro_role: role,
-    stage,
   };
 
   const setAnswer = (id: string, value: AnswerValue) => {
@@ -87,7 +73,6 @@ export function ContactForm({
     else if (id === "intro_name") setName(text);
     else if (id === "intro_company") setCompany(text);
     else if (id === "intro_role") setRole(text);
-    else if (id === "stage") setStage(text);
   };
 
   const validation = showMissing ? pageError(INTRO_QUESTIONS, answers) : null;
@@ -142,8 +127,8 @@ export function ContactForm({
       )}
 
       <div className="flex w-full items-center">
-        <button type="submit" className={`${continueButtonClass} ml-auto`}>
-          Continue
+        <button type="submit" disabled={saving} className={`${continueButtonClass} ml-auto`}>
+          {saving ? "Saving..." : "Continue"}
         </button>
       </div>
     </form>

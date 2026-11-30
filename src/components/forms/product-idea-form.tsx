@@ -5,11 +5,29 @@ import { Check } from "lucide-react";
 import type { FormStep } from "../utils/interfaces";
 import { AIAnalyzedTextarea } from "./AIAnalyzedTextarea";
 import { NextButton } from "../landing/components/NextFormButton";
+import { QuestionField } from "../technical-review/QuestionField";
+import type { AnswerValue, Question } from "../technical-review/types";
+
+const STAGE_QUESTION: Question = {
+  id: "stage",
+  text: "Where is your product today?",
+  type: "single",
+  required: true,
+  options: [
+    { value: "idea", label: "Just an idea — haven't started building" },
+    { value: "building", label: "Building — work has started, not yet in users' hands" },
+    { value: "mvp", label: "MVP — live with early users or customers" },
+    { value: "scaling", label: "Scaling — growing usage, team or customers" },
+  ],
+};
 
 type ProductIdeaFormProps = Readonly<{
   setCurrentStep: (step: FormStep) => void;
   productIdea: string;
   setProductIdea: (value: string) => void;
+  stage: string;
+  setStage: (value: string) => void;
+  saving?: boolean;
 }>;
 
 export type AIResponse = {
@@ -23,6 +41,9 @@ export function ProductIdeaForm({
   setCurrentStep,
   productIdea,
   setProductIdea,
+  stage,
+  setStage,
+  saving = false,
 }: ProductIdeaFormProps) {
   const [analysis, setAnalysis] = useState<AIResponse>({
     audience: false,
@@ -30,12 +51,18 @@ export function ProductIdeaForm({
     idea: false,
     stage: false,
   });
+  const [showMissing, setShowMissing] = useState(false);
 
   const passedCount = Object.values(analysis).filter(Boolean).length;
   const progress = Math.round((passedCount / 4) * 100);
-  const canProceed = passedCount >= 2;
+  const canProceed = passedCount >= 2 && stage.length > 0;
 
   const handleNext = () => {
+    if (!stage) {
+      setShowMissing(true);
+      document.getElementById("q-stage")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (canProceed) {
       setCurrentStep("company");
     }
@@ -65,6 +92,16 @@ export function ProductIdeaForm({
           Tell us about your vision, and we&apos;ll bring it to life.
         </p>
       </header>
+
+      <QuestionField
+        question={STAGE_QUESTION}
+        answers={{ stage }}
+        onChange={(_id: string, value: AnswerValue) => {
+          setShowMissing(false);
+          setStage(typeof value === "string" ? value : "");
+        }}
+        missing={showMissing && !stage}
+      />
 
       <div className="space-y-4">
         <AIAnalyzedTextarea
@@ -103,6 +140,7 @@ export function ProductIdeaForm({
         onBack={() => setCurrentStep("contact")}
         onClick={handleNext}
         disabled={!canProceed}
+        loading={saving}
       />
     </form>
   );

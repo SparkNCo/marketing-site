@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../pages/api/submissions/server";
 import { supabaseFunctionsUrl } from "./supabaseFunctionsUrl";
@@ -19,11 +19,15 @@ type AppContextType = {
   logout: () => Promise<void>;
   leadEmail: string;
   setLeadEmail: React.Dispatch<React.SetStateAction<string>>;
+  leadId: string;
+  setLeadId: React.Dispatch<React.SetStateAction<string>>;
   test: string;
   setTest: React.Dispatch<React.SetStateAction<string>>;
   cookieConsent: string | null;
   setCookieConsent: React.Dispatch<React.SetStateAction<string | null>>;
 };
+
+const LEAD_ID_KEY = "spark:lead-id";
 
 const API_HEADERS = {
   apikey: import.meta.env.PUBLIC_SUPABASE_KEY,
@@ -36,6 +40,7 @@ export function AppProvider({ children }: Readonly<{ children: React.ReactNode }
   const [user, setUser] = useState<User | null>(null);
   const [dbUser, setDbUser] = useState<DbUser | null>(null);
   const [leadEmail, setLeadEmail] = useState("");
+  const [leadId, setLeadIdState] = useState("");
   const [test, setTest] = useState("Test312321321");
   const [cookieConsent, setCookieConsent] = useState<string | null>(null);
 
@@ -44,6 +49,25 @@ export function AppProvider({ children }: Readonly<{ children: React.ReactNode }
       const stored = localStorage.getItem("cookie_consent");
       setCookieConsent(stored);
     }
+    try {
+      const storedLeadId = sessionStorage.getItem(LEAD_ID_KEY);
+      if (storedLeadId) setLeadIdState(storedLeadId);
+    } catch {
+      // sessionStorage is unavailable during SSR and in some private modes.
+    }
+  }, []);
+
+  const setLeadId = useCallback<React.Dispatch<React.SetStateAction<string>>>((value) => {
+    setLeadIdState((prev) => {
+      const next = typeof value === "function" ? value(prev) : value;
+      try {
+        if (next) sessionStorage.setItem(LEAD_ID_KEY, next);
+        else sessionStorage.removeItem(LEAD_ID_KEY);
+      } catch {
+        // Keep the id in memory when storage is blocked.
+      }
+      return next;
+    });
   }, []);
   /**
    * Fetch user from DB by email
@@ -123,9 +147,22 @@ export function AppProvider({ children }: Readonly<{ children: React.ReactNode }
   };
 
   const contextValue = useMemo(
-    () => ({ user, dbUser, login, logout, leadEmail, setLeadEmail, test, setTest, cookieConsent, setCookieConsent }),
+    () => ({
+      user,
+      dbUser,
+      login,
+      logout,
+      leadEmail,
+      setLeadEmail,
+      leadId,
+      setLeadId,
+      test,
+      setTest,
+      cookieConsent,
+      setCookieConsent,
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [user, dbUser, leadEmail, test, cookieConsent],
+    [user, dbUser, leadEmail, leadId, test, cookieConsent, setLeadId],
   );
 
   return (
