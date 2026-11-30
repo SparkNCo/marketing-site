@@ -94,20 +94,25 @@ export function HowWeUseCookiesSection() {
       </ul>
 
       <p className="leading-relaxed">
+        <strong>PostHog</strong> is loaded for product and usage analytics. Before
+        you choose, and if you reject non-essential cookies, PostHog measures
+        visits without cookies, using an anonymous identifier. It does not set a
+        PostHog cookie or record your session in that case.{" "}
         <strong>When you accept cookies</strong> (for example, through our cookie
-        banner), we load{" "}
-        <strong>PostHog</strong> for product and usage analytics and the{" "}
-        <strong>Meta (Facebook) Pixel</strong> for advertising measurement,
-        optimization, and related marketing purposes. These tools may set or read
-        cookies or similar storage on your device and send information to PostHog
-        and Meta Platforms, Inc. in accordance with their respective policies.
+        banner), PostHog may set or read cookies or similar storage, associate
+        events with a distinct ID, and record your session. Accepting also loads
+        the <strong>Meta (Facebook) Pixel</strong> for advertising measurement,
+        optimization, and related marketing purposes. These tools send information
+        to PostHog and Meta Platforms, Inc. in accordance with their respective
+        policies.
       </p>
 
       <p className="leading-relaxed">
         <strong>If you do not accept cookies</strong> (or you reject
-        non-essential cookies), we do not load the Meta Pixel or PostHog on your
-        visit in connection with that choice, except as needed for strictly
-        necessary operation of the Website.
+        non-essential cookies), we do not load the Meta Pixel on your visit in
+        connection with that choice, except as needed for strictly necessary
+        operation of the Website. PostHog remains loaded and continues anonymous
+        cookieless measurement.
       </p>
     </section>
   );
@@ -144,11 +149,13 @@ export function TypesOfCookiesSection() {
       <div className="space-y-4">
         <p className="font-semibold">C. Analytics / Performance Cookies</p>
         <p className="leading-relaxed">
-          When you accept cookies, we use <strong>PostHog</strong> to collect
-          usage and performance information about the Website (such as pages
-          viewed and interactions). PostHog may use cookies, local storage, or
-          similar technologies to recognize your browser or device and to
-          associate events with a session or distinct ID.
+          We use <strong>PostHog</strong> to collect usage and performance
+          information about the Website (such as pages viewed and interactions).
+          Before you choose, and if you reject cookies, this measurement is
+          anonymous and cookieless, with no session recording. When you accept
+          cookies, PostHog may use cookies, local storage, or similar
+          technologies to recognize your browser or device, associate events with
+          a distinct ID, and record your session.
         </p>
       </div>
 
@@ -177,12 +184,15 @@ export function ThirdPartyCookiesSection() {
       <h2 className="text-2xl font-semibold">5. Third-Party Cookies</h2>
 
       <p className="leading-relaxed">
-        When you accept cookies, third-party technologies we use include:
+        Third-party technologies we use include PostHog for product analytics.
+        PostHog sets cookies and records sessions only after you accept. When you
+        accept cookies, we also use:
       </p>
 
       <ul className="space-y-3 text-left">
         <li>
-          • <strong>PostHog</strong> (PostHog, Inc.) for product analytics. See{" "}
+          • <strong>PostHog</strong> (PostHog, Inc.) for product analytics, including
+          anonymous cookieless measurement before you accept or if you reject. See{" "}
           <a
             href="https://posthog.com/privacy"
             className="underline underline-offset-2 hover:opacity-80"
@@ -249,9 +259,11 @@ export function CookieChoicesSection() {
       <p className="leading-relaxed">
         When you first visit our Website, you may see a cookie banner or similar
         notice that allows you to accept or reject non-essential cookies, where
-        required by applicable law. Accepting loads PostHog and the Meta Pixel
-        as described above; rejecting (or not accepting) means those tools are
-        not used for your visit in line with that choice. You can change your
+        required by applicable law. Accepting allows PostHog to use cookies and
+        session replay, and loads the Meta Pixel, as described above. Before you
+        choose, and if you reject, PostHog continues anonymous cookieless
+        measurement and does not record your session. Rejecting means the Meta
+        Pixel is not used for your visit in line with that choice. You can change your
         mind at any time by clearing cookies or site data in your browser,
         clearing stored consent where applicable, or adjusting your browser
         settings.
