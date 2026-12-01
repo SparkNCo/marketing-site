@@ -408,13 +408,26 @@ export function AssessmentFlow() {
         role: str(answers.intro_role),
       };
       let reviewId = state.reviewId;
+      const firstLead = !stateRef.current.leadTracked;
       // New run: creates the lead. Existing run (they edited their details):
       // updates it, so the report and the sign-in passcode use this email.
       if (reviewId) await api.intro(reviewId, introDetails);
       else reviewId = (await api.start(introDetails)).reviewId;
+      // The lead now has their email. Invite them back, alongside the save.
+      // A failed send still lets them into the checklist.
+      const linkSent = firstLead
+        ? api
+            .emailAssessmentLink({
+              email: introDetails.email,
+              name: introDetails.name,
+              link: new URL("/assessment", globalThis.location.origin).href,
+            })
+            .catch(() => undefined)
+        : null;
       await api.progress({ reviewId, answers: { stage: answers.stage }, lastQuestion: "stage" });
+      await linkSent;
       // Done: open the checklist. The Lead event fires once.
-      if (!stateRef.current.leadTracked) {
+      if (firstLead) {
         trackMetaPixel("Lead", { content_name: "Spark Assessment", content_category: "Assessment Lead" });
       }
       update({ reviewId, intakeDone: true, leadTracked: true, dirty: false });

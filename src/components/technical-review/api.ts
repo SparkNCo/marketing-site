@@ -32,6 +32,20 @@ async function post<T>(action: string, body: unknown = {}, token?: string): Prom
   return data as T;
 }
 
+// A top-level function (not under technical-review). A missing or failing
+// send must not block the assessment, so callers decide whether to await it.
+async function postFunction(name: string, body: unknown): Promise<void> {
+  const res = await fetch(supabaseFunctionsUrl(name), {
+    method: "POST",
+    headers: HEADERS,
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new ApiError(data?.error ?? "Something went wrong. Please try again.", res.status, data?.code);
+  }
+}
+
 type Progress = { reviewId: string; answers: Answers; lastQuestion?: string };
 
 export const api = {
@@ -54,6 +68,10 @@ export const api = {
     post<Score>("score", { reviewId, answers, completed }),
   // Emails a temporary passcode (409 "has_account": already a portal user).
   signIn: (email: string) => post<{ ok: true }>("sign-in", { email }),
+  // Once the first page has the lead's email: a link back to /assessment.
+  // Same visual system as the "Your Spark assessment passcode" email.
+  emailAssessmentLink: (body: { email: string; name: string; link: string }) =>
+    postFunction("email-assessment-link", body),
   // `intro`: the first page's answers, kept on the lead rather than the run.
   resume: (token: string) => post<{ review: ResumedReview | null; intro?: Answers }>("resume", {}, token),
 };
