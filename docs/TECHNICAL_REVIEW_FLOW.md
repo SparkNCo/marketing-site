@@ -20,7 +20,7 @@ flowchart TD
     START(["/technical-review"]) --> P1["Step 1 · Intro<br/>email, name, company, role"]
     P1 -.-> SAVE_LEAD[("Save lead<br/>as soon as intro is done")]
     P1 --> P2["Step 2 · Product stage<br/>Where is your product today?"]
-    P2 --> P3["Step 3 · About your product<br/>3 free-text fields + privacy note"]
+    P2 --> P3["Step 3 · About Your Product<br/>3 free-text fields + privacy note"]
     P3 --> AI_PREFILL{{"AI prefill of step 4<br/>from the step 3 text"}}
     AI_PREFILL --> P4["Step 4 · Scope definition<br/>industry, who uses it, user scale, region, children<br/>user confirms or edits"]
     P4 --> STAGE{"stage?"}
@@ -79,7 +79,7 @@ A progress bar is shown on every step. Target times: Idea, Building and MVP < 4 
 |---|---|---|:-:|---|
 | `stage` | Where is your product today? | Just an idea — haven't started building · Building — work has started, not yet in users' hands · MVP — live with early users or customers · Scaling — growing usage, team or customers | Yes | Always. Picks the branch: Idea, Building, MVP or Scaling |
 
-### Step 3 · About your product
+### Step 3 · About Your Product
 
 *Privacy note on the page: "We don't share this with anyone. We use it only to tailor the questions that follow and your report."*
 
@@ -133,73 +133,73 @@ Asked once, before the stage questions. Not asked in Idea.
 
 One row per question. The **Building / MVP / Scaling** columns give the area it's asked under in that branch (— = not asked there). All are **Yes / No / Unsure** unless stated, phrased so that Yes is the good answer. Areas are asked in the order listed in each branch's scored areas.
 
-- **Building** areas: Security foundations · Data & architecture foundations · Launch readiness · AI features
-- **MVP** areas: Security · Reliability & recovery · Abuse & cost · Privacy & compliance · Releasing & quality · Visibility · Architecture · AI features
-- **Scaling** areas: Security · Reliability & recovery · Performance & scale · Cost · Compliance & enterprise readiness · Visibility & vendors · Engineering process · AI features
+- **Building** areas: Security Foundations · Data & Architecture Foundations · Launch Readiness · AI Features
+- **MVP** areas: Security · Reliability & Recovery · Abuse & Cost · Privacy & Compliance · Releasing & Quality · Visibility · Architecture · AI Features
+- **Scaling** areas: Security · Reliability & Recovery · Performance & Scale · Cost · Compliance & Enterprise Readiness · Visibility & Vendors · Engineering Process · AI Features
 
 | ID | Question | Building | MVP | Scaling | Shown when |
 |---|---|---|---|---|---|
-| `access_control` | Have you checked that one user can never see another user's data?<br/>*Access control, row-level security* | Security foundations | Security | — | Always |
-| `auth_provider` | Is login handled by a trusted provider (e.g. Supabase Auth, Clerk, Auth0) rather than custom-built?<br/>*Authentication* | Security foundations | — | — | Always |
-| `secrets_audit` | Have you checked that no passwords or API keys are visible in your code or website?<br/>*Secrets audit* | Security foundations | Security | — | Always |
-| `mfa_infra` | Do the accounts that control your product (hosting, code, database, domain) require two-step login?<br/>*MFA on infrastructure accounts*<br/>*Scaling wording: "Do the accounts that control your product require two-step login?"* | Security foundations | Security | Security | Always |
-| `input_validation` | Is what users type into forms checked before it's saved or shown?<br/>*Input validation, SQL injection, XSS* | Security foundations | — | — | Always |
-| `data_model` | Will your data structure still work if usage grows 10x or you add major features?<br/>*Data model / schema design* | Data & architecture foundations | — | — | Always |
-| `tenant_isolation` | Is each company's data clearly kept separate?<br/>*Multi-tenancy / tenant isolation* | Data & architecture foundations | — | — | Only if T2 includes "Serve multiple companies / teams" |
-| `idempotency` | Are you protected against charging a customer twice if a payment or webhook is sent twice?<br/>*Idempotency* | Data & architecture foundations | Architecture | Performance & scale | Only if T2 includes "Take payments" |
-| `upload_security` | Are uploaded files checked for type and size, and kept private where needed?<br/>*Object storage, upload security*<br/>*Building wording: "Are uploaded files kept in proper file storage, checked for type and size, and private where needed?"* | Data & architecture foundations | Security | — | Only if T2 includes "Let users upload files" |
-| `staging` | Is there a separate test version of the app, apart from the live one?<br/>*Staging environment*<br/>*Building wording: "Is there a separate test version of the app, apart from the one users will use?"* | Launch readiness | Releasing & quality | — | Always |
-| `backups` | Are automatic database backups switched on?<br/>*Backups* | Launch readiness | — | — | Always |
-| `error_monitoring` | Would you find out if the app broke at 2am — before a customer told you?<br/>*Error monitoring, alerting*<br/>*Building wording: "Once you launch, would you find out if the app broke — before a user told you?"* | Launch readiness | Reliability & recovery | — | Always |
-| `legal_basics` | Do you have a privacy policy and terms of service?<br/>*Legal basics*<br/>*Building wording: "Do you have a privacy policy and terms of service ready?"* | Launch readiness | Privacy & compliance | — | Always |
-| `consent` | Do you ask users for permission before collecting their data (e.g. cookies, emails)?<br/>*Consent management*<br/>*Building wording: "Will you ask users for permission before collecting their data (e.g. cookies, emails)?"* | Launch readiness | Privacy & compliance | — | Hidden if users are the internal team only |
-| `pci_scope` | Are card details handled entirely by your payment provider, never stored by you?<br/>*PCI scope*<br/>*Building wording: "Are card details handled entirely by your payment provider (e.g. Stripe), never stored by you?"* | Launch readiness | Privacy & compliance | — | Only if T2 includes "Take payments" |
-| `cross_browser` | Have you tested on different browsers and phones?<br/>*Cross-browser / device testing* | Launch readiness | — | — | Always |
-| `product_analytics` | Do you know how people actually use the product (which features, where they drop off)?<br/>*Product analytics*<br/>*Building wording: "Will you be able to see how people use the product (which features, where they drop off)?"* | Launch readiness | Visibility | — | Hidden if internal team only **and** under 100 users |
-| `ai_prompt_injection` | Could a user trick the AI into ignoring its instructions or leaking data? (We've checked)<br/>*Prompt injection* | AI features | AI features | — | Only if T2 includes "Use AI features" |
-| `ai_data_exposure` | Do you know what customer data gets sent to the AI provider?<br/>*Data exposure to model vendors* | AI features | AI features | — | Only if T2 includes "Use AI features" |
-| `ai_token_quota` | Do you know what each user costs you in AI usage, and is there a cap?<br/>*Token quotas, LLM cost per user*<br/>*Building wording: "Is there a cap on how much AI usage one user can run up?"* | AI features | Abuse & cost | Cost | Only if T2 includes "Use AI features" |
+| `access_control` | Have you checked that one user can never see another user's data?<br/>*Access control, row-level security* | Security Foundations | Security | — | Always |
+| `auth_provider` | Is login handled by a trusted provider (e.g. Supabase Auth, Clerk, Auth0) rather than custom-built?<br/>*Authentication* | Security Foundations | — | — | Always |
+| `secrets_audit` | Have you checked that no passwords or API keys are visible in your code or website?<br/>*Secrets audit* | Security Foundations | Security | — | Always |
+| `mfa_infra` | Do the accounts that control your product (hosting, code, database, domain) require two-step login?<br/>*MFA on infrastructure accounts*<br/>*Scaling wording: "Do the accounts that control your product require two-step login?"* | Security Foundations | Security | Security | Always |
+| `input_validation` | Is what users type into forms checked before it's saved or shown?<br/>*Input validation, SQL injection, XSS* | Security Foundations | — | — | Always |
+| `data_model` | Will your data structure still work if usage grows 10x or you add major features?<br/>*Data model / schema design* | Data & Architecture Foundations | — | — | Always |
+| `tenant_isolation` | Is each company's data clearly kept separate?<br/>*Multi-tenancy / tenant isolation* | Data & Architecture Foundations | — | — | Only if T2 includes "Serve multiple companies / teams" |
+| `idempotency` | Are you protected against charging a customer twice if a payment or webhook is sent twice?<br/>*Idempotency* | Data & Architecture Foundations | Architecture | Performance & Scale | Only if T2 includes "Take payments" |
+| `upload_security` | Are uploaded files checked for type and size, and kept private where needed?<br/>*Object storage, upload security*<br/>*Building wording: "Are uploaded files kept in proper file storage, checked for type and size, and private where needed?"* | Data & Architecture Foundations | Security | — | Only if T2 includes "Let users upload files" |
+| `staging` | Is there a separate test version of the app, apart from the live one?<br/>*Staging environment*<br/>*Building wording: "Is there a separate test version of the app, apart from the one users will use?"* | Launch Readiness | Releasing & Quality | — | Always |
+| `backups` | Are automatic database backups switched on?<br/>*Backups* | Launch Readiness | — | — | Always |
+| `error_monitoring` | Would you find out if the app broke at 2am — before a customer told you?<br/>*Error monitoring, alerting*<br/>*Building wording: "Once you launch, would you find out if the app broke — before a user told you?"* | Launch Readiness | Reliability & Recovery | — | Always |
+| `legal_basics` | Do you have a privacy policy and terms of service?<br/>*Legal basics*<br/>*Building wording: "Do you have a privacy policy and terms of service ready?"* | Launch Readiness | Privacy & Compliance | — | Always |
+| `consent` | Do you ask users for permission before collecting their data (e.g. cookies, emails)?<br/>*Consent management*<br/>*Building wording: "Will you ask users for permission before collecting their data (e.g. cookies, emails)?"* | Launch Readiness | Privacy & Compliance | — | Hidden if users are the internal team only |
+| `pci_scope` | Are card details handled entirely by your payment provider, never stored by you?<br/>*PCI scope*<br/>*Building wording: "Are card details handled entirely by your payment provider (e.g. Stripe), never stored by you?"* | Launch Readiness | Privacy & Compliance | — | Only if T2 includes "Take payments" |
+| `cross_browser` | Have you tested on different browsers and phones?<br/>*Cross-browser / device testing* | Launch Readiness | — | — | Always |
+| `product_analytics` | Do you know how people actually use the product (which features, where they drop off)?<br/>*Product analytics*<br/>*Building wording: "Will you be able to see how people use the product (which features, where they drop off)?"* | Launch Readiness | Visibility | — | Hidden if internal team only **and** under 100 users |
+| `ai_prompt_injection` | Could a user trick the AI into ignoring its instructions or leaking data? (We've checked)<br/>*Prompt injection* | AI Features | AI Features | — | Only if T2 includes "Use AI features" |
+| `ai_data_exposure` | Do you know what customer data gets sent to the AI provider?<br/>*Data exposure to model vendors* | AI Features | AI Features | — | Only if T2 includes "Use AI features" |
+| `ai_token_quota` | Do you know what each user costs you in AI usage, and is there a cap?<br/>*Token quotas, LLM cost per user*<br/>*Building wording: "Is there a cap on how much AI usage one user can run up?"* | AI Features | Abuse & Cost | Cost | Only if T2 includes "Use AI features" |
 | `dependency_scan` | Do you check the third-party packages you use for known security problems?<br/>*Dependency vulnerability scanning* | — | Security | Security | Always |
 | `admin_access` | Is the admin area locked down so only the right people can reach it?<br/>*Admin access control* | — | Security | — | Only if T2 includes "Have an admin area" |
-| `backup_restore` | If your database disappeared tomorrow, could you restore it — and have you tried?<br/>*Backups and tested restore*<br/>*Scaling wording: "If your database disappeared tomorrow, could you restore it — and have you tested it recently?"* | — | Reliability & recovery | Reliability & recovery | Always |
-| `uptime` | Would you know if the whole site went down?<br/>*Uptime monitoring* | — | Reliability & recovery | — | Always |
-| `rollback` | Can you undo a bad release quickly?<br/>*Rollback* | — | Reliability & recovery | — | Always |
-| `third_party_failure` | If a service you depend on (payments, email, AI provider) goes down, does your app handle it gracefully?<br/>*Third-party failure handling* | — | Reliability & recovery | — | Always |
-| `rate_limit` | Is it protected against one person (or a bot) overloading it with requests?<br/>*Rate limiting* | — | Abuse & cost | — | Always |
-| `cost_alerts` | Do you get an alert if your hosting or service bills spike?<br/>*Cloud cost alerts, budget caps* | — | Abuse & cost | Cost | Always |
-| `gdpr_deletion` | Could you delete everything you hold about a user if they asked?<br/>*GDPR / data subject requests* | — | Privacy & compliance | Compliance & enterprise readiness | Always |
-| `pii_masking` | Do you hide sensitive information (names, emails, card details) in logs and screens where it isn't needed?<br/>*PII masking / redaction* | — | Privacy & compliance | — | Always |
-| `code_review` | Does someone review code changes before they go live?<br/>*Code review / pull requests* | — | Releasing & quality | — | Always |
-| `e2e_tests` | Are the most important flows (sign-up, login, payment) tested automatically?<br/>*E2E tests on critical paths* | — | Releasing & quality | — | Always |
-| `db_migrations` | Are database changes made in a controlled, reversible way?<br/>*Database migrations* | — | Releasing & quality | Engineering process | Always |
+| `backup_restore` | If your database disappeared tomorrow, could you restore it — and have you tried?<br/>*Backups and tested restore*<br/>*Scaling wording: "If your database disappeared tomorrow, could you restore it — and have you tested it recently?"* | — | Reliability & Recovery | Reliability & Recovery | Always |
+| `uptime` | Would you know if the whole site went down?<br/>*Uptime monitoring* | — | Reliability & Recovery | — | Always |
+| `rollback` | Can you undo a bad release quickly?<br/>*Rollback* | — | Reliability & Recovery | — | Always |
+| `third_party_failure` | If a service you depend on (payments, email, AI provider) goes down, does your app handle it gracefully?<br/>*Third-party failure handling* | — | Reliability & Recovery | — | Always |
+| `rate_limit` | Is it protected against one person (or a bot) overloading it with requests?<br/>*Rate limiting* | — | Abuse & Cost | — | Always |
+| `cost_alerts` | Do you get an alert if your hosting or service bills spike?<br/>*Cloud cost alerts, budget caps* | — | Abuse & Cost | Cost | Always |
+| `gdpr_deletion` | Could you delete everything you hold about a user if they asked?<br/>*GDPR / data subject requests* | — | Privacy & Compliance | Compliance & Enterprise Readiness | Always |
+| `pii_masking` | Do you hide sensitive information (names, emails, card details) in logs and screens where it isn't needed?<br/>*PII masking / redaction* | — | Privacy & Compliance | — | Always |
+| `code_review` | Does someone review code changes before they go live?<br/>*Code review / pull requests* | — | Releasing & Quality | — | Always |
+| `e2e_tests` | Are the most important flows (sign-up, login, payment) tested automatically?<br/>*E2E tests on critical paths* | — | Releasing & Quality | — | Always |
+| `db_migrations` | Are database changes made in a controlled, reversible way?<br/>*Database migrations* | — | Releasing & Quality | Engineering Process | Always |
 | `logging` | If something went wrong last week, could you look up what happened?<br/>*Logging* | — | Visibility | — | Always |
-| `race_conditions` | If two people do the same thing at the same moment, does the app handle it correctly?<br/>*Race conditions, concurrency*<br/>*MVP wording: "If two people do the same thing at the same moment (e.g. book the last slot, edit the same record), does the app handle it correctly?"* | — | Architecture | Performance & scale | Always |
-| `ai_output_validation` | Do you check AI answers before they're shown or acted on (e.g. wrong facts, unsafe content)?<br/>*Output validation, guardrails*<br/>*Scaling wording: "Do you check AI answers before they're shown or acted on?"* | — | AI features | AI features | Only if T2 includes "Use AI features" |
-| `ai_human_loop` | Is there a human check for high-stakes AI actions (e.g. sending emails, changing records, money)?<br/>*Human-in-the-loop*<br/>*Scaling wording: "Is there a human check for high-stakes AI actions?"* | — | AI features | AI features | Only if T2 includes "Use AI features" |
+| `race_conditions` | If two people do the same thing at the same moment, does the app handle it correctly?<br/>*Race conditions, concurrency*<br/>*MVP wording: "If two people do the same thing at the same moment (e.g. book the last slot, edit the same record), does the app handle it correctly?"* | — | Architecture | Performance & Scale | Always |
+| `ai_output_validation` | Do you check AI answers before they're shown or acted on (e.g. wrong facts, unsafe content)?<br/>*Output validation, guardrails*<br/>*Scaling wording: "Do you check AI answers before they're shown or acted on?"* | — | AI Features | AI Features | Only if T2 includes "Use AI features" |
+| `ai_human_loop` | Is there a human check for high-stakes AI actions (e.g. sending emails, changing records, money)?<br/>*Human-in-the-loop*<br/>*Scaling wording: "Is there a human check for high-stakes AI actions?"* | — | AI Features | AI Features | Only if T2 includes "Use AI features" |
 | `least_privilege` | Does each person and service only have access to what they need?<br/>*Least privilege / RBAC* | — | — | Security | Always |
 | `pentest` | Has anyone tried to break into it on purpose in the last year?<br/>*Penetration test, SAST/DAST* | — | — | Security | Always |
 | `audit_trail` | Can you see who changed important data or settings, and when?<br/>*Audit trail* | — | — | Security | Always |
-| `incident_runbook` | Is there a written plan for what to do when something goes badly wrong?<br/>*Incident response / runbook* | — | — | Reliability & recovery | Always |
-| `no_spof` | Could the app keep running if any single part of it failed?<br/>*No single points of failure* | — | — | Reliability & recovery | Always |
-| `retries` | When outside services fail or are slow, does the app retry sensibly instead of breaking?<br/>*Retries, timeouts, circuit breakers* | — | — | Reliability & recovery | Always |
-| `load_testing` | Do you know how many users it can handle at once?<br/>*Load testing* | — | — | Performance & scale | Hidden if internal team only **and** under 100 users |
-| `autoscaling` | Can the app automatically handle a sudden spike in traffic?<br/>*Auto-scaling* | — | — | Performance & scale | Hidden if internal team only **and** under 100 users |
-| `db_performance` | Do pages stay fast as your data grows?<br/>*Database indexing, query performance* | — | — | Performance & scale | Always |
-| `background_jobs` | Are slow tasks (emails, reports, AI processing) run in the background, so users aren't left waiting?<br/>*Background jobs / queues* | — | — | Performance & scale | Always |
-| `soc2` | Have customers asked for security certifications?<br/>*SOC 2 / ISO 27001*<br/>Answers: Yes, we have one · Yes, we don't yet · Not yet asked · Unsure | — | — | Compliance & enterprise readiness | Always |
-| `dpas` | Do you have data agreements with the services that handle your users' data?<br/>*DPAs with sub-processors* | — | — | Compliance & enterprise readiness | Always |
-| `data_residency` | Do you know which country your users' data is stored in?<br/>*Data residency* | — | — | Compliance & enterprise readiness | Hidden if no EU / UK users (unless the Enterprise or Government module is on) |
-| `data_retention` | Do you have a rule for how long you keep data?<br/>*Data retention policy* | — | — | Compliance & enterprise readiness | Always |
-| `accessibility` | Can people using screen readers or keyboards use your product?<br/>*Accessibility / WCAG* | — | — | Compliance & enterprise readiness | Always |
-| `vendor_sbom` | Do you have a list of every outside service and library your product depends on?<br/>*Vendor audit / SBOM* | — | — | Visibility & vendors | Always |
-| `log_retention` | Are logs kept long enough to investigate problems from weeks or months ago?<br/>*Log retention* | — | — | Visibility & vendors | Always |
-| `cicd` | Are releases automated and reviewed, rather than done by hand?<br/>*CI/CD, code review* | — | — | Engineering process | Always |
-| `regression_tests` | When you change something, is there an automatic check that you didn't break something else?<br/>*Automated regression tests* | — | — | Engineering process | Always |
-| `feature_flags` | Can you turn a new feature on for some users only?<br/>*Feature flags* | — | — | Engineering process | Always |
-| `prod_access` | Is it clear who is allowed to release to the live app?<br/>*Production access control* | — | — | Engineering process | Always |
-| `ai_vendor_retention` | Is the AI provider prevented from training on or keeping your customers' data?<br/>*Vendor data retention / training opt-out* | — | — | AI features | Only if T2 includes "Use AI features" |
-| `ai_fallback` | If the AI provider is down or slow, does your app still work?<br/>*Model fallback, timeouts* | — | — | AI features | Only if T2 includes "Use AI features" |
-| `ai_evals` | Do you have a way to test whether AI quality changes when you update prompts or models?<br/>*Evals / AI regression testing* | — | — | AI features | Only if T2 includes "Use AI features" |
+| `incident_runbook` | Is there a written plan for what to do when something goes badly wrong?<br/>*Incident response / runbook* | — | — | Reliability & Recovery | Always |
+| `no_spof` | Could the app keep running if any single part of it failed?<br/>*No single points of failure* | — | — | Reliability & Recovery | Always |
+| `retries` | When outside services fail or are slow, does the app retry sensibly instead of breaking?<br/>*Retries, timeouts, circuit breakers* | — | — | Reliability & Recovery | Always |
+| `load_testing` | Do you know how many users it can handle at once?<br/>*Load testing* | — | — | Performance & Scale | Hidden if internal team only **and** under 100 users |
+| `autoscaling` | Can the app automatically handle a sudden spike in traffic?<br/>*Auto-scaling* | — | — | Performance & Scale | Hidden if internal team only **and** under 100 users |
+| `db_performance` | Do pages stay fast as your data grows?<br/>*Database indexing, query performance* | — | — | Performance & Scale | Always |
+| `background_jobs` | Are slow tasks (emails, reports, AI processing) run in the background, so users aren't left waiting?<br/>*Background jobs / queues* | — | — | Performance & Scale | Always |
+| `soc2` | Have customers asked for security certifications?<br/>*SOC 2 / ISO 27001*<br/>Answers: Yes, we have one · Yes, we don't yet · Not yet asked · Unsure | — | — | Compliance & Enterprise Readiness | Always |
+| `dpas` | Do you have data agreements with the services that handle your users' data?<br/>*DPAs with sub-processors* | — | — | Compliance & Enterprise Readiness | Always |
+| `data_residency` | Do you know which country your users' data is stored in?<br/>*Data residency* | — | — | Compliance & Enterprise Readiness | Hidden if no EU / UK users (unless the Enterprise or Government module is on) |
+| `data_retention` | Do you have a rule for how long you keep data?<br/>*Data retention policy* | — | — | Compliance & Enterprise Readiness | Always |
+| `accessibility` | Can people using screen readers or keyboards use your product?<br/>*Accessibility / WCAG* | — | — | Compliance & Enterprise Readiness | Always |
+| `vendor_sbom` | Do you have a list of every outside service and library your product depends on?<br/>*Vendor audit / SBOM* | — | — | Visibility & Vendors | Always |
+| `log_retention` | Are logs kept long enough to investigate problems from weeks or months ago?<br/>*Log retention* | — | — | Visibility & Vendors | Always |
+| `cicd` | Are releases automated and reviewed, rather than done by hand?<br/>*CI/CD, code review* | — | — | Engineering Process | Always |
+| `regression_tests` | When you change something, is there an automatic check that you didn't break something else?<br/>*Automated regression tests* | — | — | Engineering Process | Always |
+| `feature_flags` | Can you turn a new feature on for some users only?<br/>*Feature flags* | — | — | Engineering Process | Always |
+| `prod_access` | Is it clear who is allowed to release to the live app?<br/>*Production access control* | — | — | Engineering Process | Always |
+| `ai_vendor_retention` | Is the AI provider prevented from training on or keeping your customers' data?<br/>*Vendor data retention / training opt-out* | — | — | AI Features | Only if T2 includes "Use AI features" |
+| `ai_fallback` | If the AI provider is down or slow, does your app still work?<br/>*Model fallback, timeouts* | — | — | AI Features | Only if T2 includes "Use AI features" |
+| `ai_evals` | Do you have a way to test whether AI quality changes when you update prompts or models?<br/>*Evals / AI regression testing* | — | — | AI Features | Only if T2 includes "Use AI features" |
 
 ---
 
@@ -314,7 +314,7 @@ Step 4 answers add short packs of questions. Rules:
 | `no_spof` | Could the app keep running if any single part of it failed?<br/>*No single points of failure* | M | 100,000+ users |
 | `incident_runbook` | Is there a written plan for what to do when something goes badly wrong?<br/>*Incident response / runbook* | M | 100,000+ users |
 
-Where module questions go: Privacy & compliance, in every stage (/assessment shows it inside the Data privacy module; Building and Scaling get the area only when a module adds compliance questions) · Security · Performance & scale (Building: Data & architecture; MVP: Architecture) · Abuse & cost (Building / Scaling: Security).
+Where module questions go: Privacy & Compliance, in every stage (/assessment shows it inside the Data Privacy module; Building and Scaling get the area only when a module adds compliance questions) · Security · Performance & Scale (Building: Data & Architecture; MVP: Architecture) · Abuse & Cost (Building / Scaling: Security).
 
 ---
 
@@ -336,28 +336,28 @@ Applied **after** modules are added. Hidden questions are **excluded from scorin
 
 Quick picks plus short free text. AI may add examples, placeholders and the person's audience to the wording ("AI enrichment"); it never changes the answer options or the meaning, and if it isn't ready the base wording shows.
 
-### Your users
+### Your Users
 
 | ID | Question | Answers | Required | Shown when | AI enrichment |
 |---|---|---|:-:|---|---|
 | `i1_talked` | Have you talked to your target users about this problem? | Yes, 10+ · A few · Not yet | Yes | Always | Name the audience they gave, e.g. "Have you talked to independent physiotherapists about this?" |
 | `i1_needs` | What did they say they needed most? | Short text | No | Only if `i1_talked` is "Yes, 10+" or "A few" | Example needs as placeholder, e.g. "e.g. fewer no-shows, faster booking" |
 
-### Existing options
+### Existing Options
 
 | ID | Question | Answers | Required | Shown when | AI enrichment |
 |---|---|---|:-:|---|---|
 | `i2_looked` | Have you looked at existing tools that might already solve this? | Yes, none fit · Yes, some partly fit · Not yet | Yes | Always | Name likely real alternatives, e.g. "e.g. Jira or Linear" for a ticketing app |
 | `i2_missing` | What's missing from them? | Short text | No | Only if `i2_looked` is "Yes, some partly fit" | Placeholder with typical gaps for that category |
 
-### Getting it adopted
+### Getting It Adopted
 
 | ID | Question | Answers | Required | Shown when | AI enrichment |
 |---|---|---|:-:|---|---|
 | `i3_who` | Who will use it? | External customers · Internal team · Both | Yes | Always | Pre-select the likely answer from the product description |
 | `i3_plan` | Do you have a go-to-market plan to get it into their hands?<br/>*If `i3_who` is "Internal team": "Do you have a rollout / change-management plan to get it into their hands?"* | Yes · Rough idea · Not yet | Yes | Always | Mention a relevant example channel, e.g. "e.g. app marketplaces, industry associations" |
 
-### Integrations and data
+### Integrations and Data
 
 | ID | Question | Answers | Required | Shown when | AI enrichment |
 |---|---|---|:-:|---|---|
@@ -378,7 +378,7 @@ Quick picks plus short free text. AI may add examples, placeholders and the pers
 | `i6_must` | What are the must-have features? | Free text | Yes | Always | Placeholder with 2–3 typical core features for that product type |
 | `i6_nice` | What would be nice to have? | Free text | No | Always | Placeholder with typical "later" features |
 
-### Build approach
+### Build Approach
 
 | ID | Question | Answers | Required | Shown when | AI enrichment |
 |---|---|---|:-:|---|---|
@@ -409,8 +409,8 @@ Tone: constructive, specific, refers to their own answers. Never "you need to hi
 - Weighting:
   - Security, backups and privacy count more if T2 has Take payments or Store personal data.
   - Module questions count toward the area they sit in.
-  - Healthcare, fintech or children weight Privacy & compliance more.
-  - 10,000+ users weights Performance & scale more.
+  - Healthcare, fintech or children weight Privacy & Compliance more.
+  - 10,000+ users weights Performance & Scale more.
 - **Area label:** 2+ Unsure answers in an area = **Blind spot**. Otherwise **Gap** or **Good** by score (threshold to be decided).
 
 ### Critical flags (always shown at the top; they override the score)
@@ -473,7 +473,7 @@ The spec leaves these open. Until someone confirms, the questions and logic abov
 | 4 | Order of modules 4–9 for the cap | Government → Enterprise → Marketplace → Region → Public → Large user base |
 | 5 | Does a hide rule beat a module that adds the same question? | Yes, except the stated `data_residency` exception |
 | 6 | Internal + under 100 also hides `load_testing` / `autoscaling` in **Scaling** core? | Yes (literal reading of the spec) |
-| 7 | Which area module compliance questions go into (Building and Scaling have no Privacy area of their own) | Privacy & compliance in every stage, added when needed; shown inside /assessment's Data privacy module (decided 2026-11-18, from review: "HIPAA questions in the Data Privacy module") |
+| 7 | Which area module compliance questions go into (Building and Scaling have no Privacy area of their own) | Privacy & Compliance in every stage, added when needed; shown inside /assessment's Data Privacy module (decided 2026-11-18, from review: "HIPAA questions in the Data Privacy module") |
 | 8 | How to score `t3_code_control` (single select, not Yes / No / Unsure) | Own / In-house = 2 · Agency / Mixed = 1 · AI platform only / Not sure = 0 + critical flag |
 | 9 | How to score `soc2` (4 options) | We have one = 2 · Not yet asked = excluded · Unsure = 1 · We don't yet = 0 |
 | 10 | `pub_ugc_moderation` starts with "If users post content…" but no T2 option covers it | Always asked when the Public module triggers; answer options are Yes / No / Unsure |

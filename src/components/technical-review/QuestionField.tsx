@@ -59,7 +59,7 @@ export function QuestionField({ question: q, answers, onChange, hint, placeholde
             <span className="sr-only"> (required)</span>
           </>
         )}
-        {!q.required && <span className="ml-2 text-smalltext font-normal text-foreground/50">(optional)</span>}
+        {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-foreground/50">(optional)</span>} */}
         {missing && <span className="ml-2 text-smalltext font-normal text-red-400">Required</span>}
       </legend>
       {hint && <p className="-mt-1 text-sm text-primary/90">{hint}</p>}

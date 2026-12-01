@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../../pages/api/submissions/server";
 import { trackMetaPixel } from "../../lib/metaPixel";
 import { api } from "./api";
-import { AssessmentBar } from "./AssessmentBar";
+import { AssessmentBar, SignInToSave } from "./AssessmentBar";
 import { ChecklistHome, SectionView, sectionProgress, type ChecklistSection } from "./Checklist";
 import { isShown, missingRequired, pageError } from "./conditions";
 import { QuestionField } from "./QuestionField";
@@ -46,6 +46,28 @@ const linkClass = "text-sm text-foreground/60 underline hover:text-primary";
 const str = (v: AnswerValue | undefined) => (typeof v === "string" ? v.trim() : "");
 const TECH_STAGES = new Set(["building", "mvp", "scaling"]);
 
+// Short line under each scored topic. The plan sends `copy` once the
+// technical-review function includes it; until then these fill the gap.
+// Product scope, Governance and Data privacy already come from the questionnaire.
+const AREA_COPY: Record<string, string> = {
+  ownership: "Who controls the code and the accounts, and whether someone else could take over.",
+  security: "Who can get in, and whether one user's data stays separate from another's.",
+  data: "Whether the way you store data will still work as the product grows.",
+  launch: "The basics to have in place before people start relying on it.",
+  reliability: "Backups, monitoring, and what happens when something breaks.",
+  abuse: "Protection against overload, abuse and surprise bills.",
+  privacy: "Permissions, policies and what happens to a user's data.",
+  quality: "How changes get reviewed and tested before they go live.",
+  visibility: "Whether you can see what went wrong, and how people use the product.",
+  architecture: "What happens when two actions hit the same data at once.",
+  performance: "Whether the product stays fast as more people use it.",
+  cost: "Alerts when hosting or AI usage costs more than you expect.",
+  compliance: "Certifications, data agreements and the rules that show up as you grow.",
+  vendors: "The outside services you depend on, and how far back you can look.",
+  engineering: "How releases are made, checked and rolled back.",
+  ai: "How AI features are limited, checked and kept from leaking customer data.",
+};
+
 function checklistSections(qs: Questionnaire | null, stage: string | null, plan: Plan | null): ChecklistSection[] {
   if (!qs || !stage) return [];
   const c = qs.checklist;
@@ -68,11 +90,11 @@ function checklistSections(qs: Questionnaire | null, stage: string | null, plan:
     context: true,
   };
   if (isIdea) {
-    return [productScope, dataPrivacy, ...qs.idea.map((p, i) => ({ key: `idea-${i}`, title: p.title, questions: p.questions }))];
+    return [productScope, dataPrivacy, ...qs.idea.map((p, i) => ({ key: `idea-${i}`, title: p.title, copy: p.copy, questions: p.questions }))];
   }
   const areas = (plan?.sections ?? [])
     .filter((s) => s !== merged)
-    .map((s) => ({ key: s.area, title: s.label, questions: s.questions }));
+    .map((s) => ({ key: s.area, title: s.label, copy: s.copy || AREA_COPY[s.area], questions: s.questions }));
   return [productScope, governance, dataPrivacy, ...areas];
 }
 
@@ -452,7 +474,6 @@ export function AssessmentFlow() {
       sectionsDone={state.intakeDone ? done.length : 0}
       sectionsTotal={state.intakeDone ? sections.length : 0}
       signedInEmail={session?.email || null}
-      defaultEmail={str(state.answers.intro_email)}
       onSignOut={signOut}
     />
   );
@@ -527,14 +548,21 @@ export function AssessmentFlow() {
           updating={planning}
           newKeys={newKeys}
         />
-        <p className="flex flex-wrap gap-x-6 gap-y-2">
-          <button type="button" className={linkClass} onClick={() => setView({ kind: "intake" })}>
-            Edit your details
-          </button>
-          <button type="button" className={linkClass} onClick={() => setConfirmReset(true)}>
-            Start a new assessment
-          </button>
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <button type="button" className={linkClass} onClick={() => setView({ kind: "intake" })}>
+              Edit your details
+            </button>
+            <button type="button" className={linkClass} onClick={() => setConfirmReset(true)}>
+              Start a new assessment
+            </button>
+          </p>
+          {session?.email ? null : (
+            <div className="ml-auto">
+              <SignInToSave defaultEmail={str(state.answers.intro_email)} />
+            </div>
+          )}
+        </div>
         <StartOverDialog open={confirmReset} onOpenChange={setConfirmReset} onConfirm={startOver} signedIn={!!session} />
       </div>
     );
@@ -557,7 +585,9 @@ export function AssessmentFlow() {
 
   return (
     <div ref={topRef} className="scroll-mt-32 space-y-10">
-      {bar}
+      {/* The score and sign-in stay off the first form. They appear once
+          the checklist is available. */}
+      {state.intakeDone ? bar : null}
       {body}
     </div>
   );
@@ -658,7 +688,6 @@ function IntakePage({ title, copy, questions, answers, onChange, busy, showMissi
           {busy ?? "Continue to your checklist"}
         </button>
       </div>
-      {!onBack && <p className="text-sm text-foreground/50">No account needed. Your progress saves on this device.</p>}
     </form>
   );
 }

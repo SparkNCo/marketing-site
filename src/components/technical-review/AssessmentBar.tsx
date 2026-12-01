@@ -2,9 +2,10 @@ import { useState } from "react";
 import { SignInDialog } from "./SignInDialog";
 import type { Score } from "./types";
 
-// Top of /assessment: the running score (right) and "Sign in to save
-// progress" (a temporary passcode by email, then their own password; the
-// account is a "lead" user with no portal access).
+// Top of /assessment: the running score (right) and, once signed in, which
+// account the answers are saving to. "Sign in to save progress" lives on
+// the checklist footer (a temporary passcode by email, then their own
+// password; the account is a "lead" user with no portal access).
 
 type Props = {
   // Technical stages only; null before the first section is finished.
@@ -13,11 +14,10 @@ type Props = {
   sectionsDone: number;
   sectionsTotal: number;
   signedInEmail: string | null;
-  defaultEmail: string;
   onSignOut: () => void;
 };
 
-function SignIn({ defaultEmail }: Readonly<{ defaultEmail: string }>) {
+export function SignInToSave({ defaultEmail }: Readonly<{ defaultEmail: string }>) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -33,23 +33,20 @@ function SignIn({ defaultEmail }: Readonly<{ defaultEmail: string }>) {
   );
 }
 
-export function AssessmentBar({ score, showScore, sectionsDone, sectionsTotal, signedInEmail, defaultEmail, onSignOut }: Readonly<Props>) {
+export function AssessmentBar({ score, showScore, sectionsDone, sectionsTotal, signedInEmail, onSignOut }: Readonly<Props>) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground/10 pb-5">
-      <div className="text-sm text-foreground/70">
-        {signedInEmail ? (
+      {signedInEmail ? (
+        <div className="text-sm text-foreground/70">
           <span>
             Saving to <strong className="text-foreground">{signedInEmail}</strong> ·{" "}
             <button type="button" className="underline hover:text-primary" onClick={onSignOut}>
               Sign out
             </button>
           </span>
-        ) : (
-          <span>Your progress saves on this device.</span>
-        )}
-      </div>
-      <div className="flex items-center gap-4">
-        {!signedInEmail && <SignIn defaultEmail={defaultEmail} />}
+        </div>
+      ) : null}
+      <div className="ml-auto flex items-center gap-4">
         {sectionsTotal > 0 && (
           <div className="text-right" aria-live="polite">
             {showScore ? (

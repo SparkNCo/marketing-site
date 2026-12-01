@@ -23,13 +23,14 @@ const primaryButtonClass =
 const backButtonClass =
   "inline-flex items-center gap-2 text-smalltext font-semibold text-foreground/70 hover:text-primary transition-colors";
 
-// Required questions on screen (all on screen when none are required), and
-// how many have an answer.
+// `shown` is every question on screen, including optional ones. `total` is
+// the required ones (or all of them, when none are required): that's what
+// has to be answered before the topic counts as done.
 export function sectionProgress(section: ChecklistSection, answers: Answers) {
   const shown = section.questions.filter((q) => isShown(q, answers));
   const counted = shown.some((q) => q.required) ? shown.filter((q) => q.required) : shown;
   const answered = counted.filter((q) => isAnswered(answers[q.id])).length;
-  return { answered, total: counted.length, done: answered === counted.length };
+  return { answered, total: counted.length, shown: shown.length, done: answered === counted.length };
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -109,12 +110,18 @@ export function ChecklistHome({
         <p className="text-body text-foreground/85">
           These topics are picked for what you're building. Work through them in any order and at your own pace.
         </p>
-        <div className="flex items-center gap-4">
-          <ProgressBar value={answered} total={total} label="Overall progress" />
-          <span className="shrink-0 text-smalltext text-foreground">
-            {answered} <span className="text-foreground/60">of {total} answered</span>
-          </span>
-        </div>
+        {/* Off-white with black text, so it stands out on the dark page. */}
+        <aside className="flex flex-col gap-4 bg-secondary p-6 text-[#0d0d0e] sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="text-sm uppercase tracking-[0.2em] text-[#0d0d0e]/60">A little extra guidance</p>
+            <h2 className="text-body font-bold text-[#0d0d0e]">Want a second set of eyes?</h2>
+            <p className="text-smalltext text-[#0d0d0e]/80">Talk through your project with someone who's built for what comes next.</p>
+          </div>
+          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${primaryButtonClass} shrink-0 text-center`}>
+            Book a consult
+          </a>
+        </aside>
+        <ProgressBar value={answered} total={total} label="Overall progress" />
       </header>
 
       {allDone && (
@@ -137,7 +144,7 @@ export function ChecklistHome({
         </p>
       )}
 
-      <section className="space-y-4" aria-labelledby="contents-heading">
+      <section className="space-y-4 mt-2" aria-labelledby="contents-heading">
         <div className="flex items-end justify-between gap-4">
           <h2 id="contents-heading" className="text-heading2 font-bold text-foreground">
             Table of contents
@@ -169,7 +176,7 @@ export function ChecklistHome({
                     </span>
                     {s.copy && <span className="block text-sm text-foreground/70">{s.copy}</span>}
                     <span className="block text-sm text-foreground/50">
-                      {p.total} question{p.total === 1 ? "" : "s"}
+                      {p.shown} question{p.shown === 1 ? "" : "s"}
                     </span>
                   </span>
                   <span
@@ -187,18 +194,6 @@ export function ChecklistHome({
           })}
         </ul>
       </section>
-
-      {/* Off-white with black text, so it stands out on the dark page. */}
-      <aside className="flex flex-col gap-4 bg-secondary p-6 text-[#0d0d0e] sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <p className="text-sm uppercase tracking-[0.2em] text-[#0d0d0e]/60">A little extra guidance</p>
-          <h2 className="text-body font-bold text-[#0d0d0e]">Want a second set of eyes?</h2>
-          <p className="text-smalltext text-[#0d0d0e]/80">Talk through your project with someone who's built for what comes next.</p>
-        </div>
-        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${primaryButtonClass} shrink-0 text-center`}>
-          Book a consult
-        </a>
-      </aside>
     </div>
   );
 }

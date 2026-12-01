@@ -55,7 +55,7 @@ export type Questionnaire = {
 
 export type Plan = {
   stage: string;
-  sections: { area: string; label: string; questions: Question[] }[];
+  sections: { area: string; label: string; copy?: string; questions: Question[] }[];
   modules: { id: string; label: string; source: "rule" | "ai"; reason?: string }[];
   overflow: { id: string; text: string; module: string }[];
   hidden: string[];
