@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../../pages/api/submissions/server";
 import { trackMetaPixel } from "../../lib/metaPixel";
-import { api } from "./api";
+import { api, type AssessmentStage } from "./api";
 import { AssessmentBar, SignInToSave } from "./AssessmentBar";
 import { ChecklistHome, SectionView, sectionProgress, type ChecklistSection } from "./Checklist";
 import { isShown, missingRequired, pageError } from "./conditions";
@@ -45,6 +45,12 @@ const linkClass = "text-sm text-foreground/60 underline hover:text-primary";
 
 const str = (v: AnswerValue | undefined) => (typeof v === "string" ? v.trim() : "");
 const TECH_STAGES = new Set(["building", "mvp", "scaling"]);
+
+function assessmentStage(v: AnswerValue | undefined): AssessmentStage {
+  const stage = str(v);
+  if (stage === "idea" || stage === "building" || stage === "mvp" || stage === "scaling") return stage;
+  throw new Error("Choose where you are with the product.");
+}
 
 // Short line under each scored topic. The plan sends `copy` once the
 // technical-review function includes it; until then these fill the gap.
@@ -406,14 +412,16 @@ export function AssessmentFlow() {
         name: str(answers.intro_name),
         company: str(answers.intro_company) || undefined,
         role: str(answers.intro_role),
+        stage: assessmentStage(answers.stage),
       };
       let reviewId = state.reviewId;
       const firstLead = !stateRef.current.leadTracked;
       // New run: creates the lead. Existing run (they edited their details):
       // updates it, so the report and the sign-in passcode use this email.
+      // Stage is saved here; later answers still go through /progress.
       if (reviewId) await api.intro(reviewId, introDetails);
       else reviewId = (await api.start(introDetails)).reviewId;
-      // The lead now has their email. Invite them back, alongside the save.
+      // The lead now has their email. Invite them back.
       // A failed send still lets them into the checklist.
       const linkSent = firstLead
         ? api
@@ -424,7 +432,6 @@ export function AssessmentFlow() {
             })
             .catch(() => undefined)
         : null;
-      await api.progress({ reviewId, answers: { stage: answers.stage }, lastQuestion: "stage" });
       await linkSent;
       // Done: open the checklist. The Lead event fires once.
       if (firstLead) {

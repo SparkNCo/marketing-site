@@ -48,13 +48,21 @@ async function postFunction(name: string, body: unknown): Promise<void> {
 
 type Progress = { reviewId: string; answers: Answers; lastQuestion?: string };
 
+export type AssessmentStage = "idea" | "building" | "mvp" | "scaling";
+
+type IntroDetails = {
+  email: string;
+  name: string;
+  company?: string;
+  role: string;
+  stage: AssessmentStage;
+};
+
 export const api = {
   questions: () => post<Questionnaire>("questions"),
-  start: (intro: { email: string; name: string; company?: string; role: string }) =>
-    post<{ reviewId: string }>("start", intro),
+  start: (intro: IntroDetails) => post<{ reviewId: string }>("start", intro),
   // The first page again on an existing run: updates the lead's details.
-  intro: (reviewId: string, intro: { email: string; name: string; company?: string; role: string }) =>
-    post<{ ok: true }>("intro", { reviewId, ...intro }),
+  intro: (reviewId: string, intro: IntroDetails) => post<{ ok: true }>("intro", { reviewId, ...intro }),
   progress: (p: Progress) => post<{ ok: true }>("progress", p),
   prefill: (p: Progress) => post<{ scope: Answers }>("prefill", p),
   plan: (p: Progress) => post<{ plan: Plan }>("plan", p),
