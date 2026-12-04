@@ -4,7 +4,7 @@ import { trackMetaPixel } from "../../lib/metaPixel";
 import { api, type AssessmentStage } from "./api";
 import { AssessmentBar, SignInToSave } from "./AssessmentBar";
 import { ChecklistHome, SectionView, sectionProgress, type ChecklistSection } from "./Checklist";
-import { isShown, missingRequired, pageError } from "./conditions";
+import { isAnswered, isShown, missingRequired, pageError } from "./conditions";
 import { QuestionField } from "./QuestionField";
 import { ResultsView } from "./ResultsView";
 import { clearAssessment, emptyAssessment, loadAssessment, saveAssessment, type SavedAssessment } from "./storage";
@@ -19,10 +19,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../ui/alert-dialog";
-import type { AnswerValue, Answers, IdeaEnrichment, Plan, Questionnaire, Results, ResumedReview } from "./types";
+import type { AnswerValue, Answers, IdeaEnrichment, Plan, Question, Questionnaire, Results, ResumedReview } from "./types";
 
 // /assessment (SPA-586):
-//   1. First page, required: name, email, company, role and stage.
+//   1. First visit: stage, then the concerns they picked, then company and
+//      role, then name and email. Nothing is saved until the last step.
+//      Concerns go out on /start as `concerns`. Editing details later shows
+//      the full form again.
 //   2. Checklist: Product scope, Governance (not in Idea) and Data privacy,
 //      then the plan's areas (or the Idea question groups), in any order.
 //      Finishing a context module recalculates the plan, which can add
@@ -50,6 +53,12 @@ function assessmentStage(v: AnswerValue | undefined): AssessmentStage {
   const stage = str(v);
   if (stage === "idea" || stage === "building" || stage === "mvp" || stage === "scaling") return stage;
   throw new Error("Choose where you are with the product.");
+}
+
+function concernsOf(v: AnswerValue | undefined, stage: string): string[] {
+  const allowed = new Set(concernsForStage(stage).map((option) => option.value));
+  if (!Array.isArray(v)) return [];
+  return v.filter((item) => allowed.has(item));
 }
 
 // Short line under each scored topic. The plan sends `copy` once the
@@ -171,6 +180,9 @@ export function AssessmentFlow() {
   const [showMissing, setShowMissing] = useState(false);
   const [session, setSession] = useState<{ token: string; email: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  // Edit your details keeps the full form for that visit, even if changing
+  // the stage clears intakeDone. A first visit uses the three-step flow.
+  const [editingDetails, setEditingDetails] = useState(false);
   const [planning, setPlanning] = useState(false);
   const [planRetry, setPlanRetry] = useState(0);
   // Modules the last recalculation added ("New") or added questions to
@@ -381,13 +393,20 @@ export function AssessmentFlow() {
       setEnrichment(null);
       setNewKeys(new Map());
     }
-    setState((s) => ({
-      ...s,
-      answers: { ...s.answers, [id]: value },
-      dirty: true,
-      ...(stageChanged && { plan: null, plannedKey: "", score: null, scoredKey: "", intakeDone: false }),
-      updatedAt: new Date().toISOString(),
-    }));
+    setState((s) => {
+      const answers = { ...s.answers, [id]: value };
+      // A new stage shows a different set of concerns. Drop ones that no longer apply.
+      if (stageChanged && typeof value === "string" && Array.isArray(answers.concerns)) {
+        answers.concerns = concernsOf(answers.concerns, value);
+      }
+      return {
+        ...s,
+        answers,
+        dirty: true,
+        ...(stageChanged && { plan: null, plannedKey: "", score: null, scoredKey: "", intakeDone: false }),
+        updatedAt: new Date().toISOString(),
+      };
+    });
   }
 
   // ── First page ───────────────────────────────────────────────────────────
@@ -416,11 +435,12 @@ export function AssessmentFlow() {
       };
       let reviewId = state.reviewId;
       const firstLead = !stateRef.current.leadTracked;
-      // New run: creates the lead. Existing run (they edited their details):
-      // updates it, so the report and the sign-in passcode use this email.
-      // Stage is saved here; later answers still go through /progress.
+      // New run: creates the lead, including the concerns they picked.
+      // Existing run (they edited their details): updates it, so the report
+      // and the sign-in passcode use this email. Stage is saved here; later
+      // answers still go through /progress.
       if (reviewId) await api.intro(reviewId, introDetails);
-      else reviewId = (await api.start(introDetails)).reviewId;
+      else reviewId = (await api.start({ ...introDetails, concerns: concernsOf(answers.concerns, introDetails.stage) })).reviewId;
       // The lead now has their email. Invite them back.
       // A failed send still lets them into the checklist.
       const linkSent = firstLead
@@ -438,6 +458,7 @@ export function AssessmentFlow() {
         trackMetaPixel("Lead", { content_name: "Spark Assessment", content_category: "Assessment Lead" });
       }
       update({ reviewId, intakeDone: true, leadTracked: true, dirty: false });
+      setEditingDetails(false);
       setView({ kind: "home" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -469,6 +490,7 @@ export function AssessmentFlow() {
     setResults(null);
     setEnrichment(null);
     setNewKeys(new Map());
+    setEditingDetails(false);
     setView({ kind: "intake" });
   }
 
@@ -570,7 +592,14 @@ export function AssessmentFlow() {
         />
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <p className="flex flex-wrap gap-x-6 gap-y-2">
-            <button type="button" className={linkClass} onClick={() => setView({ kind: "intake" })}>
+            <button
+              type="button"
+              className={linkClass}
+              onClick={() => {
+                setEditingDetails(true);
+                setView({ kind: "intake" });
+              }}
+            >
               Edit your details
             </button>
             <button type="button" className={linkClass} onClick={() => setConfirmReset(true)}>
@@ -599,6 +628,7 @@ export function AssessmentFlow() {
         error={error}
         onNext={next}
         onBack={state.intakeDone ? () => setView({ kind: "home" }) : null}
+        fullForm={editingDetails}
       />
     );
   }
@@ -656,9 +686,37 @@ type IntakeProps = {
   onNext: () => void;
   // Set when they came back to edit their details from the checklist.
   onBack: (() => void) | null;
+  // The full form they already filled. A first visit uses the three steps.
+  fullForm: boolean;
 };
 
-function IntakePage({ title, copy, questions, answers, onChange, busy, showMissing, error, onNext, onBack }: Readonly<IntakeProps>) {
+function IntakePage({
+  title,
+  copy,
+  questions,
+  answers,
+  onChange,
+  busy,
+  showMissing,
+  error,
+  onNext,
+  onBack,
+  fullForm,
+}: Readonly<IntakeProps>) {
+  if (!fullForm) {
+    return (
+      <IntakeWizard
+        questions={questions}
+        answers={answers}
+        onChange={onChange}
+        busy={busy}
+        showMissing={showMissing}
+        error={error}
+        onNext={onNext}
+      />
+    );
+  }
+
   // Recomputed as they answer, so the message and highlights clear on their own.
   const validation = showMissing ? pageError(questions, answers) : null;
   const missing = new Set(showMissing ? missingRequired(questions, answers) : []);
@@ -687,7 +745,14 @@ function IntakePage({ title, copy, questions, answers, onChange, busy, showMissi
         {questions
           .filter((q) => isShown(q, answers))
           .map((q) => (
-            <QuestionField key={q.id} question={q} answers={answers} onChange={onChange} missing={missing.has(q.id)} />
+            <QuestionField
+              key={q.id}
+              question={q}
+              answers={answers}
+              onChange={onChange}
+              missing={missing.has(q.id)}
+              hideRequiredMark
+            />
           ))}
       </fieldset>
 
@@ -707,6 +772,257 @@ function IntakePage({ title, copy, questions, answers, onChange, busy, showMissi
           {busy && <Spinner className="size-4" />}
           {busy ?? "Continue to your checklist"}
         </button>
+      </div>
+    </form>
+  );
+}
+
+// First visit only. The value of the report sits above the question, and
+// why this step is being asked is in that same line. Stage moves on as soon
+// as it's chosen. Concerns, company, and role wait for Continue. The lead
+// is created only from the last button.
+const WIZARD_STEPS: { ids: string[]; kicker: string; title: string; body: string }[] = [
+  {
+    ids: ["stage"],
+    kicker: "Free code scan & report",
+    title: "From vibe coded to production ready",
+    body: "A free code scan and report on the gap between a product that demos well and one that holds up in production. We start with where it is today, because an idea, a build in progress, a live MVP, and something already scaling fail in different places — and the checklist changes with your answer.",
+  },
+  {
+    ids: ["concerns"],
+    kicker: "What the report leads with",
+    title: "What should we lead with?",
+    body: "Pick every gap you want the report to open on. The scan still covers the whole product. These tell us which failures you're already worried about, so it starts there instead of with a generic list.",
+  },
+  {
+    ids: ["intro_company", "intro_role"],
+    kicker: "Written for your company",
+    title: "The risks depend on who's asking",
+    body: "A founder, an engineering lead, and a product owner don't read the same report. Your company and your role decide how we write up the gaps you just picked.",
+  },
+  {
+    ids: ["intro_name", "intro_email"],
+    kicker: "Your personalized report",
+    title: "We'll send the scan to you",
+    body: "Your name and email are how that report reaches you, and how you get back to this assessment. We save them only when you continue — nothing is sent before that.",
+  },
+];
+
+// Order is the order shown. A concern is listed only for the stages in `stages`.
+const CONCERN_OPTIONS: { value: string; label: string; stages: readonly AssessmentStage[] }[] = [
+  { value: "not_ready_for_launch", label: "Not be ready for launch?", stages: ["idea", "building"] },
+  { value: "no_users", label: "Struggle to get users?", stages: ["idea", "building", "mvp"] },
+  { value: "get_hacked", label: "Get hacked?", stages: ["building", "mvp", "scaling"] },
+  { value: "break_on_features", label: "Break when you add features?", stages: ["idea", "building", "mvp", "scaling"] },
+  { value: "go_down_silently", label: "Go down silently?", stages: ["mvp", "scaling"] },
+  { value: "slow_with_users", label: "Slow down with a lot of users?", stages: ["idea", "scaling"] },
+  { value: "cost_too_much", label: "Cost too much to run?", stages: ["idea", "mvp", "scaling"] },
+  { value: "no_revenue", label: "Not generate revenue?", stages: ["idea", "building", "mvp"] },
+  { value: "leak_user_data", label: "Leak your users' data?", stages: ["idea", "mvp", "scaling"] },
+  { value: "fail_enterprise_review", label: "Lose B2B procurement review?", stages: ["idea", "building", "mvp", "scaling"] },
+  { value: "messy_for_ai", label: "Get too messy for AI to handle?", stages: ["building", "mvp", "scaling"] },
+  { value: "lose_data", label: "Lose data with no backup?", stages: ["scaling"] },
+  { value: "fail_compliance", label: "Be out of compliance (GDPR, HIPAA, SOC 2)?", stages: ["idea", "mvp", "scaling"] },
+  { value: "risky_ai", label: "Give wrong or risky AI answers?", stages: ["building", "mvp", "scaling"] },
+  { value: "ship_slowly", label: "Ship features too slowly?", stages: ["scaling"] },
+  { value: "churning_users", label: "Lose users after signup?", stages: ["scaling"] },
+  { value: "hard_to_use", label: "Become hard to use over time?", stages: ["scaling"] },
+  { value: "glitch_on_mobile", label: "Glitch on mobile?", stages: ["building", "mvp"] },
+  { value: "hard_to_hand_off", label: "Be hard to hand to a new developer?", stages: ["building"] },
+  { value: "investor_diligence", label: "Fail investor due diligence?", stages: ["idea", "building", "mvp"] },
+  { value: "bad_reviews", label: "Get bad reviews?", stages: ["mvp"] },
+  { value: "bots_and_spam", label: "Get abused by bots or spammers?", stages: ["scaling"] },
+  { value: "vendor_locked", label: "Get vendor locked?", stages: ["scaling"] },
+  { value: "nobody_will_pay", label: "Solve a problem nobody will pay for?", stages: ["idea", "building"] },
+  { value: "miss_user_needs", label: "Miss what users actually need?", stages: ["idea", "building", "mvp"] },
+  { value: "confusing_for_new_users", label: "Be unintuitive for new users?", stages: ["building", "mvp"] },
+];
+
+function concernsForStage(stage: string | undefined) {
+  return CONCERN_OPTIONS.filter((option) => !!stage && option.stages.includes(stage as AssessmentStage));
+}
+
+function concernsQuestion(stage: AnswerValue | undefined): Question {
+  return {
+    id: "concerns",
+    text: "What are you most worried about?",
+    type: "multi",
+    required: true,
+    options: concernsForStage(typeof stage === "string" ? stage : undefined).map(({ value, label }) => ({ value, label })),
+  };
+}
+
+const WIZARD_LABELS: Record<string, string> = {
+  intro_company: "Which company do you work for?",
+  intro_name: "What's your name?",
+};
+
+function wizardQuestion(q: Question): Question {
+  const text = WIZARD_LABELS[q.id];
+  if (q.id === "intro_company") return { ...q, text: text ?? q.text, required: true };
+  if (!text) return q;
+  return { ...q, text };
+}
+
+function stepForAnswers(answers: Answers): number {
+  if (!isAnswered(answers.stage)) return 0;
+  if (concernsOf(answers.concerns, str(answers.stage)).length === 0) return 1;
+  if (!isAnswered(answers.intro_company) || !isAnswered(answers.intro_role)) return 2;
+  return 3;
+}
+
+function IntakeWizard({
+  questions,
+  answers,
+  onChange,
+  busy,
+  showMissing,
+  error,
+  onNext,
+}: Readonly<Omit<IntakeProps, "title" | "copy" | "onBack" | "fullForm">>) {
+  const [step, setStep] = useState(() => stepForAnswers(answers));
+  const [concernsMissing, setConcernsMissing] = useState(false);
+  const [detailsMissing, setDetailsMissing] = useState(false);
+  const stepMeta = WIZARD_STEPS[step];
+  const shown =
+    step === 1
+      ? [concernsQuestion(answers.stage)]
+      : stepMeta.ids.flatMap((id) => {
+          const q = questions.find((item) => item.id === id);
+          return q && isShown(q, answers) ? [wizardQuestion(q)] : [];
+        });
+  const validation = showMissing ? pageError(shown, answers) : null;
+  const missing = new Set(showMissing ? missingRequired(shown, answers) : []);
+  const pickedConcerns = concernsOf(answers.concerns, str(answers.stage));
+  if (concernsMissing && pickedConcerns.length === 0) missing.add("concerns");
+  if (detailsMissing) for (const id of missingRequired(shown, answers)) missing.add(id);
+  const concernsError =
+    concernsMissing && pickedConcerns.length === 0 ? "Pick at least one. It's highlighted above." : null;
+  const detailsError = detailsMissing ? pageError(shown, answers) : null;
+  const message = validation ?? concernsError ?? detailsError ?? (step === 3 ? error : null);
+
+  const go = (nextStep: number) => setStep(nextStep);
+
+  useEffect(() => {
+    const id = step === 2 ? "intro_company" : step === 3 ? "intro_name" : null;
+    if (!id) return;
+    const frame = requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>(`#q-${id} input`)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [step]);
+
+  const onWizardChange = (id: string, value: AnswerValue) => {
+    onChange(id, value);
+    if (id === "concerns" && Array.isArray(value) && value.length > 0) setConcernsMissing(false);
+    if (step === 0 && id === "stage" && isAnswered(value)) go(1);
+  };
+
+  const continueConcerns = () => {
+    if (pickedConcerns.length === 0) {
+      setConcernsMissing(true);
+      document.getElementById("q-concerns")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    setConcernsMissing(false);
+    go(2);
+  };
+
+  const continueDetails = () => {
+    if (pageError(shown, answers)) {
+      setDetailsMissing(true);
+      const first = missingRequired(shown, answers)[0];
+      if (first) document.getElementById(`q-${first}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    setDetailsMissing(false);
+    go(3);
+  };
+
+  const submit = () => {
+    if (!isAnswered(answers.stage)) {
+      go(0);
+      return;
+    }
+    if (concernsOf(answers.concerns, str(answers.stage)).length === 0) {
+      setConcernsMissing(true);
+      go(1);
+      return;
+    }
+    if (!isAnswered(answers.intro_company) || !isAnswered(answers.intro_role)) {
+      setDetailsMissing(true);
+      go(2);
+      return;
+    }
+    onNext();
+  };
+
+  return (
+    <form
+      id="intake-wizard"
+      className="scroll-mt-32 space-y-10"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (step === 1) continueConcerns();
+        if (step === 2) continueDetails();
+        if (step === 3) submit();
+      }}
+    >
+      <div className="flex items-center gap-3" aria-hidden="true">
+        {WIZARD_STEPS.map((item, i) => (
+          <span key={item.kicker} className={`h-1 w-10 ${i <= step ? "bg-primary" : "bg-foreground/15"}`} />
+        ))}
+      </div>
+      <p className="sr-only">
+        Step {step + 1} of {WIZARD_STEPS.length}
+      </p>
+
+      <header className="space-y-3">
+        <p className="text-sm uppercase tracking-[0.2em] text-primary">{stepMeta.kicker}</p>
+        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">{stepMeta.title}</h1>
+        <p className="text-body text-foreground/85">{stepMeta.body}</p>
+      </header>
+
+      <fieldset
+        disabled={!!busy}
+        aria-busy={!!busy}
+        className={`space-y-8 transition-opacity ${busy ? "pointer-events-none opacity-60" : ""}`}
+      >
+        {shown.map((q) => (
+          <QuestionField
+            key={q.id}
+            question={q}
+            answers={answers}
+            onChange={onWizardChange}
+            missing={missing.has(q.id)}
+            hideRequiredMark
+          />
+        ))}
+      </fieldset>
+
+      {message && (
+        <p role="alert" className="text-smalltext text-red-400">
+          {message}
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-4">
+        {step > 0 && (
+          <button type="button" className={linkClass} onClick={() => go(step - 1)} disabled={!!busy}>
+            Back
+          </button>
+        )}
+        {(step === 1 || step === 2) && (
+          <button type="submit" className={`${nextButtonClass} ml-auto`} disabled={!!busy}>
+            Continue
+          </button>
+        )}
+        {step === 3 && (
+          <button type="submit" className={`${nextButtonClass} ml-auto inline-flex items-center gap-2`} disabled={!!busy}>
+            {busy && <Spinner className="size-4" />}
+            {busy ?? "Access your Assessment"}
+          </button>
+        )}
       </div>
     </form>
   );

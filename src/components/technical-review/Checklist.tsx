@@ -35,6 +35,12 @@ export function sectionProgress(section: ChecklistSection, answers: Answers) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+const REPORT_INCLUDES = [
+  { n: "01", text: "A Production Readiness Score" },
+  { n: "02", text: "Tailored Recommendations" },
+  { n: "03", text: "A Guide for your AI Coding Agent" },
+];
+
 function ProgressBar({ value, total, label }: Readonly<{ value: number; total: number; label: string }>) {
   const pct = total ? Math.round((value / total) * 100) : 0;
   return (
@@ -99,28 +105,36 @@ export function ChecklistHome({
   const answered = progress.reduce((n, p) => n + p.answered, 0);
   const total = progress.reduce((n, p) => n + p.total, 0);
   const allDone = canFinish && progress.every((p) => p.done);
+  const nextIndex = progress.findIndex((p) => !p.done);
+  const nextSection = nextIndex >= 0 ? sections[nextIndex] : null;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-4">
       <header className="space-y-4">
-        <p className="text-smalltext uppercase tracking-[0.2em] text-primary">Your assessment checklist</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
-          Build with confidence. <span className="text-foreground/60">Start with the foundations.</span>
-        </h1>
+        <p className="text-smalltext uppercase tracking-[0.2em] text-primary">Your technical assessment</p>
+        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">Build with Confidence</h1>
         <p className="text-body text-foreground/85">
-          These topics are picked for what you're building. Work through them in any order and at your own pace.
+          Complete the modules below to generate a report of where you are today, and where you need to be for a secure and profitable venture.
         </p>
-        {/* Off-white with black text, so it stands out on the dark page. */}
-        <aside className="flex flex-col gap-4 bg-secondary p-6 text-[#0d0d0e] sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p className="text-sm uppercase tracking-[0.2em] text-[#0d0d0e]/60">A little extra guidance</p>
-            <h2 className="text-body font-bold text-[#0d0d0e]">Want a second set of eyes?</h2>
-            <p className="text-smalltext text-[#0d0d0e]/80">Talk through your project with someone who's built for what comes next.</p>
-          </div>
-          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${primaryButtonClass} shrink-0 text-center`}>
-            Book a consult
-          </a>
-        </aside>
+        <div className="space-y-3 py-2">
+          <p className="text-sm uppercase tracking-[0.2em] text-foreground/50">Your report will include</p>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {REPORT_INCLUDES.map((item) => (
+              <li key={item.n} className="border border-foreground/20 px-4 py-4">
+                <span className="font-title text-sm font-semibold tracking-[0.14em] text-primary">{item.n}</span>
+                <p className="mt-2 font-title text-[17px] font-semibold leading-snug text-foreground">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-body text-foreground/85 py-3">
+            From there, you can book 30 minutes with us to walk you through your report and review your codebase.
+          </p>
+          {nextSection ? (
+            <button type="button" className={primaryButtonClass} onClick={() => onOpen(nextSection.key)}>
+               Ready to get started?
+            </button>
+          ) : null}
+        </div>
         <ProgressBar value={answered} total={total} label="Overall progress" />
       </header>
 
@@ -194,6 +208,20 @@ export function ChecklistHome({
           })}
         </ul>
       </section>
+
+      {/* Off-white with black text, so it stands out on the dark page. */}
+      <aside className="flex flex-col gap-4 bg-secondary p-6 text-[#0d0d0e] sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <p className="text-sm uppercase tracking-[0.2em] text-[#0d0d0e]/60">code scan and consult</p>
+          <h2 className="text-body font-bold text-[#0d0d0e]">Want a second set of eyes?</h2>
+          <p className="text-smalltext text-[#0d0d0e]/80">
+            Book a 30 minute call with a specialist who can review both your code and your business, and help guide you to your next step
+          </p>
+        </div>
+        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${primaryButtonClass} shrink-0 text-center`}>
+          Book a consult
+        </a>
+      </aside>
     </div>
   );
 }

@@ -25,9 +25,19 @@ type Props = {
   placeholder?: string | null;
   // Required and still unanswered after they pressed Next.
   missing?: boolean;
+  // The intake steps say what's needed in the question itself.
+  hideRequiredMark?: boolean;
 };
 
-export function QuestionField({ question: q, answers, onChange, hint, placeholder, missing = false }: Readonly<Props>) {
+export function QuestionField({
+  question: q,
+  answers,
+  onChange,
+  hint,
+  placeholder,
+  missing = false,
+  hideRequiredMark = false,
+}: Readonly<Props>) {
   const value = answers[q.id];
   const labelId = `${q.id}-label`;
 
@@ -53,12 +63,12 @@ export function QuestionField({ question: q, answers, onChange, hint, placeholde
             legend, since a fieldset's legend has to come first. */}
         {q.subtitle && <span className="mb-1 block text-sm font-normal italic text-foreground/60">{q.subtitle}</span>}
         {questionText(q, answers)}
-        {q.required && (
-          <>
-            <span aria-hidden="true" className="ml-1 text-primary">*</span>
-            <span className="sr-only"> (required)</span>
-          </>
+        {q.required && !hideRequiredMark && (
+          <span aria-hidden="true" className="ml-1 text-primary">
+            *
+          </span>
         )}
+        {q.required && <span className="sr-only"> (required)</span>}
         {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-foreground/50">(optional)</span>} */}
         {missing && <span className="ml-2 text-smalltext font-normal text-red-400">Required</span>}
       </legend>

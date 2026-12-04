@@ -60,7 +60,7 @@ type IntroDetails = {
 
 export const api = {
   questions: () => post<Questionnaire>("questions"),
-  start: (intro: IntroDetails) => post<{ reviewId: string }>("start", intro),
+  start: (intro: IntroDetails & { concerns: string[] }) => post<{ reviewId: string }>("start", intro),
   // The first page again on an existing run: updates the lead's details.
   intro: (reviewId: string, intro: IntroDetails) => post<{ ok: true }>("intro", { reviewId, ...intro }),
   progress: (p: Progress) => post<{ ok: true }>("progress", p),
