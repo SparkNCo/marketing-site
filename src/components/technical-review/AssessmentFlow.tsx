@@ -804,7 +804,7 @@ const WIZARD_STEPS: { ids: string[]; kicker: string; title: string; body: string
     ids: ["intro_name", "intro_email"],
     kicker: "Your personalized report",
     title: "Where should we send your report?",
-    body: "We'll send you a link to your assessment so you can work on it as your own pace, and a final copy of your report when you're done as well.",
+    body: "We'll send you a link to your assessment so you can work on it at your own pace, and a final copy of your report when you're done as well.",
   },
 ];
 
@@ -845,7 +845,7 @@ function concernsForStage(stage: string | undefined) {
 function concernsQuestion(stage: AnswerValue | undefined): Question {
   return {
     id: "concerns",
-    text: "Are you worried your all will...",
+    text: "Are you worried your app will...",
     type: "multi",
     required: true,
     options: concernsForStage(typeof stage === "string" ? stage : undefined).map(({ value, label }) => ({ value, label })),
