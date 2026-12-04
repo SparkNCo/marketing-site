@@ -784,27 +784,27 @@ function IntakePage({
 const WIZARD_STEPS: { ids: string[]; kicker: string; title: string; body: string }[] = [
   {
     ids: ["stage"],
-    kicker: "Free code scan & report",
+    kicker: "Free code review & report",
     title: "From vibe coded to production ready",
-    body: "A free code scan and report on the gap between a product that demos well and one that holds up in production. We start with where it is today, because an idea, a build in progress, a live MVP, and something already scaling fail in different places — and the checklist changes with your answer.",
+    body: "Find the gaps between a product that demos well and one your business can rely on.",
   },
   {
     ids: ["concerns"],
-    kicker: "What the report leads with",
-    title: "What should we lead with?",
-    body: "Pick every gap you want the report to open on. The scan still covers the whole product. These tell us which failures you're already worried about, so it starts there instead of with a generic list.",
+    kicker: "Prevalent risks",
+    title: "Where should we start?",
+    body: "Pick what weighs most on your mind. We'll start there, but the assessment still covers everything.",
   },
   {
     ids: ["intro_company", "intro_role"],
-    kicker: "Written for your company",
-    title: "The risks depend on who's asking",
-    body: "A founder, an engineering lead, and a product owner don't read the same report. Your company and your role decide how we write up the gaps you just picked.",
+    kicker: "Who you are",
+    title: "A report written for you",
+    body: "Whether you own the software, the product, or the whole company, the report has to make sense for you.",
   },
   {
     ids: ["intro_name", "intro_email"],
     kicker: "Your personalized report",
-    title: "We'll send the scan to you",
-    body: "Your name and email are how that report reaches you, and how you get back to this assessment. We save them only when you continue — nothing is sent before that.",
+    title: "Where should we send your report?",
+    body: "We'll send you a link to your assessment so you can work on it as your own pace, and a final copy of your report when you're done as well.",
   },
 ];
 
@@ -819,7 +819,7 @@ const CONCERN_OPTIONS: { value: string; label: string; stages: readonly Assessme
   { value: "cost_too_much", label: "Cost too much to run?", stages: ["idea", "mvp", "scaling"] },
   { value: "no_revenue", label: "Not generate revenue?", stages: ["idea", "building", "mvp"] },
   { value: "leak_user_data", label: "Leak your users' data?", stages: ["idea", "mvp", "scaling"] },
-  { value: "fail_enterprise_review", label: "Lose B2B procurement review?", stages: ["idea", "building", "mvp", "scaling"] },
+  { value: "fail_enterprise_review", label: "Fail an enterprise review?", stages: ["idea", "building", "mvp", "scaling"] },
   { value: "messy_for_ai", label: "Get too messy for AI to handle?", stages: ["building", "mvp", "scaling"] },
   { value: "lose_data", label: "Lose data with no backup?", stages: ["scaling"] },
   { value: "fail_compliance", label: "Be out of compliance (GDPR, HIPAA, SOC 2)?", stages: ["idea", "mvp", "scaling"] },
@@ -845,7 +845,7 @@ function concernsForStage(stage: string | undefined) {
 function concernsQuestion(stage: AnswerValue | undefined): Question {
   return {
     id: "concerns",
-    text: "What are you most worried about?",
+    text: "Are you worried your all will...",
     type: "multi",
     required: true,
     options: concernsForStage(typeof stage === "string" ? stage : undefined).map(({ value, label }) => ({ value, label })),

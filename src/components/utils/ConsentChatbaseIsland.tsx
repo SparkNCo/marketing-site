@@ -5,8 +5,15 @@ import { AppContext } from "../../lib/AppProvider";
 import ChatbaseWidget from "./ChatbaseWidget";
 import CookieBanner from "./CookieBanner";
 
+type ConsentChatbaseIslandProps = Readonly<{
+  /** Assessment pages keep the cookie banner and leave the chat bubble off. */
+  hideChat?: boolean;
+}>;
+
 /** Single `client:load` island: shared consent state for banner + Chatbase. */
-export default function ConsentChatbaseIsland() {
+export default function ConsentChatbaseIsland({
+  hideChat = false,
+}: ConsentChatbaseIslandProps) {
   const app = useContext(AppContext);
   const [consent, setConsent] = useState<string | null>(null);
 
@@ -29,7 +36,7 @@ export default function ConsentChatbaseIsland() {
         cookieConsent={cookieConsent}
         onCookieConsentChange={updateConsent}
       />
-      <ChatbaseWidget cookieConsent={cookieConsent} />
+      {hideChat ? null : <ChatbaseWidget cookieConsent={cookieConsent} />}
     </>
   );
 }

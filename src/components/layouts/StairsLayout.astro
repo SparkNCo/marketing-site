@@ -5,6 +5,8 @@ import Posthog from "../posthog.astro";
 import ConsentChatbaseIsland from "../utils/ConsentChatbaseIsland";
 
 const location = Astro.url.pathname;
+const hideChat =
+  location === "/assessment" || location.startsWith("/assessment/");
 ---
 
 <html lang="en">
@@ -28,7 +30,7 @@ const location = Astro.url.pathname;
   <body class="bg-background">
     <Stairs location="{location}" client:load>
       <slot />
-      <ConsentChatbaseIsland client:load />
+      <ConsentChatbaseIsland client:load hideChat={hideChat} />
     </Stairs>
   </body>
   <!-- foreground -->
