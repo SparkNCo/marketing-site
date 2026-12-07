@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import PrimaryButton from "../primary-button";
 import { useApp } from "../../../lib/AppProvider";
@@ -23,9 +23,16 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
   buttonClassName = "",
 }) => {
   const { leadEmail, setLeadEmail, setLeadId } = useApp();
+  // Several of these are on the landing at once: each its own error's id.
+  const errorId = useId();
 
   const [email, setEmail] = useState(leadEmail || "");
-  const [error, setError] = useState("");
+  // When the error shows: from the first time they leave the field (so the
+  // first keystrokes of an email aren't flagged) or press Let's Go, and from
+  // the start when the email arrived already set (captured earlier). From
+  // then on it follows every change: a valid email clears it.
+  const [touched, setTouched] = useState(() => !!(leadEmail ?? "").trim());
+  const [submitted, setSubmitted] = useState(false);
   const [shake, setShake] = useState(false);
 
   const submitMutation = useMutation({
@@ -42,17 +49,19 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
 
+  const cleanEmail = email.trim();
+  // An empty field is only an error once they've tried to go on with it.
+  const showError = !isValidEmail(cleanEmail) && (submitted || (touched && cleanEmail !== ""));
+  const error = showError ? "Please enter a valid email" : "";
+
   const handleSubmit = () => {
-    const cleanEmail = email.trim();
+    setSubmitted(true);
 
     if (!isValidEmail(cleanEmail)) {
-      setError("Please enter a valid email");
       setShake(true);
       setTimeout(() => setShake(false), 400);
       return;
     }
-
-    setError("");
 
     // ✅ Save globally
     setLeadEmail(cleanEmail);
@@ -87,18 +96,20 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
           type="email"
           placeholder="Enter your email"
           value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            setError("");
-          }}
+          onChange={(e) => setEmail(e.target.value)}
+          onBlur={() => setTouched(true)}
           onKeyDown={(e) => {
             if (e.key === "Enter") handleSubmit();
           }}
+          aria-invalid={showError || undefined}
+          aria-describedby={showError ? errorId : undefined}
           className="flex-1 px-4 py-3 outline-none text-background text-body "
         />
       </div>
 
       <p
+        id={errorId}
+        role={showError ? "alert" : undefined}
         className={`
           text-red-500 text-smalltext mt-2 min-h-[20px]
           transition-opacity duration-200

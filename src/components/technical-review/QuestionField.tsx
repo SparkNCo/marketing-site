@@ -17,6 +17,56 @@ function choiceClass(selected: boolean) {
   ].join(" ");
 }
 
+// The browser's autofill hint for a text or email question.
+function autoCompleteFor(q: Question): string {
+  if (q.type === "email") return "email";
+  if (q.id === "intro_name") return "name";
+  if (q.id === "intro_company") return "organization";
+  return "off";
+}
+
+// An email or text question's input, with its error (if any) right under it.
+function TextInput({
+  question: q,
+  value,
+  placeholder,
+  labelId,
+  error,
+  onChange,
+  onBlur,
+}: Readonly<{
+  question: Question;
+  value: string;
+  placeholder: string;
+  labelId: string;
+  error: string | null;
+  onChange: (id: string, value: AnswerValue) => void;
+  onBlur?: (id: string) => void;
+}>) {
+  const errorId = `${q.id}-error`;
+  return (
+    <>
+      <input
+        type={q.type === "email" ? "email" : "text"}
+        autoComplete={autoCompleteFor(q)}
+        className={inputClass}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(q.id, e.target.value)}
+        onBlur={onBlur ? () => onBlur(q.id) : undefined}
+        aria-labelledby={labelId}
+        aria-invalid={!!error || undefined}
+        aria-describedby={error ? errorId : undefined}
+      />
+      {error && (
+        <p id={errorId} role="alert" className="text-smalltext text-red-400">
+          {error}
+        </p>
+      )}
+    </>
+  );
+}
+
 type Props = {
   question: Question;
   answers: Answers;
@@ -25,9 +75,23 @@ type Props = {
   placeholder?: string | null;
   // Required and still unanswered after they pressed Next.
   missing?: boolean;
+  // The value is filled in but not accepted (e.g. an invalid email), shown
+  // under the input as soon as it's set — see conditions.ts → fieldError.
+  error?: string | null;
+  // The text input lost focus (to start showing `error` from then on).
+  onBlur?: (id: string) => void;
 };
 
-export function QuestionField({ question: q, answers, onChange, hint, placeholder, missing = false }: Readonly<Props>) {
+export function QuestionField({
+  question: q,
+  answers,
+  onChange,
+  hint,
+  placeholder,
+  missing = false,
+  error = null,
+  onBlur,
+}: Readonly<Props>) {
   const value = answers[q.id];
   const labelId = `${q.id}-label`;
 
@@ -44,9 +108,9 @@ export function QuestionField({ question: q, answers, onChange, hint, placeholde
   return (
     <fieldset
       id={`q-${q.id}`}
-      className={`space-y-3 scroll-mt-32 ${missing ? "border-l-2 border-red-400 pl-4" : ""}`}
+      className={`space-y-3 scroll-mt-32 ${missing || error ? "border-l-2 border-red-400 pl-4" : ""}`}
       aria-labelledby={labelId}
-      aria-invalid={missing || undefined}
+      aria-invalid={missing || !!error || undefined}
     >
       <legend id={labelId} className="text-body font-semibold text-foreground">
         {/* The technical subtitle sits just above the question. Inside the
@@ -65,14 +129,14 @@ export function QuestionField({ question: q, answers, onChange, hint, placeholde
       {hint && <p className="-mt-1 text-sm text-primary/90">{hint}</p>}
 
       {(q.type === "email" || q.type === "text") && (
-        <input
-          type={q.type === "email" ? "email" : "text"}
-          autoComplete={q.type === "email" ? "email" : q.id === "intro_name" ? "name" : q.id === "intro_company" ? "organization" : "off"}
-          className={inputClass}
+        <TextInput
+          question={q}
           value={typeof value === "string" ? value : ""}
           placeholder={placeholder ?? q.placeholder ?? ""}
-          onChange={(e) => onChange(q.id, e.target.value)}
-          aria-labelledby={labelId}
+          labelId={labelId}
+          error={error}
+          onChange={onChange}
+          onBlur={onBlur}
         />
       )}
 

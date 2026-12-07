@@ -30,6 +30,16 @@ export function missingRequired(questions: Question[], answers: Answers): string
   return questions.filter((q) => isShown(q, answers) && q.required && !isAnswered(answers[q.id])).map((q) => q.id);
 }
 
+export const INVALID_EMAIL = "Please enter a valid email.";
+
+// A filled-in value the question doesn't accept (today: an email that isn't
+// one), or null. Empty isn't an error here: that's `missingRequired`. Shown
+// under the field as soon as the value is set (see QuestionField's `error`).
+export function fieldError(q: Question, value: Answers[string]): string | null {
+  if (q.type === "email" && isAnswered(value) && !EMAIL.test(String(value).trim())) return INVALID_EMAIL;
+  return null;
+}
+
 // What stops the page from moving on, or null when it can. The questions
 // themselves are highlighted on the page (see QuestionField's `missing`).
 export function pageError(questions: Question[], answers: Answers): string | null {
@@ -37,10 +47,8 @@ export function pageError(questions: Question[], answers: Answers): string | nul
   if (missing === 1) return "One question still needs an answer. It's highlighted above.";
   if (missing > 1) return `${missing} questions still need an answer. They're highlighted above.`;
   for (const q of questions) {
-    const value = answers[q.id];
-    if (isShown(q, answers) && q.type === "email" && isAnswered(value) && !EMAIL.test(String(value).trim())) {
-      return "Please enter a valid email.";
-    }
+    const error = isShown(q, answers) ? fieldError(q, answers[q.id]) : null;
+    if (error) return error;
   }
   return null;
 }

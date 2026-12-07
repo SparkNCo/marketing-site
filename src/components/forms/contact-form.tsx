@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ContactFormProps } from "../utils/types";
 import { trackMetaPixel } from "../../lib/metaPixel";
 import { QuestionField } from "../technical-review/QuestionField";
-import { missingRequired, pageError } from "../technical-review/conditions";
+import { fieldError, missingRequired, pageError } from "../technical-review/conditions";
 import type { AnswerValue, Question } from "../technical-review/types";
 import { continueButtonClass } from "../landing/components/NextFormButton";
 
@@ -67,6 +67,15 @@ export function ContactForm({
     intro_role: role,
   };
 
+  // Fields whose own error shows as soon as their value is invalid: once
+  // they've left the field (so the first keystrokes of an email aren't
+  // flagged), or from the start when the value arrived already set (the
+  // email captured on the landing). From then on it follows every change.
+  const [touched, setTouched] = useState<Set<string>>(
+    () => new Set(Object.entries(answers).filter(([, v]) => v.trim() !== "").map(([id]) => id)),
+  );
+  const touch = (id: string) => setTouched((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+
   const setAnswer = (id: string, value: AnswerValue) => {
     const text = typeof value === "string" ? value : "";
     if (id === "intro_email") setEmail(text);
@@ -77,6 +86,9 @@ export function ContactForm({
 
   const validation = showMissing ? pageError(INTRO_QUESTIONS, answers) : null;
   const missing = new Set(showMissing ? missingRequired(INTRO_QUESTIONS, answers) : []);
+  // An invalid value's message under its field; after Continue, every field's.
+  const errorOf = (q: Question) =>
+    showMissing || touched.has(q.id) ? fieldError(q, answers[q.id as keyof typeof answers]) : null;
 
   const handleNext = () => {
     const error = pageError(INTRO_QUESTIONS, answers);
@@ -115,12 +127,16 @@ export function ContactForm({
             question={question}
             answers={answers}
             onChange={setAnswer}
+            onBlur={touch}
             missing={missing.has(question.id)}
+            error={errorOf(question)}
           />
         ))}
       </fieldset>
 
-      {validation && (
+      {/* The page-level message, after Continue. An invalid email's own
+          message is already under the field, so it isn't repeated here. */}
+      {validation && missing.size > 0 && (
         <p role="alert" className="text-smalltext text-red-400">
           {validation}
         </p>
