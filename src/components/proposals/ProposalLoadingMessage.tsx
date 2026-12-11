@@ -30,14 +30,14 @@ export function ProposalLoadingMessage({
   return (
     <div className="animate-fade-in space-y-8 text-center font-body  min-h-[90vh] mt-28">
       {/* Titles */}
-      <div className="space-y-3 text-card">
+      <div className="space-y-3 text-text">
         <h2 className="text-4xl font-bold font-title">
           {isReady
             ? "Your proposal is ready to be seen"
             : "Please wait a moment"}
         </h2>
 
-        <p className="text-xl text-card max-w-md mx-auto font-title">
+        <p className="text-xl text-text max-w-md mx-auto font-title">
           {isReady
             ? "Everything is ready. You can review it now."
             : "We're putting together a proposal"}
@@ -51,12 +51,12 @@ export function ProposalLoadingMessage({
             onClick={onViewProposal}
             disabled={!user}
             className="
-    px-8 py-3  bg-primary text-secondary font-semibold text-lg
+    px-8 py-3  bg-accentOne text-text font-semibold text-lg
     transition
-    hover:bg-primary/90
+    hover:bg-accentOne/90
     disabled:opacity-50
     disabled:cursor-not-allowed
-    disabled:hover:bg-primary
+    disabled:hover:bg-accentOne
   "
           >
             View Proposal

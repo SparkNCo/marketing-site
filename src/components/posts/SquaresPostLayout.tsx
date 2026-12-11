@@ -138,9 +138,9 @@ export default function SquaresPostLayout({
                           className="
               px-6 py-2 text-2xl
               w-fit min-w-[120px]
-              text-background font-semibold
+              text-black font-semibold
               
-              bg-[#F7F4F0]
+              bg-base
               text-center
               outline-none
               border-none
@@ -161,9 +161,9 @@ export default function SquaresPostLayout({
                         className="
             px-6 py-2 text-2xl
             w-fit min-w-[120px]
-            text-background font-semibold
+            text-base font-semibold
             
-            bg-[#F7F4F0]
+            bg-text
             whitespace-nowrap
             text-center
           "

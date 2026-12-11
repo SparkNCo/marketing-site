@@ -25,7 +25,7 @@ export function RangeSliderSection({
 }: Readonly<Props>) {
   return (
     <fieldset className="space-y-3">
-      <legend className="text-body font-semibold text-foreground">{title}</legend>
+      <legend className="text-body font-semibold text-text">{title}</legend>
 
       <Slider
         sharp
@@ -38,9 +38,9 @@ export function RangeSliderSection({
       />
 
       <div className="flex items-center justify-between text-smalltext">
-        <span className="font-bold text-primary">{format(value[0])}</span>
-        <span className="text-foreground/60">to</span>
-        <span className="font-bold text-primary">
+        <span className="font-bold text-neutralOne">{format(value[0])}</span>
+        <span className="text-text/60">to</span>
+        <span className="font-bold text-neutralOne">
           {format(value[1])}
           {value[1] >= max ? "+" : ""}
         </span>

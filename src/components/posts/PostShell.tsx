@@ -52,7 +52,7 @@ function PostContent({ squaresConfig, blog, layoutType }: Readonly<PostShellProp
   return (
     <div className="w-[1080px] mx-auto h-[1170px]">
       <SquaresPostLayout squares={squaresConfig} width="[1080px]">
-        <div className="layout title-foreground">
+        <div className="layout title-card">
           {isCentered ? (
             <PostPageCentered key={uniquePost.id as string} uniquePost={uniquePost} edit={null} blogId={null} />
           ) : (
@@ -68,9 +68,9 @@ function PostContent({ squaresConfig, blog, layoutType }: Readonly<PostShellProp
 
       <PostFooter
         height="h-[180px]"
-        bgColor={isCentered ? "bg-[#111111]" : "bg-[#F7F4F0]"}
-        imgSrc={isCentered ? "/icon.svg" : "/icon2.svg"}
-        arrowColor={isCentered ? "text-foreground" : "text-background"}
+        bgColor={isCentered ? "bg-base" : "bg-text"}
+        imgSrc={isCentered ? "/icon2.svg" : "/icon.svg"}
+        arrowColor={isCentered ? "text-text" : "text-base"}
       />
     </div>
   );

@@ -83,7 +83,7 @@ export default function CreateProposalCta({
 
   return (
     <section className="mb-16 w-[80vw] mx-auto">
-      <Card className="p-8 bg-background text-foreground border-none">
+      <Card className="p-8 bg-base text-text border-none">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <Menu className="w-5 h-5" />

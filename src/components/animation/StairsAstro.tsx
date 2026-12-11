@@ -37,7 +37,7 @@ const Stairs: React.FC<StairsProps> = ({ children, location }) => {
   };
 
   return (
-    <div className={`${location === "/" ? "bg-secondary" : "bg-background"} `}>
+    <div className={`${location === "/" ? "bg-text" : "bg-base"} `}>
       {" "}
       <AnimatePresence>
         {mounted && (
@@ -61,7 +61,7 @@ const Stairs: React.FC<StairsProps> = ({ children, location }) => {
                   animate="enter"
                   exit="exit"
                   variants={expand}
-                  className="relative flex-1 bg-[#111] z-50"
+                  className="relative flex-1 bg-base z-50"
                   style={{ top: 0 }}
                 />
               ))}
@@ -73,7 +73,7 @@ const Stairs: React.FC<StairsProps> = ({ children, location }) => {
       <div className="relative z-10 pointer-events-auto">{children}</div>
       {location === "/" && (
         <div className="absolute top-0 right-0 pointer-events-none ">
-          <div className="relative w-32 h-32 bg-background">
+          <div className="relative w-32 h-32 bg-base">
             <div className="absolute top-0 -left-16 w-16 h-14 bg-orange-500" />
           </div>
         </div>

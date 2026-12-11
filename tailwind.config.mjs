@@ -1,27 +1,46 @@
+import { palette, tailwindColor } from "./src/styles/palette.mjs";
+
+const fontSize = {
+  xs: ["0.75rem", { lineHeight: "1rem" }],
+  sm: ["0.875rem", { lineHeight: "1.25rem" }],
+  lg: ["1.125rem", { lineHeight: "1.75rem" }],
+  xl: ["1.25rem", { lineHeight: "1.75rem" }],
+  "2xl": ["1.5rem", { lineHeight: "2rem" }],
+  "3xl": ["1.875rem", { lineHeight: "2.25rem" }],
+  "4xl": ["2.25rem", { lineHeight: "2.5rem" }],
+  "5xl": ["3rem", { lineHeight: "1" }],
+  "6xl": ["3.75rem", { lineHeight: "1" }],
+  "7xl": ["4.5rem", { lineHeight: "1" }],
+  "8xl": ["6rem", { lineHeight: "1" }],
+  "9xl": ["8rem", { lineHeight: "1" }],
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
+    fontSize,
     extend: {
       fontSize: {
-        heading1: ["40px", { lineHeight: "auto" }],
-        heading2: ["24px", { lineHeight: "32px" }],
-        largeBody: ["32px", { lineHeight: "auto" }],
-        body: ["18px", { lineHeight: "auto" }],
-        smalltext: ["16px", { lineHeight: "auto" }],
+        heading1: ["36px", { lineHeight: "auto" }],
+        heading2: ["20px", { lineHeight: "auto" }],
+        largeBody: ["28px", { lineHeight: "auto" }],
+        body: ["16px", { lineHeight: "auto" }],
+        smalltext: ["14px", { lineHeight: "auto" }],
       },
       fontFamily: {
         title: ["var(--font-title)"],
         body: ["var(--font-body)"],
       },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        primary: "var(--primary)",
-        surface: "var(--surface)",
-        secondary: "var(--secondary)",
-        card: "var(--card)",
-        donut: "var(--donut)",
+        black: tailwindColor(palette.black),
+        text: tailwindColor(palette.text),
+        base: tailwindColor(palette.base),
+        neutralOne: tailwindColor(palette.neutralOne),
+        neutralTwo: tailwindColor(palette.neutralTwo),
+        accentOne: tailwindColor(palette.accentOne),
+        accentTwo: tailwindColor(palette.accentTwo),
+        accentThree: tailwindColor(palette.accentThree),
       },
     },
   },

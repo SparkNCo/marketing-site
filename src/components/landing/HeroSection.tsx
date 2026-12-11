@@ -4,32 +4,21 @@ import EmailCapture from "../ui/EmailTemplate/EmailInput";
 
 const HeroSection: React.FC<HeroSectionProps> = ({ setMode }) => {
   return (
-    <main className="flex flex-col lg:flex-row overflow-hidden justify-start mx-6 lg:mx-20  relative">
-      {/* <div className="absolute top-0 left-0 w-full h-[95px] bg-foreground w-[100vw] " /> */}
-
+    <main className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8">
       <section
         data-header="light"
-        className="
-          relative
-          w-full lg:w-1/2
-          mt-[25px] 
-          min-h-[535px] lg:min-h-[800px]
-          flex flex-col items-start 
-        "
+        className="relative mt-[25px] flex w-full max-w-[640px] flex-col items-center pb-8 text-center"
       >
-        <div className="w-full flex flex-col items-start ">
-          {/* TITLE */}
-          <h1 className="text-largeBody md:text-heading1 font-bold tracking-tight text-background mb-6 leading-tight max-w-[520px]">
+        <div className="flex w-full flex-col items-center">
+          <h1 className="mb-6 max-w-[520px] text-center font-display text-largeBody font-extrabold leading-tight tracking-tight text-base md:text-heading1">
             Software that&apos;s up to speed
           </h1>
-          {/* SUBTITLE */}
-          <p className="text-body md:text-largeBody mb-6 text-background leading-snug max-w-[500px] ">
+          <p className="mb-6 max-w-[500px] text-center text-body leading-snug text-base md:text-heading2">
             Build <span className="font-bold">[unbreakable]</span> software with{" "}
-            <span className="font-bold text-primary">AI supercharged</span>{" "}
+            <span className="font-bold text-neutralOne">AI supercharged</span>{" "}
             efficiency.
           </p>
-          {/* TECH ICONS */}
-          <div className="flex items-center gap-5 mb-10">
+          {/* <div className="mb-10 flex items-center justify-center gap-5">
             {[
               { src: "/awsIcon.png", alt: "AWS" },
               { src: "/gcpIcon.png", alt: "Google Cloud" },
@@ -38,21 +27,21 @@ const HeroSection: React.FC<HeroSectionProps> = ({ setMode }) => {
             ].map((tech) => (
               <div
                 key={tech.alt}
-                className="w-10 h-10 lg:w-12 lg:h-12 flex items-center justify-center"
+                className="flex h-10 w-10 items-center justify-center lg:h-12 lg:w-12"
               >
                 <img
                   src={tech.src}
                   alt={tech.alt}
-                  className="w-full h-full object-contain"
+                  className="h-full w-full object-contain"
                 />
               </div>
             ))}
-          </div>
+          </div> */}
           <EmailCapture
             label="Ready to build?"
-            buttonClassName="w-[130px] h-[60px] text-foreground bg-background"
-            containerClassName="mb-6 w-full max-w-[420px]"
-            inputWrapperClassName="max-w-[380px] md:max-w-full "
+            buttonClassName="w-[130px] h-[60px] text-text bg-base"
+            containerClassName="mb-6 w-full max-w-[420px] items-center"
+            inputWrapperClassName="w-full max-w-[380px] md:max-w-full"
             onValidSubmit={() => setMode?.("form")}
           />
         </div>

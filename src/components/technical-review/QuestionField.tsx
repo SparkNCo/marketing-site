@@ -6,14 +6,14 @@ const EXCLUSIVE = new Set(["none", "dont_know", "not_sure"]);
 const EXCLUSIVE_BY_QUESTION: Record<string, string[]> = { scope_users: ["internal"] };
 
 const inputClass =
-  "w-full px-4 py-3 bg-secondary text-[#0d0d0e] text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-[#0d0d0e]/50";
+  "w-full px-4 py-3 bg-base text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/50";
 
 function choiceClass(selected: boolean) {
   return [
     "px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
     selected
-      ? "border-primary bg-primary text-black font-semibold"
-      : "border-foreground/30 text-foreground hover:border-primary hover:text-primary",
+      ? "border-accentOne bg-accentOne text-base font-semibold"
+      : "border-text/30 text-text hover:border-accentOne hover:text-neutralOne",
   ].join(" ");
 }
 
@@ -58,21 +58,21 @@ export function QuestionField({
       aria-labelledby={labelId}
       aria-invalid={missing || undefined}
     >
-      <legend id={labelId} className="text-body font-semibold text-foreground">
+      <legend id={labelId} className="text-body font-semibold text-text">
         {/* The technical subtitle sits just above the question. Inside the
             legend, since a fieldset's legend has to come first. */}
-        {q.subtitle && <span className="mb-1 block text-sm font-normal italic text-foreground/60">{q.subtitle}</span>}
+        {q.subtitle && <span className="mb-1 block text-sm font-normal italic text-text/60">{q.subtitle}</span>}
         {questionText(q, answers)}
         {q.required && !hideRequiredMark && (
-          <span aria-hidden="true" className="ml-1 text-primary">
+          <span aria-hidden="true" className="ml-1 text-neutralOne">
             *
           </span>
         )}
         {q.required && <span className="sr-only"> (required)</span>}
-        {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-foreground/50">(optional)</span>} */}
+        {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-text/50">(optional)</span>} */}
         {missing && <span className="ml-2 text-smalltext font-normal text-red-400">Required</span>}
       </legend>
-      {hint && <p className="-mt-1 text-sm text-primary/90">{hint}</p>}
+      {hint && <p className="-mt-1 text-sm text-neutralOne/90">{hint}</p>}
 
       {(q.type === "email" || q.type === "text") && (
         <input
@@ -134,7 +134,7 @@ export function QuestionField({
               </button>
             );
           })}
-          <p className="text-sm text-foreground/50 sm:col-span-2">Pick all that apply.</p>
+          <p className="text-sm text-text/50 sm:col-span-2">Pick all that apply.</p>
         </div>
       )}
     </fieldset>

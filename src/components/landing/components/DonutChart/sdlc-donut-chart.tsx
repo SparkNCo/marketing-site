@@ -22,10 +22,10 @@ const SEGMENTS: Segment[] = [
     id: "design",
     name: "Design / Product Definition",
     shortName: "Design",
-    percentage: 14.28,
-    color: "#FFFFFF",
-    hoverColor: "#FFFFFF",
-    glowColor: "rgba(255, 255, 255, 0.4)",
+    percentage: 16.67,
+    color: "var(--accentOne)",
+    hoverColor: "var(--accentOne)",
+    glowColor: "color-mix(in srgb, var(--accentOne) 40%, transparent)",
     description: "Define product vision, requirements, and roadmap",
     completionHint:
       "Design alone sets direction but doesn't ship products. Without development, testing, and deployment, plans remain theoretical.",
@@ -34,10 +34,10 @@ const SEGMENTS: Segment[] = [
     id: "development",
     name: "Development",
     shortName: "Development",
-    percentage: 14.28,
-    color: "#FDE3D0",
-    hoverColor: "#FDE3D0",
-    glowColor: "rgba(253, 227, 208, 0.4)",
+    percentage: 16.67,
+    color: "color-mix(in srgb, var(--accentOne) 50%, var(--accentTwo))",
+    hoverColor: "color-mix(in srgb, var(--accentOne) 50%, var(--accentTwo))",
+    glowColor: "color-mix(in srgb, var(--accentOne) 20%, var(--accentTwo) 20%, transparent)",
     description: "Write code and build features",
     completionHint:
       "Development alone is not enough. Without testing, CI/CD, and monitoring, this is only partially complete.",
@@ -46,10 +46,10 @@ const SEGMENTS: Segment[] = [
     id: "testing",
     name: "Testing / QA",
     shortName: "Testing",
-    percentage: 14.28,
-    color: "#FBC7A1",
-    hoverColor: "#FBC7A1",
-    glowColor: "rgba(251, 199, 161, 0.4)",
+    percentage: 16.67,
+    color: "var(--accentTwo)",
+    hoverColor: "var(--accentTwo)",
+    glowColor: "color-mix(in srgb, var(--accentTwo) 40%, transparent)",
     description: "Ensure quality through automated and manual testing",
     completionHint:
       "Testing validates code but can't verify production behavior. Real-world issues surface in deployment and monitoring.",
@@ -58,10 +58,10 @@ const SEGMENTS: Segment[] = [
     id: "cicd",
     name: "CI/CD / Deployment",
     shortName: "CI/CD",
-    percentage: 14.28,
-    color: "#FAAB72",
-    hoverColor: "#FAAB72",
-    glowColor: "rgba(250, 171, 114, 0.4)",
+    percentage: 16.67,
+    color: "color-mix(in srgb, var(--accentTwo) 50%, var(--accentThree))",
+    hoverColor: "color-mix(in srgb, var(--accentTwo) 50%, var(--accentThree))",
+    glowColor: "color-mix(in srgb, var(--accentTwo) 20%, var(--accentThree) 20%, transparent)",
     description: "Automate building, testing, and deploying",
     completionHint:
       "CI/CD automates delivery but without monitoring, you're flying blind. Deployment is just the beginning.",
@@ -70,10 +70,10 @@ const SEGMENTS: Segment[] = [
     id: "monitoring",
     name: "Monitoring / Observability",
     shortName: "Monitoring",
-    percentage: 14.28,
-    color: "#F99550",
-    hoverColor: "#F99550",
-    glowColor: "rgba(249, 149, 80, 0.4)",
+    percentage: 16.67,
+    color: "var(--accentThree)",
+    hoverColor: "var(--accentThree)",
+    glowColor: "color-mix(in srgb, var(--accentThree) 40%, transparent)",
     description: "Track performance, errors, and user behavior",
     completionHint:
       "Monitoring reveals issues but without a feedback loop to design, insights don't drive improvement.",
@@ -82,25 +82,13 @@ const SEGMENTS: Segment[] = [
     id: "analysis",
     name: "Analysis / Product Feedback",
     shortName: "Analysis",
-    percentage: 14.28,
-    color: "#F88A3D",
-    hoverColor: "#F88A3D",
-    glowColor: "rgba(248, 138, 61, 0.4)",
+    percentage: 16.65,
+    color: "color-mix(in srgb, var(--accentThree) 50%, var(--accentOne))",
+    hoverColor: "color-mix(in srgb, var(--accentThree) 50%, var(--accentOne))",
+    glowColor: "color-mix(in srgb, var(--accentThree) 20%, var(--accentOne) 20%, transparent)",
     description: "Learn from users and continuously improve",
     completionHint:
       "Analysis captures learnings but without governance, changes can introduce risk and technical debt.",
-  },
-  {
-    id: "governance",
-    name: "Governance / Reporting",
-    shortName: "Governance",
-    percentage: 14.32,
-    color: "#F78035",
-    hoverColor: "#F78035",
-    glowColor: "rgba(247, 128, 53, 0.4)",
-    description: "Ensure compliance, security, and visibility",
-    completionHint:
-      "Governance ensures accountability but the full cycle depends on all phases working together.",
   },
 ];
 
@@ -256,7 +244,7 @@ function SegmentArc({
   } else if (isHovered) {
     animatedFill = segment.hoverColor;
   } else {
-    animatedFill = "rgba(255,255,255,0.1)";
+    animatedFill = "color-mix(in srgb, var(--text) 10%, transparent)";
   }
 
   const animatedScale = isHovered && !isComplete ? 1.02 : 1;
@@ -264,7 +252,7 @@ function SegmentArc({
   return (
     <motion.path
       d={path}
-      fill={isActiveSegment ? segment.color : "rgba(255,255,255,0.1)"}
+      fill={isActiveSegment ? segment.color : "color-mix(in srgb, var(--text) 10%, transparent)"}
       stroke="none"
       style={{
         cursor: isComplete ? "default" : "pointer",
@@ -302,7 +290,7 @@ function Tooltip({ segment, isSelected, position }: Readonly<TooltipProps>) {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, y: 10 }}
       transition={{ duration: 0.2 }}
-      className="absolute z-50 w-72 rounded-lg border border-border bg-card/95 p-4 shadow-2xl backdrop-blur-sm"
+      className="absolute z-50 w-72 rounded-lg border border-border bg-text/95 p-4 shadow-2xl backdrop-blur-sm"
       style={{
         left: position.x > SIZE / 2 ? "auto" : "calc(100% + 20px)",
         right: position.x > SIZE / 2 ? "calc(100% + 20px)" : "auto",
@@ -315,21 +303,21 @@ function Tooltip({ segment, isSelected, position }: Readonly<TooltipProps>) {
           className="h-3 w-3 rounded-full"
           style={{ backgroundColor: segment.color }}
         />
-        <h4 className="font-semibold text-foreground">{segment.name}</h4>
+        <h4 className="font-semibold text-text">{segment.name}</h4>
       </div>
-      <p className="mb-3 text-sm text-muted-foreground">
+      <p className="mb-3 text-smalltext text-muted-foreground">
         {segment.description}
       </p>
       {isSelected && (
         <>
           <div className="mb-2 border-t border-border pt-2">
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-smalltext leading-relaxed text-muted-foreground">
               {segment.completionHint}
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded bg-secondary/50 px-2 py-1">
-            <span className="text-xs text-muted-foreground">Completion:</span>
-            <span className="text-sm font-medium text-primary">30–40%</span>
+          <div className="flex items-center gap-2 rounded bg-text/50 px-2 py-1">
+            <span className="text-smalltext text-muted-foreground">Completion:</span>
+            <span className="text-smalltext font-medium text-neutralOne">30–40%</span>
           </div>
         </>
       )}
@@ -369,8 +357,14 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
 
   const completionPercentage = useMemo(() => {
     if (isComplete) return 100;
-    return Math.round((selectedSegments.size / SEGMENTS.length) * 100);
-  }, [selectedSegments.size, isComplete]);
+    const total = SEGMENTS.reduce((sum, segment) => sum + segment.percentage, 0);
+    const covered = SEGMENTS.reduce(
+      (sum, segment) => sum + (selectedSegments.has(segment.id) ? segment.percentage : 0),
+      0,
+    );
+    if (total === 0) return 0;
+    return Math.round((covered / total) * 100);
+  }, [selectedSegments, isComplete]);
 
   const hasAnySelection = selectedSegments.size > 0;
 
@@ -438,9 +432,9 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
-                  <stop offset="50%" stopColor="#F99550" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#F78035" stopOpacity="0.8" />
+                  <stop offset="0%" stopColor="var(--text)" stopOpacity="0.8" />
+                  <stop offset="50%" stopColor="var(--accentOne)" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="var(--accentOne)" stopOpacity="0.8" />
                 </linearGradient>
                 <filter id="glow">
                   <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -492,18 +486,18 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                     className="flex flex-col items-center text-center"
                   >
                     <span
-                      className="text-4xl font-bold"
+                      className="text-largeBody font-bold"
                       style={{
-                        color: "#F78035",
-                        textShadow: "0 0 20px rgba(247, 128, 53, 0.5)",
+                        color: "var(--neutralOne)",
+                        textShadow: "0 0 20px color-mix(in srgb, var(--neutralOne) 50%, transparent)",
                       }}
                     >
                       100%
                     </span>
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-smalltext font-medium text-text">
                       System Complete
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-smalltext text-muted-foreground">
                       Ready to Launch
                     </span>
                   </motion.div>
@@ -515,10 +509,10 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                     exit={{ opacity: 0 }}
                     className="flex flex-col items-center text-center"
                   >
-                    <span className="text-4xl font-bold text-foreground">
+                    <span className="text-largeBody font-bold text-text">
                       {completionPercentage}%
                     </span>
-                    <span className="max-w-[120px] text-xs text-foreground">
+                    <span className="max-w-[120px] text-smalltext text-text">
                       {hasAnySelection
                         ? "Ready for Launch"
                         : "How complete is your tech stack?"}
@@ -584,10 +578,10 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                     type="button"
                     onClick={() => toggleSegment(segment.id)}
                     className={cn(
-                      "absolute flex items-center gap-3 border border-transparent px-[18px] py-[9px] text-lg font-medium transition-all whitespace-nowrap pointer-events-auto lg:gap-2 lg:px-3 lg:py-1.5 lg:text-body",
+                      "absolute flex items-center gap-3 border border-transparent px-[18px] py-[9px] text-body font-medium transition-all whitespace-nowrap pointer-events-auto lg:gap-2 lg:px-3 lg:py-1.5",
                       selectedSegments.has(segment.id) || isComplete
-                        ? "bg-secondary/50 text-foreground hover:border-donut"
-                        : "bg-transparent text-foreground hover:border-muted-foreground",
+                        ? "bg-transparent text-text hover:border-accentTwo"
+                        : "bg-transparent text-text hover:border-muted-foreground",
                     )}
                     style={{
                       left: labelX,
@@ -601,7 +595,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                         backgroundColor:
                           selectedSegments.has(segment.id) || isComplete
                             ? segment.color
-                            : "rgba(255,255,255,0.3)",
+                            : "color-mix(in srgb, var(--text) 30%, transparent)",
                       }}
                     />
                     {segment.shortName}
@@ -623,8 +617,8 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
               className={cn(
                 "flex items-center gap-2 border px-3 py-2 text-smalltext font-medium transition-all",
                 selectedSegments.has(segment.id) || isComplete
-                  ? "border-donut bg-secondary/50 text-foreground"
-                  : "border-donut bg-transparent text-foreground hover:border-muted-foreground",
+                  ? "border-accentTwo bg-transparent text-text"
+                  : "border-accentTwo bg-transparent text-text hover:border-muted-foreground",
               )}
             >
               <span
@@ -633,7 +627,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                   backgroundColor:
                     selectedSegments.has(segment.id) || isComplete
                       ? segment.color
-                      : "rgba(255,255,255,0.3)",
+                      : "color-mix(in srgb, var(--text) 30%, transparent)",
                 }}
               />
               {segment.shortName}
@@ -647,7 +641,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="text-sm text-foreground"
+              className="text-smalltext text-text"
             >
               Most teams stop here
             </motion.p>
@@ -658,8 +652,8 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
           className={cn(
             "relative overflow-hidden px-8 py-3 font-semibold transition-all",
             isComplete
-              ? "bg-secondary text-foreground hover:bg-secondary/80"
-              : "bg-primary text-primary-foreground hover:brightness-110",
+              ? "bg-text text-text hover:bg-text/80"
+              : "bg-accentOne text-base hover:brightness-110",
           )}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -686,17 +680,17 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
           "lg:max-w-none lg:w-2/5 lg:items-start lg:px-0 lg:pr-8 lg:text-left",
         )}
       >
-        <h2 className="text-largeBody md:text-heading1 text-foreground">
+        <h2 className="text-largeBody md:text-heading1 text-text">
           Ready for launch?
         </h2>
-        <p className="text-body md:text-heading2 text-foreground mb-4">
+        <p className="text-body md:text-heading2 text-text mb-4">
           Prototypes and MVPs have never been easier, but are you ready for the
           next step? Sign up with Spark &amp; Co and close the gap.
         </p>
         <EmailCapture
           containerClassName="w-full max-w-xl items-center lg:items-start"
           inputWrapperClassName="w-[260px] max-w-full sm:w-[320px] md:w-[378px]"
-          buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-background bg-foreground"
+          buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-base bg-text"
           onValidSubmit={() => setMode?.("form")}
         />
       </div>

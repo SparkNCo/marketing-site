@@ -51,7 +51,7 @@ export default function RequirementDisplayer({
   return (
     <div className="my-6 space-y-4">
       {/* Title */}
-      <h2 className="text-center text-background text-heading2 font-bold">
+      <h2 className="text-center text-base text-heading2 font-bold">
         Features Required
       </h2>
 
@@ -71,18 +71,18 @@ export default function RequirementDisplayer({
             return (
               <div
                 key={req.id}
-                className="border rounded-lg bg-background shadow-sm overflow-hidden"
+                className="border rounded-lg bg-base shadow-sm overflow-hidden"
               >
                 {/* Header (clickable) */}
                 <button
                   onClick={() => toggle(req.id)}
                   className="w-full text-left p-4 flex justify-between items-center hover:bg-muted/40 transition"
                 >
-                  <h3 className="font-semibold text-lg text-primary">
+                  <h3 className="font-semibold text-lg text-neutralOne">
                     {req.feature_name}
                   </h3>
 
-                  <span className="text-sm text-foreground">
+                  <span className="text-sm text-text">
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
@@ -94,7 +94,7 @@ export default function RequirementDisplayer({
                   } overflow-hidden`}
                 >
                   {req.description && (
-                    <p className="text-sm text-foreground mt-2">
+                    <p className="text-sm text-text mt-2">
                       {req.description}
                     </p>
                   )}

@@ -19,7 +19,7 @@
 
 //   return (
 //     <div className="">
-//       <ul className="list-disc space-y-2 pl-6 text-background">
+//       <ul className="list-disc space-y-2 pl-6 text-base">
 //         {data.map((item: string, i: number) => (
 //           <li key={i} className="flex gap-2 items-center">
 //             {isEditing ? (
@@ -49,7 +49,7 @@
 //         <button
 //           type="button"
 //           onClick={addItem}
-//           className="mt-3 text-sm text-primary hover:underline"
+//           className="mt-3 text-sm text-neutralOne hover:underline"
 //         >
 //           + Add Item
 //         </button>

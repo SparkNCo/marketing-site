@@ -32,16 +32,16 @@ export function SignatureModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-xl space-y-6 border-2 border-foreground/30 bg-background p-6 text-foreground">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-base/60 backdrop-blur-sm">
+      <div className="w-full max-w-xl space-y-6 border-2 border-text/30 bg-base p-6 text-text">
         <div className="flex items-center justify-between">
-          <h2 className="text-heading2 font-bold text-foreground">Sign the proposal</h2>
+          <h2 className="text-heading2 font-bold text-text">Sign the proposal</h2>
           <button type="button" onClick={onClose} aria-label="Close">
-            <X className="size-6 text-foreground" />
+            <X className="size-6 text-text" />
           </button>
         </div>
 
-        <div className="border-2 border-foreground/20 bg-foreground">
+        <div className="border-2 border-text/20 bg-text">
           <SignatureCanvas
             ref={sigRef}
             penColor="black"
@@ -55,7 +55,7 @@ export function SignatureModal({
           <button
             type="button"
             onClick={handleClear}
-            className="border-2 border-foreground px-6 py-3 text-smalltext font-semibold text-foreground hover:border-primary hover:text-primary"
+            className="border-2 border-text px-6 py-3 text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne"
           >
             Clear
           </button>
@@ -63,7 +63,7 @@ export function SignatureModal({
           <button
             type="button"
             onClick={handleConfirm}
-            className="bg-primary px-6 py-3 text-smalltext font-bold text-black hover:opacity-90"
+            className="bg-accentOne px-6 py-3 text-smalltext font-bold text-base hover:opacity-90"
           >
             Confirm signature
           </button>

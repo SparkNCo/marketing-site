@@ -26,7 +26,7 @@ export const PrincipleBox = ({
         setMode(modeKey);
         setSelectedFeatures?.([title]);
       }}
-      className="w-full text-left cursor-pointer bg-foreground text-background transition-all duration-300 border-none p-0"
+      className="w-full text-left cursor-pointer bg-neutralOne text-text transition-all duration-300 border-none p-0"
     >
       <div className="p-5 flex justify-left items-center gap-4 ">
         <img

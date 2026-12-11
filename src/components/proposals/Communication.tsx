@@ -5,19 +5,19 @@ export default function Communication() {
   return (
     <section className="mb-16">
       <div className="flex items-center gap-3 mb-6">
-        <MessageSquare className="w-6 h-6 text-primary" />
-        <h2 className="text-3xl font-bold text-foreground">
+        <MessageSquare className="w-6 h-6 text-neutralOne" />
+        <h2 className="text-3xl font-bold text-text">
           Process & Communication
         </h2>
       </div>
       <div className="grid md:grid-cols-2 gap-6">
-        <Card className="p-6 bg-card border-border">
-          <h3 className="text-lg font-semibold text-primary mb-4">
+        <Card className="p-6 bg-text border-border">
+          <h3 className="text-lg font-semibold text-neutralOne mb-4">
             Meetings & Check-ins
           </h3>
-          <ul className="space-y-3 text-sm text-foreground">
+          <ul className="space-y-3 text-sm text-text">
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Weekly Status:
               </span>
               <span>
@@ -25,13 +25,13 @@ export default function Communication() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Daily Standups:
               </span>
               <span>Internal team sync (you receive summary)</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Ad-hoc Support:
               </span>
               <span>
@@ -39,7 +39,7 @@ export default function Communication() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Milestone Reviews:
               </span>
               <span>End of each phase - formal presentation and sign-off</span>
@@ -47,13 +47,13 @@ export default function Communication() {
           </ul>
         </Card>
 
-        <Card className="p-6 bg-card border-border">
-          <h3 className="text-lg font-semibold text-primary mb-4">
+        <Card className="p-6 bg-text border-border">
+          <h3 className="text-lg font-semibold text-neutralOne mb-4">
             Tools & Collaboration
           </h3>
-          <ul className="space-y-3 text-sm text-foreground">
+          <ul className="space-y-3 text-sm text-text">
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Project Mgmt:
               </span>
               <span>
@@ -61,19 +61,19 @@ export default function Communication() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Communication:
               </span>
               <span>Dedicated Slack channel + email for formal approvals</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Design Review:
               </span>
               <span>Figma with commenting for feedback</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-semibold text-secondary min-w-[100px]">
+              <span className="font-semibold text-text min-w-[100px]">
                 Code Access:
               </span>
               <span>
@@ -83,53 +83,53 @@ export default function Communication() {
           </ul>
         </Card>
 
-        <Card className="p-6 bg-card border-border">
-          <h3 className="text-lg font-semibold text-primary mb-4">
+        <Card className="p-6 bg-text border-border">
+          <h3 className="text-lg font-semibold text-neutralOne mb-4">
             Development Workflow
           </h3>
-          <ul className="space-y-2 text-sm text-foreground">
+          <ul className="space-y-2 text-sm text-text">
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">→</span>
+              <span className="text-neutralOne mt-1">→</span>
               <span>Feature branches with peer code reviews</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">→</span>
+              <span className="text-neutralOne mt-1">→</span>
               <span>Automated testing on every commit</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">→</span>
+              <span className="text-neutralOne mt-1">→</span>
               <span>Staging environment for client preview</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">→</span>
+              <span className="text-neutralOne mt-1">→</span>
               <span>Weekly deployments to staging for review</span>
             </li>
           </ul>
         </Card>
 
-        <Card className="p-6 bg-card border-border">
-          <h3 className="text-lg font-semibold text-primary mb-4">
+        <Card className="p-6 bg-text border-border">
+          <h3 className="text-lg font-semibold text-neutralOne mb-4">
             Change Request Process
           </h3>
-          <ul className="space-y-2 text-sm text-foreground">
+          <ul className="space-y-2 text-sm text-text">
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">1.</span>
+              <span className="text-neutralOne mt-1">1.</span>
               <span>
                 Submit change request via Jira with detailed description
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">2.</span>
+              <span className="text-neutralOne mt-1">2.</span>
               <span>Team provides impact analysis (time, cost, timeline)</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">3.</span>
+              <span className="text-neutralOne mt-1">3.</span>
               <span>
                 Client approves or rejects (written approval required)
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-primary mt-1">4.</span>
+              <span className="text-neutralOne mt-1">4.</span>
               <span>If approved, work scheduled and contract amended</span>
             </li>
           </ul>

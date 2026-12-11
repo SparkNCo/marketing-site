@@ -4,7 +4,7 @@ import PostsSection from "./landing/PostsSection";
 import {
   FastTrackSquaresConfig,
   FooterLeftRightSquares,
-  HeroSectionSquaresConfig,
+  HeroSectionBottomSquaresConfig,
 } from "./SquareConfig";
 import FooterSqareSection from "./landing/FooterSqareSection";
 import Footer from "./Footer";
@@ -12,9 +12,12 @@ import SquaresGridLayout from "./layouts/GridLayout";
 import { useResponsiveCellSize } from "./utils/useResponsiveCellSize";
 import DonutChatSection from "./landing/DonutChatSection";
 
+/** Flip between the centered hero and the original side-by-side hero. */
+const HERO_VERSION = "current" as "v1" | "current";
+
 /* Lazy sections */
 const HeroSection = lazy(() => import("./landing/HeroSection"));
-const ImpactBanner = lazy(() => import("./landing/ImpactBanner"));
+const HeroSectionV1 = lazy(() => import("./landing/HeroSectionV1"));
 const FeaturesSection = lazy(() => import("./landing/FeaturesSection"));
 const ProcessSection = lazy(() => import("./landing/ProcessSection"));
 const CaseStudiesSection = lazy(() => import("./landing/CaseStudies"));
@@ -47,25 +50,31 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
 
   return (
     <div className="bg-transparent ">
-      <div className="relative top-0 left-0 w-full h-[120px] bg-foreground z-20" />
-      <SquaresGridLayout
-        squares={HeroSectionSquaresConfig}
-        background="#111111"
-        width="100%"
-        cellSize={cellSize}
-        className="h-[590px] md:h-[620px] lg:h-[auto] xl:h-[830px] "
-        indexLayout={0}
-        indexComponent={1}
-      >
-        {" "}
-        {/* */}
-        <HeroSection
-          setMode={
-            typeof goToFormSlide === "function" ? goToFormSlide : () => {}
-          }
-        />
-      </SquaresGridLayout>
-      <ImpactBanner />
+      <div id="landing-hero" className={HERO_VERSION === "current" ? "bg-text" : undefined}>
+        <div className="relative top-0 left-0 w-full h-[120px] bg-text z-20" />
+        {HERO_VERSION === "v1" ? (
+          <HeroSectionV1
+            setMode={
+              typeof goToFormSlide === "function" ? goToFormSlide : () => {}
+            }
+          />
+        ) : (
+          <SquaresGridLayout
+            squares={HeroSectionBottomSquaresConfig}
+            background="var(--base)"
+            width="100%"
+            cellSize={cellSize}
+            indexLayout={2}
+            indexComponent={1}
+          >
+            <HeroSection
+              setMode={
+                typeof goToFormSlide === "function" ? goToFormSlide : () => {}
+              }
+            />
+          </SquaresGridLayout>
+        )}
+      </div>
       <CaseStudiesSection isMobile={isMobile} />
       <DonutChatSection
         setMode={
@@ -77,7 +86,7 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
 
       <SquaresGridLayout
         squares={FastTrackSquaresConfig}
-        background="#F7F4F0"
+        background="var(--text)"
         width="100%"
         cellSize={cellSize}
         className="md:mt-[15rem] lg:min-h-[1100px]"
@@ -97,7 +106,7 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
 
       <SquaresGridLayout
         squares={FooterLeftRightSquares}
-        background="#111111"
+        background="var(--base)"
         width="100%"
         cellSize={cellSize}
         className="h-[350px] md:h-[350px] lg:h-auto "

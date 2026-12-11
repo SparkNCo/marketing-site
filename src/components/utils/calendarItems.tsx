@@ -52,7 +52,7 @@ export function CalendarBookingItems({
                 className={cn(
                   "p-3 rounded-xl border-2 transition-all cursor-pointer flex flex-col items-center justify-center font-medium",
                   selectedDate === date
-                    ? "bg-primary text-background border-primary"
+                    ? "bg-accentOne text-base border-accentOne"
                     : "border-4 "
                 )}
               >
@@ -94,7 +94,7 @@ export function CalendarBookingItems({
                   className={cn(
                     "p-3 rounded-xl border-2 transition-all cursor-pointer flex items-center justify-center font-medium",
                     selectedTime === slot.time
-                      ? "bg-primary text-background border-primary"
+                      ? "bg-accentOne text-base border-accentOne"
                       : "border-4"
                   )}
                 >
@@ -106,7 +106,7 @@ export function CalendarBookingItems({
             })}
           </div>
         ) : (
-          <div className="text-center py-20 border-2 border-dashed border-border rounded-xl bg-card/40">
+          <div className="text-center py-20 border-2 border-dashed border-border rounded-xl bg-text/40">
             <p className="text-lg text-muted-foreground">
               Please select a date to view available times
             </p>

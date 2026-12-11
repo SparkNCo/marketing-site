@@ -59,7 +59,7 @@ export default function SubtitleBlock({
 
   if (!isEditing) {
     return (
-      <h3 className="text-body font-semibold text-foreground">{content}</h3>
+      <h3 className="text-body font-semibold text-text">{content}</h3>
     );
   }
 
@@ -67,7 +67,7 @@ export default function SubtitleBlock({
     <input
       value={content}
       onChange={(e) => handleChange(e.target.value)}
-      className="w-full font-semibold text-base border-b border-border outline-none bg-transparent"
+      className="w-full font-semibold text-[1rem] border-b border-border outline-none bg-transparent"
     />
   );
 }

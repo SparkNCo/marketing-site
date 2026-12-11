@@ -41,10 +41,10 @@ type View = { kind: "intake" } | { kind: "home" } | { kind: "section"; key: stri
 const BOOKING_URL = "https://cal.com/kabir-malkani-glnivq/consult";
 
 const buttonClass =
-  "px-6 py-3 border-2 border-foreground text-smalltext font-semibold text-foreground hover:border-primary hover:text-primary transition-colors disabled:opacity-40";
+  "px-6 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-40";
 const nextButtonClass =
-  "px-6 py-3 bg-primary text-smalltext font-bold text-black hover:opacity-90 transition-opacity disabled:opacity-50";
-const linkClass = "text-sm text-foreground/60 underline hover:text-primary";
+  "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+const linkClass = "text-sm text-text/60 underline hover:text-neutralOne";
 
 const str = (v: AnswerValue | undefined) => (typeof v === "string" ? v.trim() : "");
 const TECH_STAGES = new Set(["building", "mvp", "scaling"]);
@@ -500,11 +500,11 @@ export function AssessmentFlow() {
   }
 
   // ── Render ───────────────────────────────────────────────────────────────
-  if (loadError) return <p className="text-body text-foreground">{loadError}</p>;
+  if (loadError) return <p className="text-body text-text">{loadError}</p>;
   if (!qs || !intro || !hydrated) {
     return (
       <div className="flex justify-center py-24">
-        <Spinner className="size-10 text-primary" />
+        <Spinner className="size-10 text-neutralOne" />
       </div>
     );
   }
@@ -653,10 +653,10 @@ function StartOverDialog({
 }: Readonly<{ open: boolean; onOpenChange: (open: boolean) => void; onConfirm: () => void; signedIn: boolean }>) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="rounded-none border-foreground/20 bg-background p-6 text-foreground font-body sm:p-8">
+      <AlertDialogContent className="rounded-none border-text/20 bg-base p-6 text-text font-body sm:p-8">
         <AlertDialogHeader className="gap-3">
-          <AlertDialogTitle className="text-heading2 font-bold text-foreground">Start a new assessment?</AlertDialogTitle>
-          <AlertDialogDescription className="text-smalltext text-foreground/80">
+          <AlertDialogTitle className="text-heading2 font-bold text-text">Start a new assessment?</AlertDialogTitle>
+          <AlertDialogDescription className="text-smalltext text-text/80">
             Your current answers will be cleared and you'll start again from the first step.
             {signedIn && " You'll stay signed in."}
           </AlertDialogDescription>
@@ -665,7 +665,7 @@ function StartOverDialog({
           <AlertDialogCancel className={`${buttonClass} h-auto rounded-none bg-transparent shadow-none hover:bg-transparent`}>
             Keep my answers
           </AlertDialogCancel>
-          <AlertDialogAction className={`${nextButtonClass} h-auto rounded-none hover:bg-primary`} onClick={onConfirm}>
+          <AlertDialogAction className={`${nextButtonClass} h-auto rounded-none hover:bg-accentOne`} onClick={onConfirm}>
             Start over
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -731,9 +731,9 @@ function IntakePage({
       }}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-primary">A quick introduction</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">{title}</h1>
-        {copy && <p className="text-body text-foreground/85">{copy}</p>}
+        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">A quick introduction</p>
+        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">{title}</h1>
+        {copy && <p className="text-body text-text/85">{copy}</p>}
       </header>
 
       {/* Locked while saving, so what's sent is what's on screen. */}
@@ -970,7 +970,7 @@ function IntakeWizard({
     >
       <div className="flex items-center gap-3" aria-hidden="true">
         {WIZARD_STEPS.map((item, i) => (
-          <span key={item.kicker} className={`h-1 w-10 ${i <= step ? "bg-primary" : "bg-foreground/15"}`} />
+          <span key={item.kicker} className={`h-1 w-10 ${i <= step ? "bg-accentOne" : "bg-text/15"}`} />
         ))}
       </div>
       <p className="sr-only">
@@ -978,9 +978,9 @@ function IntakeWizard({
       </p>
 
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-primary">{stepMeta.kicker}</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">{stepMeta.title}</h1>
-        <p className="text-body text-foreground/85">{stepMeta.body}</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">{stepMeta.kicker}</p>
+        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">{stepMeta.title}</h1>
+        <p className="text-body text-text/85">{stepMeta.body}</p>
       </header>
 
       <fieldset

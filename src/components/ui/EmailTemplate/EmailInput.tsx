@@ -70,14 +70,14 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
   return (
     <div className={`flex flex-col ${containerClassName}`}>
       {label && (
-        <h2 className="text-background font-bold mb-3 text-body lg:text-heading2 ">
+        <h2 className="text-base font-bold mb-3 text-body lg:text-heading2 ">
           {label}
         </h2>
       )}
 
       <div
         className={`
-          flex items-center bg-foreground shadow-md
+          flex items-center bg-text shadow-md
           ${shake ? "animate-shake" : ""}
           ${error ? "border border-red-500" : ""}
           ${inputWrapperClassName}
@@ -94,7 +94,7 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
           onKeyDown={(e) => {
             if (e.key === "Enter") handleSubmit();
           }}
-          className="flex-1 px-4 py-3 outline-none text-background text-body "
+          className="flex-1 px-4 py-3 outline-none text-black text-body "
         />
       </div>
 

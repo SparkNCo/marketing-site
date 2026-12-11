@@ -20,9 +20,9 @@ export const DraftPlate = ({
   options,
   value,
   onChange,
-  bgColor = "bg-primary",
-  knobColor = "bg-primary",
-  textColor = "text-background",
+  bgColor = "bg-accentOne",
+  knobColor = "bg-accentOne",
+  textColor = "text-base",
   rounded = "",
 }: DraftPlateProps) => {
   const [optionA, optionB] = options;
@@ -42,7 +42,7 @@ export const DraftPlate = ({
 
         <button
           onClick={toggle}
-          className="relative inline-flex h-6 w-11 items-center rounded-full transition bg-background"
+          className="relative inline-flex h-6 w-11 items-center rounded-full transition bg-base"
         >
           <span
             className={`inline-block h-5 w-5 transform rounded-full ${knobColor} transition ${

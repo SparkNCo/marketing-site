@@ -94,11 +94,11 @@ export function PostFooter1({
           <textarea
             value={localTitle || ""}
             rows={2}
-            className="text-[52px] font-semibold leading-tight text-foreground w-[850px] resize-none bg-transparent outline-none text-right overflow-hidden"
+            className="text-[52px] font-semibold leading-tight text-base w-[850px] resize-none bg-transparent outline-none text-right overflow-hidden"
             onChange={(e) => setLocalTitle(e.target.value)}
           />
         ) : (
-          <h2 className="text-[52px] font-semibold leading-tight line-clamp-2 text-foreground w-[850px]">
+          <h2 className="text-[52px] font-semibold leading-tight line-clamp-2 text-text w-[850px]">
             {title}
           </h2>
         )}

@@ -44,18 +44,18 @@ function Slider({
     >
       {/* TRACK */}
       <SliderPrimitive.Track
-        data-slot="slider-track"
+        data-slot="slider-base"
         className={
           sharp
-            ? "relative h-1.5 w-full grow overflow-hidden bg-foreground/10"
-            : "relative grow overflow-hidden rounded-full bg-card data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2"
+            ? "relative h-1.5 w-full grow overflow-hidden bg-text/10"
+            : "relative grow overflow-hidden rounded-full bg-text data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2"
         }
       >
         {/* RANGE */}
         <SliderPrimitive.Range
           data-slot="slider-range"
           className="
-            bg-primary
+            bg-accentOne
             absolute
             data-[orientation=horizontal]:h-full
             data-[orientation=vertical]:w-full
@@ -70,8 +70,8 @@ function Slider({
           key={index}
           className={
             sharp
-              ? "block size-4 shrink-0 border-2 border-primary bg-primary focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-              : "block size-5 shrink-0 rounded-full border-2 border-primary bg-secondary shadow-sm transition-[color,box-shadow] hover:ring-4 hover:ring-[#FAF3DD]/40 focus-visible:ring-4 focus-visible:ring-[#FAF3DD]/60 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              ? "block size-4 shrink-0 border-2 border-accentOne bg-accentOne focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              : "block size-5 shrink-0 rounded-full border-2 border-accentOne bg-text shadow-sm transition-[color,box-shadow] hover:ring-4 hover:ring-accentThree/40 focus-visible:ring-4 focus-visible:ring-accentThree/60 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
           }
         />
       ))}

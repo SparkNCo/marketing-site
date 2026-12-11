@@ -55,7 +55,7 @@ export function SortableFeatureCard({
       ref={setNodeRef}
       style={style}
       rounded={false}
-      className="relative w-full border-2 border-foreground/20 bg-background px-2 py-4 font-body text-foreground shadow-none sm:px-0"
+      className="relative w-full border-2 border-text/20 bg-base px-2 py-4 font-body text-text shadow-none sm:px-0"
     >
       <CardHeader className="flex flex-row items-center gap-4 px-2 sm:px-6">
         {/* Drag handle */}
@@ -70,7 +70,7 @@ export function SortableFeatureCard({
         )}
 
         {/* Feature title */}
-        <CardTitle className="flex-1 text-body font-bold text-foreground">
+        <CardTitle className="flex-1 text-body font-bold text-text">
           Feature #{feature.sort_order + 1}
         </CardTitle>
 
@@ -100,9 +100,9 @@ export function SortableFeatureCard({
             w-full
             h-14 sm:h-16 lg:h-10
             text-body sm:text-body
-            bg-secondary text-background
-            focus:ring-primary
-            selection:bg-primary selection:text-black selection:font-bold
+            bg-base text-black
+            focus:ring-accentOne
+            selection:bg-accentOne selection:text-black selection:font-bold
             rounded-none
           "
         />
@@ -119,13 +119,13 @@ export function SortableFeatureCard({
           className="
             w-full
             min-h-40 resize-none
-            bg-secondary
+            bg-base
             px-4 pt-4 pb-8
-            text-body text-background
-            placeholder:text-background/50
+            text-body text-black
+            placeholder:text-black/50
             border border-input
-            focus:outline-none focus:ring-2 focus:ring-primary
-            selection:bg-primary selection:text-body
+            focus:outline-none focus:ring-2 focus:ring-accentOne
+            selection:bg-accentOne selection:text-body
             rounded-none
           "
         />

@@ -98,23 +98,23 @@ export default function CalendlyBooking({
     [
       "border-2 px-4 py-3 text-smalltext font-body transition-colors",
       selected
-        ? "border-primary bg-primary font-semibold text-black"
-        : "border-foreground/30 text-foreground hover:border-primary hover:text-primary",
+        ? "border-accentOne bg-accentOne font-semibold text-base"
+        : "border-text/30 text-text hover:border-accentOne hover:text-neutralOne",
     ].join(" ");
 
   return (
-    <div className="space-y-10 text-foreground">
+    <div className="space-y-10 text-text">
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-primary">Discovery call</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Discovery call</p>
+        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Schedule a discovery call
         </h1>
-        <p className="text-body text-foreground/85">Pick a day and time that works for you.</p>
+        <p className="text-body text-text/85">Pick a day and time that works for you.</p>
       </header>
 
       {/* STEP 1 - SELECT DAY */}
       <section>
-        <h2 className="mb-4 text-body font-semibold text-foreground">Select a day</h2>
+        <h2 className="mb-4 text-body font-semibold text-text">Select a day</h2>
 
         {/* DESKTOP (unchanged layout) */}
         <div className="hidden md:flex items-center gap-3">
@@ -122,7 +122,7 @@ export default function CalendlyBooking({
             variant="outline"
             size="icon"
             disabled={dayOffset <= 1 || loadingTimes}
-            className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
             onClick={() => {
               const newOffset = Math.max(1, dayOffset - 5);
               setDayOffset(newOffset);
@@ -157,7 +157,7 @@ export default function CalendlyBooking({
             variant="outline"
             size="icon"
             disabled={loadingTimes}
-            className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
             onClick={() => {
               const newOffset = dayOffset + 5;
               setDayOffset(newOffset);
@@ -196,7 +196,7 @@ export default function CalendlyBooking({
               variant="outline"
               size="icon"
               disabled={dayOffset <= 1 || loadingTimes}
-              className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
               onClick={() => {
                 const newOffset = Math.max(1, dayOffset - 6);
                 setDayOffset(newOffset);
@@ -210,7 +210,7 @@ export default function CalendlyBooking({
               variant="outline"
               size="icon"
               disabled={loadingTimes}
-              className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
               onClick={() => {
                 const newOffset = dayOffset + 6;
                 setDayOffset(newOffset);
@@ -226,7 +226,7 @@ export default function CalendlyBooking({
       {/* TIMES */}
       {availableSlots && selectedDate && (
         <section>
-          <h2 className="mb-4 text-body font-semibold text-foreground">Available times</h2>
+          <h2 className="mb-4 text-body font-semibold text-text">Available times</h2>
 
           {slots.length ? (
             <>
@@ -268,8 +268,8 @@ export default function CalendlyBooking({
 
       {!selectedDate && (
         <section>
-          <h2 className="mb-4 text-body font-semibold text-foreground">Available times</h2>
-          <div className="flex h-32 items-center justify-center border-2 border-foreground/20 text-smalltext text-foreground/70">
+          <h2 className="mb-4 text-body font-semibold text-text">Available times</h2>
+          <div className="flex h-32 items-center justify-center border-2 border-text/20 text-smalltext text-text/70">
             Select a date to see available time slots
           </div>
         </section>

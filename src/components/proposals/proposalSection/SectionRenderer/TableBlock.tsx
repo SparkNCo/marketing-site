@@ -71,13 +71,13 @@ export default function TableBlock({
 
   return (
     <div className="space-y-3 overflow-x-auto">
-      <table className="w-full border-2 border-foreground/20 text-smalltext text-foreground">
-        <thead className="bg-foreground/5">
+      <table className="w-full border-2 border-text/20 text-smalltext text-text">
+        <thead className="bg-text/5">
           <tr>
             {headers.map((header: string, i: number) => (
               <th
                 key={header}
-                className="border border-foreground/20 px-3 py-2 text-left font-semibold"
+                className="border border-text/20 px-3 py-2 text-left font-semibold"
               >
                 {isEditing ? (
                   <input
@@ -99,7 +99,7 @@ export default function TableBlock({
           {rows.map((row: string[], rowIndex: number) => (
             <tr key={row.join("|")}>
               {row.map((cell: string, colIndex: number) => (
-                <td key={headers[colIndex]} className="border border-foreground/20 px-3 py-2">
+                <td key={headers[colIndex]} className="border border-text/20 px-3 py-2">
                   {isEditing ? (
                     <input
                       value={cell}
@@ -115,7 +115,7 @@ export default function TableBlock({
               ))}
 
               {isEditing && (
-                <td className="border border-foreground/20 px-2 text-center">
+                <td className="border border-text/20 px-2 text-center">
                   <button
                     onClick={() => removeRow(rowIndex)}
                     className="text-red-500"
@@ -129,10 +129,10 @@ export default function TableBlock({
         </tbody>
 
         {footer && (
-          <tfoot className="bg-foreground/5 font-semibold">
+          <tfoot className="bg-text/5 font-semibold">
             <tr>
               {footer.map((cell: string, colIndex: number) => (
-                <td key={headers[colIndex]} className="border border-foreground/20 px-3 py-2">
+                <td key={headers[colIndex]} className="border border-text/20 px-3 py-2">
                   {isEditing ? (
                     <input
                       value={cell}
@@ -153,7 +153,7 @@ export default function TableBlock({
       {isEditing && (
         <button
           onClick={addRow}
-          className="flex items-center gap-2 text-sm text-primary"
+          className="flex items-center gap-2 text-sm text-neutralOne"
         >
           <Plus size={16} />
           Add row

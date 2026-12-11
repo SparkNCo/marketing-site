@@ -108,7 +108,7 @@ export default function ProcessSection({ isMobile }: Readonly<{ isMobile: boolea
   const currentStep = visibleSteps[activeStep];
 
   return (
-    <section className="bg-background  relative  ">
+    <section className="bg-base  relative  ">
       <div className="w-full">
         <div className="grid grid-cols-[180px_1fr] md:grid-cols-[260px_1fr] lg:grid-cols-12 w-full ">
           {/* LEFT SIDE */}
@@ -142,7 +142,7 @@ export default function ProcessSection({ isMobile }: Readonly<{ isMobile: boolea
           </div>
 
           {/* RIGHT SIDE */}
-          <div className="lg:col-span-8 relative flex flex-col md:min-h-[200vh] text-foreground w-full ">
+          <div className="lg:col-span-8 relative flex flex-col md:min-h-[200vh] text-text w-full ">
             <div className="sticky top-0 h-screen flex flex-col justify-end ">
               <div
                 className="
@@ -154,7 +154,7 @@ export default function ProcessSection({ isMobile }: Readonly<{ isMobile: boolea
                   items-center lg:items-start 
                 "
               >
-                <h2 className="w-full collapse lg:visible text-largeBody md:text-heading1 text-foreground md:mb-0 lg:mb-0 pb-2">
+                <h2 className="w-full collapse lg:visible text-largeBody md:text-heading1 text-text md:mb-0 lg:mb-0 pb-2">
                   The Spark & Co Process
                 </h2>
                 <div className="w-full collapse lg:visible font-semibold text-heading2 flex items-end lg:mb-6">

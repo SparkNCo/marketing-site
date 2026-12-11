@@ -58,7 +58,7 @@ export default function ProposalSection({
   }
 
   return (
-    <section className="mb-3 border-2 border-foreground/20">
+    <section className="mb-3 border-2 border-text/20">
       <SectionHeader
         title={title}
         isOpen={isOpen}

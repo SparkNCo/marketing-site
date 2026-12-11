@@ -77,10 +77,10 @@
 //   return (
 //     <div className="animate-fade-in space-y-8 text-xl">
 //       <div className="text-left space-y-2 ">
-//         <h2 className="mb-4 text-3xl text-foreground font-bold">
+//         <h2 className="mb-4 text-3xl text-text font-bold">
 //           Describe your product idea
 //         </h2>
-//         <p className="text-foreground">
+//         <p className="text-text">
 //           Tell us about your vision and we'll bring it to life
 //         </p>
 //       </div>
@@ -93,13 +93,13 @@
 //             placeholder="Describe your software product idea..."
 //             value={productIdea}
 //             onChange={(e) => setProductIdea(e.target.value)}
-//             className="w-full min-h-48 p-4 pb-8  border-input bg-secondary text-body focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+//             className="w-full min-h-48 p-4 pb-8  border-input bg-text text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none"
 //           />
 
 //           {/* Progress bar INSIDE textarea */}
 //           <div className="pointer-events-none absolute left-2 right-2 bottom-2 h-1.5 rounded-full bg-muted overflow-hidden">
 //             <div
-//               className="h-full bg-primary transition-all duration-300"
+//               className="h-full bg-accentOne transition-all duration-300"
 //               style={{ width: `${progress}%` }}
 //             />
 //           </div>
@@ -107,7 +107,7 @@
 
 //         {/* Helper tip under textarea */}
 //         {currentTip && (
-//           <div className="flex items-start gap-2 text-sm text-foreground">
+//           <div className="flex items-start gap-2 text-sm text-text">
 //             <Check className="mt-0.5 h-4 w-4 text-gray-400" />
 //             <span>{currentTip.text}</span>
 //           </div>
@@ -118,7 +118,7 @@
 //             variant="nav"
 //             onClick={handleNext}
 //             disabled={!canProceed}
-//             className="w-full lg:w-auto text-lg font-bold py-6 bg-foreground text-background"
+//             className="w-full lg:w-auto text-lg font-bold py-6 bg-text text-base"
 //           >
 //             Next
 //           </Button>

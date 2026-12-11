@@ -99,11 +99,11 @@ export function ContactForm({
       }}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-primary">A quick introduction</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">A quick introduction</p>
+        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Tell us about yourself
         </h1>
-        <p className="text-body text-foreground/85">
+        <p className="text-body text-text/85">
           Just a few details to get you started.
         </p>
       </header>

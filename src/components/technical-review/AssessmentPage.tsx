@@ -11,7 +11,7 @@ export default function AssessmentPage() {
     <AppProvider>
       {/* Column at least one screen tall, so the footer stays at the bottom
           while the questionnaire loads or a page is short. */}
-      <div className="flex min-h-screen flex-col bg-background text-foreground font-body">
+      <div className="flex min-h-screen flex-col bg-base text-text font-body">
         {/* "form" = light theme, always visible. */}
         <Header headerMode="form" />
         <main className="mt-10 flex-1 pb-24 pt-20 lg:pt-24">

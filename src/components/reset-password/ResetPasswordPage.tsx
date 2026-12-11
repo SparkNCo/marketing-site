@@ -55,10 +55,10 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex h-screen w-full items-center justify-center bg-background">
-      <div className="w-full max-w-sm rounded-lg bg-card border border-border p-8 shadow-xl space-y-6">
+    <div className="flex h-screen w-full items-center justify-center bg-base">
+      <div className="w-full max-w-sm rounded-lg bg-text border border-border p-8 shadow-xl space-y-6">
         <img
-          src="/icon2.svg"
+          src="/icon.svg"
           alt="spark/co"
           className="w-20 h-20 object-contain mx-auto"
         />
@@ -66,17 +66,17 @@ export default function ResetPasswordPage() {
         {ready && !success && (
           <>
             <div className="space-y-1">
-              <h2 className="text-xl font-semibold text-background">
+              <h2 className="text-xl font-semibold text-base">
                 Set new password
               </h2>
-              <p className="text-sm text-muted-background">
+              <p className="text-sm text-muted-base">
                 Choose a new password for your account.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="flex flex-col gap-1">
-                <label htmlFor="new-password" className="text-sm font-medium text-background">
+                <label htmlFor="new-password" className="text-sm font-medium text-base">
                   New password
                 </label>
                 <input
@@ -85,12 +85,12 @@ export default function ResetPasswordPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="rounded border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="rounded border border-border bg-black px-3 py-2 text-sm text-base focus:outline-none focus:ring-2 focus:ring-accentOne"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="confirm-password" className="text-sm font-medium text-background">
+                <label htmlFor="confirm-password" className="text-sm font-medium text-base">
                   Confirm password
                 </label>
                 <input
@@ -99,7 +99,7 @@ export default function ResetPasswordPage() {
                   required
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
-                  className="rounded border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="rounded border border-border bg-black px-3 py-2 text-sm text-base focus:outline-none focus:ring-2 focus:ring-accentOne"
                 />
               </div>
 
@@ -114,10 +114,10 @@ export default function ResetPasswordPage() {
 
         {!ready && !success && (
           <div className="text-center space-y-2">
-            <h2 className="text-xl font-semibold text-background">
+            <h2 className="text-xl font-semibold text-base">
               Verifying link...
             </h2>
-            <p className="text-sm text-muted-background">
+            <p className="text-sm text-muted-base">
               Please wait while we verify your reset link.
             </p>
           </div>
@@ -125,10 +125,10 @@ export default function ResetPasswordPage() {
 
         {success && (
           <div className="text-center space-y-2">
-            <h2 className="text-xl font-semibold text-background">
+            <h2 className="text-xl font-semibold text-base">
               Password updated!
             </h2>
-            <p className="text-sm text-muted-background">
+            <p className="text-sm text-muted-base">
               Redirecting you to login...
             </p>
           </div>

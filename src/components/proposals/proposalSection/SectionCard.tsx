@@ -7,7 +7,7 @@ export default function SectionCard({
   isEditing,
 }: any) {
   return (
-    <div className="border-t-2 border-foreground/20 bg-background p-6 text-body text-foreground">
+    <div className="border-t-2 border-text/20 bg-base p-6 text-body text-text">
       <SectionRenderer
         sectionKey={key}
         data={localData}

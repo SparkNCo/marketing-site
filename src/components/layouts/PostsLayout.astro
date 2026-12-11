@@ -1,5 +1,6 @@
 ---
 import MetaPixel from "../MetaPixel.astro";
+import Theme from "./Theme.astro";
 import Posthog from "../posthog.astro";
 import CookieBanner from "../utils/CookieBanner";
 
@@ -8,6 +9,7 @@ const location = Astro.url.pathname;
 
 <html lang="en">
   <head>
+    <Theme />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <Posthog />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,21 +25,16 @@ const location = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   </head>
 
-  <body class="bg-background">
+  <body class="bg-base">
     <slot />
     <CookieBanner client:load />
   </body>
   <!-- foreground -->
   <style is:global>
     :root {
-      --font-title: "Space Grotesk";
+      --font-display: "Space Grotesk";
+      --font-title: "Nunito Sans";
       --font-body: "Nunito Sans";
-      --background: #111111;
-      --foreground: #f7f4f0;
-      --primary: #f78035;
-      --secondary: #f7f4f0;
-      --card: #f7f4f0;
-      --donut: #b5b5b5;
       .hide-scrollbar {
         scrollbar-width: none; /* Firefox */
       }
@@ -50,11 +47,61 @@ const location = Astro.url.pathname;
     body {
       margin: 0;
       font-family: var(--font-body);
-      background-color: var(--background);
+      font-weight: 400;
+      background-color: var(--base);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .text-heading1,
+    .text-heading2 {
+      font-family: var(--font-title);
+      font-weight: 800;
+    }
+
+    .font-medium,
+    .font-semibold,
+    .font-bold {
+      font-weight: 600;
+    }
+
+    .font-light,
+    .font-normal {
+      font-weight: 400;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .text-heading1,
+    .text-heading2,
+    h1.font-bold,
+    h2.font-bold,
+    h3.font-bold,
+    h4.font-bold,
+    h5.font-bold,
+    h6.font-bold,
+    .text-heading1.font-bold,
+    .text-heading2.font-bold,
+    .text-heading1.font-semibold,
+    .text-heading2.font-semibold {
+      font-weight: 800;
     }
 
     .font-title {
       font-family: var(--font-title);
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      font-weight: 800;
     }
 
     .font-body {
@@ -174,9 +221,9 @@ const location = Astro.url.pathname;
       max-width: 420px;
       padding: 18px 20px;
 
-      background: var(--background);
-      color: var(--foreground);
-      border: 3px solid var(--primary);
+      background: var(--base);
+      color: var(--text);
+      border: 3px solid var(--accentOne);
       border-radius: 12px;
 
       font-family: var(--font-body);
@@ -222,17 +269,17 @@ const location = Astro.url.pathname;
 
     .cookie-banner button.reject {
       background: transparent;
-      color: var(--foreground);
-      border: 1px solid var(--secondary);
+      color: var(--text);
+      border: 1px solid var(--text);
     }
 
     .cookie-banner button.reject:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: color-mix(in srgb, var(--text) 8%, transparent);
     }
 
     .cookie-banner button.accept {
-      background: var(--primary);
-      color: #111;
+      background: var(--accentOne);
+      color: var(--base);
     }
 
     .cookie-banner button.accept:hover {

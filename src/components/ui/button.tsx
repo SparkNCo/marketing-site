@@ -9,17 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-accentOne text-base hover:bg-accentOne/90",
         destructive:
-          "bg-destructive text-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-text hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border bg-base shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-text text-secondary-foreground hover:bg-text/80",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
-        nav: "bg-primary text-card font-bold hover:bg-primary hover:text-body focus-visible:ring-ring/50 focus-visible:ring-[3px] cursor-pointer disabled:bg-primary",
+        link: "text-neutralOne underline-offset-4 hover:underline",
+        nav: "bg-accentOne text-text font-bold hover:bg-accentOne hover:text-body focus-visible:ring-ring/50 focus-visible:ring-[3px] cursor-pointer disabled:bg-accentOne",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3 ",

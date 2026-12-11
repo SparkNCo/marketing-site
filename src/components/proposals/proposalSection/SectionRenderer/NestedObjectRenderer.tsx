@@ -25,12 +25,12 @@
 //   };
 
 //   return (
-//     <div className="space-y-6 text-background ">
+//     <div className="space-y-6 text-base ">
 
 //       {Object.entries(data).map(([key, value]) => (
 
 //         <div key={key}>
-//           <h3 className="mb-2 text-lg font-bold text-primary">{key}</h3>
+//           <h3 className="mb-2 text-lg font-bold text-neutralOne">{key}</h3>
 
 //           {Array.isArray(value) ? (
 //             <>

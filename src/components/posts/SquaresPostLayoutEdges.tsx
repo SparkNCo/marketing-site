@@ -64,7 +64,7 @@ export default function SquaresPostLayoutEdges({
                 {reversed.map((label, j) => (
                   <span
                     key={j}
-                    className="px-6 py-2 text-2xl w-[225px] text-background font-semibold  bg-[#F7F4F0] whitespace-nowrap text-center"
+                    className="px-6 py-2 text-2xl w-[225px] text-base font-semibold  bg-text whitespace-nowrap text-center"
                   >
                     {label}
                   </span>

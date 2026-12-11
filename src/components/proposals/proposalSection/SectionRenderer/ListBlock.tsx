@@ -80,7 +80,7 @@ export default function ListBlock({
 
   if (subtype === "titled") {
     return (
-      <div className="space-y-5 text-foreground">
+      <div className="space-y-5 text-text">
         {title && <h3 className="font-semibold text-lg">{title}</h3>}
 
         <div className="space-y-4">
@@ -114,7 +114,7 @@ export default function ListBlock({
               ) : (
                 <>
                   <h4 className="font-semibold">{item.title}</h4>
-                  <p className="text-smalltext text-foreground/70">
+                  <p className="text-smalltext text-text/70">
                     {item.content}
                   </p>
                 </>
@@ -127,7 +127,7 @@ export default function ListBlock({
           <button
             type="button"
             onClick={addItem}
-            className="flex items-center gap-2 text-sm text-primary"
+            className="flex items-center gap-2 text-sm text-neutralOne"
           >
             <Plus size={16} />
             Add item
@@ -139,13 +139,13 @@ export default function ListBlock({
 
   if (subtype === "checked") {
     return (
-      <div className="space-y-4 text-foreground">
+      <div className="space-y-4 text-text">
         {title && <h3 className="font-semibold text-lg">{title}</h3>}
 
         <div className="space-y-3">
           {(items as string[]).map((item, i) => (
             <div key={item} className="flex gap-3 items-start">
-              <CircleCheck className="text-primary mt-1 w-5 h-5 shrink-0" />
+              <CircleCheck className="text-neutralOne mt-1 w-5 h-5 shrink-0" />
 
               {isEditing ? (
                 <>
@@ -175,7 +175,7 @@ export default function ListBlock({
           <button
             type="button"
             onClick={addItem}
-            className="flex items-center gap-2 text-sm text-primary"
+            className="flex items-center gap-2 text-sm text-neutralOne"
           >
             <Plus size={16} />
             Add item
@@ -195,11 +195,11 @@ export default function ListBlock({
         {(items as string[]).map((item, i) => (
           <li key={item} className="flex gap-2 items-start">
             {subtype === "numbered" ? (
-              <span className="text-primary font-semibold w-5 shrink-0">
+              <span className="text-neutralOne font-semibold w-5 shrink-0">
                 {i + 1}.
               </span>
             ) : (
-              <Dot className="text-primary mt-1 w-5 h-5 shrink-0 scale-[1.9]" />
+              <Dot className="text-neutralOne mt-1 w-5 h-5 shrink-0 scale-[1.9]" />
             )}
 
             {isEditing ? (
@@ -230,7 +230,7 @@ export default function ListBlock({
         <button
           type="button"
           onClick={addItem}
-          className="flex items-center gap-2 text-sm text-primary"
+          className="flex items-center gap-2 text-sm text-neutralOne"
         >
           <Plus size={16} />
           Add item

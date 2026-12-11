@@ -16,16 +16,16 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 type Mode = "email" | "code" | "password" | "done";
 
 const inputClass =
-  "w-full bg-secondary px-3 py-2.5 text-smalltext text-[#0d0d0e] placeholder:text-[#0d0d0e]/50 focus:outline-none focus:ring-2 focus:ring-primary";
+  "w-full bg-base px-3 py-2.5 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
 const primaryClass =
-  "inline-flex w-full items-center justify-center gap-2 bg-primary px-4 py-3 text-smalltext font-bold text-black hover:opacity-90 disabled:opacity-50";
-const linkClass = "text-sm text-foreground/70 underline hover:text-primary disabled:opacity-50";
+  "inline-flex w-full items-center justify-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-base hover:opacity-90 disabled:opacity-50";
+const linkClass = "text-sm text-text/70 underline hover:text-neutralOne disabled:opacity-50";
 const MIN_PASSWORD = 8;
 
 function Field({ label, children }: Readonly<{ label: string; children: React.ReactNode }>) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-sm font-semibold text-foreground">{label}</span>
+      <span className="text-sm font-semibold text-text">{label}</span>
       {children}
     </label>
   );
@@ -174,12 +174,12 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-none border-foreground/20 bg-background p-6 text-foreground font-body sm:p-8">
+      <DialogContent className="rounded-none border-text/20 bg-base p-6 text-text font-body sm:p-8">
         {mode === "done" ? (
           <div className="space-y-5">
             <DialogHeader className="gap-3">
-              <DialogTitle className="text-heading2 font-bold text-foreground">You're signed in</DialogTitle>
-              <DialogDescription className="text-smalltext text-foreground/80">
+              <DialogTitle className="text-heading2 font-bold text-text">You're signed in</DialogTitle>
+              <DialogDescription className="text-smalltext text-text/80">
                 Your progress now saves to your account. Sign in with your email and password to continue on any device.
               </DialogDescription>
             </DialogHeader>
@@ -190,13 +190,13 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
         ) : (
           <div className="space-y-5">
             <DialogHeader className="gap-3">
-              <DialogTitle className="text-heading2 font-bold text-foreground">
+              <DialogTitle className="text-heading2 font-bold text-text">
                 {mode === "password" ? "Sign in" : "Save your progress"}
               </DialogTitle>
-              <DialogDescription className="text-smalltext text-foreground/80">
+              <DialogDescription className="text-smalltext text-text/80">
                 {mode === "code" && sentTo ? (
                   <>
-                    We've sent a temporary passcode to <strong className="text-foreground">{sentTo}</strong>. Enter it below
+                    We've sent a temporary passcode to <strong className="text-text">{sentTo}</strong>. Enter it below
                     and choose a password for your account.
                   </>
                 ) : mode === "password" ? (
@@ -208,8 +208,8 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
             </DialogHeader>
 
             {busy === "sending" && (
-              <p className="flex items-center gap-2 text-smalltext text-foreground/80">
-                <Spinner className="size-4 text-primary" /> Sending your passcode…
+              <p className="flex items-center gap-2 text-smalltext text-text/80">
+                <Spinner className="size-4 text-neutralOne" /> Sending your passcode…
               </p>
             )}
 

@@ -28,8 +28,8 @@ export const MobileTimes = ({
             onClick={() => setSelectedSlot(slot)}
             className={`border-2 px-3 py-3 text-smalltext font-body transition-colors ${
               selectedSlot?.start === slot.start
-                ? "border-primary bg-primary font-semibold text-black"
-                : "border-foreground/30 text-foreground hover:border-primary hover:text-primary"
+                ? "border-accentOne bg-accentOne font-semibold text-base"
+                : "border-text/30 text-text hover:border-accentOne hover:text-neutralOne"
             }`}
           >
             {new Date(slot.start).toLocaleTimeString([], {
@@ -52,7 +52,7 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
           disabled={!canGoPrev}
           onClick={() => setTimeOffset((prev) => Math.max(0, prev - 6))}
         >
@@ -62,7 +62,7 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-foreground bg-transparent text-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
           disabled={!canGoNext}
           onClick={() =>
             setTimeOffset((prev) => (prev + 6 < slots.length ? prev + 6 : prev))

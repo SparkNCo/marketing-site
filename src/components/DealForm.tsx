@@ -253,7 +253,7 @@ export default function DealForm({
   return (
     <main
       data-header="light"
-      className="min-h-[88vh] bg-background px-6 pb-24 pt-28 font-body text-foreground"
+      className="min-h-[88vh] bg-base px-6 pb-24 pt-28 font-body text-text"
     >
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 pt-8">
         <AnimatedStepper

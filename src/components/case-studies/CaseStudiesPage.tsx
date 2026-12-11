@@ -201,7 +201,7 @@ const textCaseStudies: TextCaseStudy[] = [
 function SectionRule() {
   return (
     <p
-      className="my-8 text-center text-body text-foreground/35 tracking-[0.2em]"
+      className="my-8 text-center text-body text-text/35 tracking-[0.2em]"
       aria-hidden
     >
       ⸻
@@ -223,11 +223,11 @@ function CaseStudyMeta({
   dense?: boolean;
 }>) {
   const labelClass = dense
-    ? "text-smalltext text-primary font-semibold uppercase tracking-wide"
-    : "text-smalltext md:text-body text-primary font-semibold uppercase tracking-wide";
+    ? "text-smalltext text-neutralOne font-semibold uppercase tracking-wide"
+    : "text-smalltext md:text-body text-neutralOne font-semibold uppercase tracking-wide";
   const valueClass = dense
-    ? "text-smalltext text-foreground/90"
-    : "text-body text-foreground/90";
+    ? "text-smalltext text-text/90"
+    : "text-body text-text/90";
 
   return (
     <div className="space-y-6">
@@ -235,8 +235,8 @@ function CaseStudyMeta({
         <h2
           className={
             dense
-              ? "font-title text-heading2 font-bold leading-tight text-foreground"
-              : "font-title text-heading2 font-bold leading-tight text-foreground md:text-largeBody"
+              ? "font-title text-heading2 font-bold leading-tight text-text"
+              : "font-title text-heading2 font-bold leading-tight text-text md:text-largeBody"
           }
         >
           {clientName}
@@ -244,8 +244,8 @@ function CaseStudyMeta({
         <p
           className={
             dense
-              ? "mt-1 text-smalltext leading-snug text-foreground/75"
-              : "mt-2 text-body leading-snug text-foreground/75"
+              ? "mt-1 text-smalltext leading-snug text-text/75"
+              : "mt-2 text-body leading-snug text-text/75"
           }
         >
           {industry}
@@ -281,24 +281,24 @@ function Testimonial({
     <figure
       className={
         compact
-          ? "mt-8 border-l-4 border-primary pl-5"
-          : "mt-10 border-l-4 border-primary pl-6"
+          ? "mt-8 border-l-4 border-accentOne pl-5"
+          : "mt-10 border-l-4 border-accentOne pl-6"
       }
     >
       <blockquote
         className={
           compact
-            ? "text-smalltext italic text-foreground/80 leading-relaxed"
-            : "text-body italic text-foreground/85 leading-relaxed"
+            ? "text-smalltext italic text-text/80 leading-relaxed"
+            : "text-body italic text-text/85 leading-relaxed"
         }
       >
         &ldquo;{review}&rdquo;
       </blockquote>
       <figcaption
-        className={`mt-3 text-smalltext font-semibold text-foreground ${compact ? "" : "md:text-body"}`}
+        className={`mt-3 text-smalltext font-semibold text-text ${compact ? "" : "md:text-body"}`}
       >
         {author},{" "}
-        <span className="text-primary font-semibold">{role}</span>
+        <span className="text-neutralOne font-semibold">{role}</span>
       </figcaption>
     </figure>
   );
@@ -360,7 +360,7 @@ function DualImageCollage({
 
 function FeaturedSection({ study }: Readonly<{ study: FeaturedCaseStudy }>) {
   return (
-    <section className="border-b border-foreground/10 py-16 lg:py-24 first:border-t first:border-foreground/10 last:border-b-0">
+    <section className="border-b border-text/10 py-16 lg:py-24 first:border-t first:border-text/10 last:border-b-0">
       <div >
         <CaseStudyMeta
           clientName={study.clientName}
@@ -369,19 +369,19 @@ function FeaturedSection({ study }: Readonly<{ study: FeaturedCaseStudy }>) {
           stack={study.stack}
         />
 
-        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-foreground/95">
+        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-text/95">
           {study.subtitle}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-foreground/90">
+        <p className="text-body leading-relaxed text-text/90">
           {study.paragraph1}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-foreground/90">
+        <p className="text-body leading-relaxed text-text/90">
           {study.paragraph2}
         </p>
 
@@ -401,7 +401,7 @@ function FeaturedTextOnlySection({
   study,
 }: Readonly<{ study: FeaturedTextOnlyCaseStudy }>) {
   return (
-    <section className="border-b border-foreground/10 py-16 lg:py-24 first:border-t first:border-foreground/10 last:border-b-0">
+    <section className="border-b border-text/10 py-16 lg:py-24 first:border-t first:border-text/10 last:border-b-0">
       <div>
         <CaseStudyMeta
           clientName={study.clientName}
@@ -410,19 +410,19 @@ function FeaturedTextOnlySection({
           stack={study.stack}
         />
 
-        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-foreground/95">
+        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-text/95">
           {study.subtitle}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-foreground/90">
+        <p className="text-body leading-relaxed text-text/90">
           {study.paragraph1}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-foreground/90">
+        <p className="text-body leading-relaxed text-text/90">
           {study.paragraph2}
         </p>
 
@@ -431,7 +431,7 @@ function FeaturedTextOnlySection({
             {study.highlights.map((item) => (
               <li
                 key={item}
-                className="border-l-2 border-primary pl-4 text-smalltext font-semibold uppercase tracking-wide text-foreground/85 md:text-body"
+                className="border-l-2 border-accentOne pl-4 text-smalltext font-semibold uppercase tracking-wide text-text/85 md:text-body"
               >
                 {item}
               </li>
@@ -453,7 +453,7 @@ function FeaturedTextOnlySection({
 
 function TextOnlyCard({ study }: Readonly<{ study: TextCaseStudy }>) {
   return (
-    <article className="flex h-full flex-col rounded-xl border border-foreground/12 bg-foreground/[0.04] p-6 shadow-sm lg:p-8">
+    <article className="flex h-full flex-col rounded-xl border border-text/12 bg-text/[0.04] p-6 shadow-sm lg:p-8">
       <CaseStudyMeta
         clientName={study.clientName}
         industry={study.industry}
@@ -462,13 +462,13 @@ function TextOnlyCard({ study }: Readonly<{ study: TextCaseStudy }>) {
         dense
       />
 
-      <p className="mt-6 text-smalltext leading-relaxed text-foreground/90 sm:text-body">
+      <p className="mt-6 text-smalltext leading-relaxed text-text/90 sm:text-body">
         {study.subtitle}
       </p>
 
       <SectionRule />
 
-      <p className="text-smalltext leading-relaxed text-foreground/85 sm:text-body">
+      <p className="text-smalltext leading-relaxed text-text/85 sm:text-body">
         {study.paragraph1} {study.paragraph2}
       </p>
 
@@ -487,16 +487,16 @@ const CaseStudiesPage: React.FC = () => {
 
   return (
     <AppProvider>
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-base text-text">
         <Header headerMode="index" />
 
         <main className="mt-10 pb-24 pt-32">
           <div className="mx-auto max-w-6xl px-6 lg:px-12">
             <header className="mb-10 lg:mb-20">
-              <h1 className="mb-6 text-heading1 font-bold leading-tight text-foreground md:text-[56px]">
+              <h1 className="mb-6 text-heading1 font-bold leading-tight text-text md:text-[56px]">
                 Case studies
               </h1>
-              <p className="max-w-3xl text-largeBody leading-relaxed text-foreground md:text-heading2">
+              <p className="max-w-3xl text-largeBody leading-relaxed text-text md:text-heading2">
                 We partner with teams to ship software that holds up in
                 production, not just on a roadmap. Here&rsquo;s a deeper look at
                 what we built together, scope, stack, and the outcomes that
@@ -530,7 +530,7 @@ const CaseStudiesPage: React.FC = () => {
               ComponentProps<typeof SquaresGridLayout>["squares"]
             >
           }
-          background="#111111"
+          background="var(--base)"
           width="100%"
           cellSize={cellSize}
           className="h-[350px] md:h-[350px] lg:h-auto"

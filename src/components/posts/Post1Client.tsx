@@ -61,7 +61,7 @@ export function PostShell1({ blog, squaresConfig, edit }: Readonly<Post1Props>) 
           edit={edit}
           blogId={blog}
         >
-          <div className="layout title-foreground w-full">
+          <div className="layout title-card w-full">
             <article className="w-full">
               <div
                 className="w-full h-[1080px] bg-cover bg-center relative"

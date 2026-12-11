@@ -6,8 +6,10 @@ import LoginPopover from "./headerComponents/LoginPopover";
 
 export default function Header({
   headerMode,
+  offsetTop = 0,
 }: Readonly<{
   headerMode?: "index" | "form";
+  offsetTop?: number;
 }>) {
   const { user, logout } = useApp();
   const [mode, setMode] = useState<"light" | "dark">("light");
@@ -35,10 +37,11 @@ export default function Header({
   return (
     <header
       className={`
-        fixed top-6 left-1/2 z-50 w-full max-w-4xl px-4
+        fixed left-1/2 z-50 w-full max-w-4xl px-4
         -translate-x-1/2 transition-all duration-300
         ${hidden ? "-translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100"}
       `}
+      style={{ top: `calc(1.5rem + ${offsetTop}px)` }}
     >
       <div
         className={`relative  rounded px-6 py-2
@@ -46,15 +49,15 @@ export default function Header({
         shadow-lg backdrop-blur-md transition-colors duration-300
         ${
           mode === "dark"
-            ? "bg-card text-foreground"
-            : "bg-background text-card"
+            ? "bg-text text-text"
+            : "bg-base text-text"
         }`}
       >
         {/* Logo */}
         <div className="w-12 h-12 flex items-center justify-center z-10">
           <a href="/">
             <img
-              src={mode === "dark" ? "/icon2.svg" : "/icon.svg"}
+              src={mode === "dark" ? "/icon.svg" : "/icon2.svg"}
               alt="spark/co"
               className="w-full h-full object-contain"
             />
@@ -63,8 +66,8 @@ export default function Header({
 
         {/* Title */}
         <h1
-          className={`text-xl sm:text-2xl font-title font-bold z-10 tracking-tight ${
-            mode === "dark" ? "text-background" : "text-card"
+          className={`text-body sm:text-heading2 font-display font-extrabold z-10 tracking-tight ${
+            mode === "dark" ? "text-base" : "text-text"
           }`}
         >
           spark/co
@@ -73,13 +76,13 @@ export default function Header({
         {/* Auth */}
         {user ? (
           <div className="flex items-center gap-3 z-10 ">
-            <div className="h-9 w-9 rounded-full bg-background text-foreground  hidden  md:flex items-center justify-center font-bold">
+            <div className="h-9 w-9 rounded-full bg-base text-text  hidden  md:flex items-center justify-center font-bold">
               {user.email?.charAt(0).toUpperCase()}
             </div>
 
             <button
               onClick={logout}
-              className="text-sm hover:opacity-70 transition bg-background px-6 py-2 rounded-full"
+              className="text-smalltext hover:opacity-70 transition bg-base px-6 py-2 rounded-full"
             >
               Logout
             </button>

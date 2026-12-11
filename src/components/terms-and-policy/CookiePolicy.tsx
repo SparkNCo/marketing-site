@@ -4,7 +4,7 @@
 
 export function CookiePolicyIntroduction() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h1 className="text-3xl font-bold">Cookie Policy</h1>
 
       <p className="text-sm opacity-80">Last Updated: 04/18/26</p>
@@ -40,7 +40,7 @@ export function CookiePolicyIntroduction() {
 
 export function WhatAreCookiesSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">2. What Are Cookies?</h2>
 
       <p className="leading-relaxed">
@@ -66,7 +66,7 @@ export function WhatAreCookiesSection() {
 
 export function HowWeUseCookiesSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">3. How We Use Cookies</h2>
 
       <p className="leading-relaxed">
@@ -124,7 +124,7 @@ export function HowWeUseCookiesSection() {
 
 export function TypesOfCookiesSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">4. Types of Cookies We May Use</h2>
 
       <div className="space-y-4">
@@ -180,7 +180,7 @@ export function TypesOfCookiesSection() {
 
 export function ThirdPartyCookiesSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">5. Third-Party Cookies</h2>
 
       <p className="leading-relaxed">
@@ -234,7 +234,7 @@ export function ThirdPartyCookiesSection() {
 
 export function CookieDurationSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">6. Session and Persistent Cookies</h2>
 
       <p className="leading-relaxed">
@@ -253,7 +253,7 @@ export function CookieDurationSection() {
 
 export function CookieChoicesSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">7. Your Choices</h2>
 
       <p className="leading-relaxed">
@@ -296,7 +296,7 @@ export function CookieChoicesSection() {
 
 export function CookiePolicyChangesSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">8. Changes to This Cookie Policy</h2>
 
       <p className="leading-relaxed">
@@ -315,7 +315,7 @@ export function CookiePolicyChangesSection() {
 
 export function CookiePolicyContactSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">9. Contact Information</h2>
 
       <p className="leading-relaxed">

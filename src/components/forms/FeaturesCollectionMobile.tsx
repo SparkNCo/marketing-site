@@ -124,7 +124,7 @@ export function FeaturesCollectionMobile({
     <div className="mx-auto w-full max-w-4xl px-4 mt-4 space-y-6 font-body">
       {/* Header */}
       <div className="text-center">
-        <p className="text-heading2 font-bold text-secondary">
+        <p className="text-heading2 font-bold text-text">
           Add features you are interested in implementing
         </p>
       </div>
@@ -146,7 +146,7 @@ export function FeaturesCollectionMobile({
         <Button
           variant="outline"
           onClick={addFeature}
-          className="w-full md:w-fit px-4 py-6 text-xs sm:text-sm text-foreground hover:text-primary border-2 bg-transparent flex items-center justify-center"
+          className="w-full md:w-fit px-4 py-6 text-xs sm:text-sm text-text hover:text-neutralOne border-2 bg-transparent flex items-center justify-center"
         >
           <Plus className="mr-2 h-4 w-4" />
           Add Feature

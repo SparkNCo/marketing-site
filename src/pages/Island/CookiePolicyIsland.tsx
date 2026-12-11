@@ -13,7 +13,7 @@ import {
 
 const CookiePolicyIsland = () => {
   return (
-    <div className="bg-foreground w-3/5 mx-auto my-40">
+    <div className="bg-text w-3/5 mx-auto my-40">
       <CookiePolicyIntroduction />
       <WhatAreCookiesSection />
       <HowWeUseCookiesSection />

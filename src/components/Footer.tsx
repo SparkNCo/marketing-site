@@ -3,7 +3,7 @@ import clsx from "clsx";
 export default function Footer({ mode = "index" }: Readonly<{ mode?: string }>) {
   return (
     <footer
-      className={clsx("w-full bg-foreground text-background font-semibold", {
+      className={clsx("w-full bg-text text-base font-semibold", {
         fixed: mode === "loading" || mode === "bottom",
         relative: mode !== "loading" && mode !== "bottom",
         "bottom-0 left-0": mode === "bottom",

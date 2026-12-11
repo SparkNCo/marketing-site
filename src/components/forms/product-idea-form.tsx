@@ -84,11 +84,11 @@ export function ProductIdeaForm({
       }}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-primary">Your product</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Your product</p>
+        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Describe your product idea
         </h1>
-        <p className="text-body text-foreground/85">
+        <p className="text-body text-text/85">
           Tell us about your vision, and we&apos;ll bring it to life.
         </p>
       </header>
@@ -111,25 +111,25 @@ export function ProductIdeaForm({
           onAnalysis={setAnalysis}
           placeholder="Describe your software product idea..."
           wait={500}
-          className="min-h-28 resize-y text-smalltext text-[#0d0d0e] placeholder:text-[#0d0d0e]/50"
+          className="min-h-28 resize-y text-smalltext text-base placeholder:text-base/50"
         />
         <div
-          className="h-1.5 w-full bg-foreground/10"
+          className="h-1.5 w-full bg-text/10"
           role="progressbar"
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="How complete this description is"
         >
-          <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
+          <div className="h-full bg-accentOne transition-all duration-300" style={{ width: `${progress}%` }} />
         </div>
         <ul className="space-y-2">
           {tips.map((tip) => {
             const isDone = analysis[tip.key as keyof AIResponse];
             return (
               <li key={tip.key} className="flex items-start gap-2 text-smalltext">
-                <Check className={`mt-0.5 size-4 ${isDone ? "text-primary" : "text-foreground/40"}`} />
-                <span className={isDone ? "text-foreground" : "text-foreground/60"}>{tip.text}</span>
+                <Check className={`mt-0.5 size-4 ${isDone ? "text-neutralOne" : "text-text/40"}`} />
+                <span className={isDone ? "text-text" : "text-text/60"}>{tip.text}</span>
               </li>
             );
           })}

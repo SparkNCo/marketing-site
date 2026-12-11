@@ -12,9 +12,9 @@ export function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
     <div className="w-full max-w-2xl mb-12">
       {/* Rolling square indicator */}
       <div className="relative h-16 mb-6">
-        <div className="absolute bottom-0 left-0 right-0 h-2 bg-[#333333] rounded-full overflow-visible">
+        <div className="absolute bottom-0 left-0 right-0 h-2 bg-base rounded-full overflow-visible">
           <div
-            className="absolute bottom-0 w-6 h-6 bg-primary rounded-sm transition-all duration-500"
+            className="absolute bottom-0 w-6 h-6 bg-accentOne rounded-sm transition-all duration-500"
             style={{
               left: `calc(${progressPercentage}% - 12px)`,
               transform: `
@@ -33,7 +33,7 @@ export function StepIndicator({ currentStep, totalSteps }: StepIndicatorProps) {
           <div
             key={`step-${step + 1}`}
             className={`text-xs font-medium transition-colors ${
-              step <= currentStep ? "text-primary" : "text-foreground"
+              step <= currentStep ? "text-neutralOne" : "text-text"
             }`}
           >
             Step {step + 1}

@@ -2,7 +2,7 @@
 
 export function PrivacyPolicyIntro() {
   return (
-    <section className="bg-transparent text-background text-left space-y-4 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-4 px-10 py-10">
       <h1 className="text-3xl font-bold">Privacy Policy</h1>
 
       <p className="text-sm opacity-80">Last Updated: 02/17/26</p>
@@ -29,7 +29,7 @@ export function PrivacyPolicyIntro() {
 
 export function InformationWeCollect() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         1. Information We Collect and Sources of Data
       </h2>
@@ -160,7 +160,7 @@ export function InformationWeCollect() {
 
 export function ConsentExplanation() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">2. Consent Explanation</h2>
 
       <p className="leading-relaxed">
@@ -186,7 +186,7 @@ export function ConsentExplanation() {
 
 export function WithdrawalOfConsent() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">3. Withdrawal of Consent</h2>
 
       <p className="leading-relaxed">
@@ -210,7 +210,7 @@ export function WithdrawalOfConsent() {
 
 export function BreachNotification() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">4. Breach Notification</h2>
 
       <p className="leading-relaxed">
@@ -233,7 +233,7 @@ export function BreachNotification() {
 
 export function DataRetention() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">5. Retention</h2>
 
       <p className="leading-relaxed">
@@ -258,7 +258,7 @@ export function DataRetention() {
 
 export function YourChoicesAndRights() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">6. Your Choices and Rights</h2>
 
       <p className="leading-relaxed">
@@ -307,7 +307,7 @@ export function YourChoicesAndRights() {
 
 export function ThirdPartyLinks() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">7. Third-Party Links</h2>
 
       <p className="leading-relaxed">
@@ -330,7 +330,7 @@ export function ThirdPartyLinks() {
 
 export function ContactAndPrivacyOfficer() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         8. Contact Us and Privacy Officer
       </h2>

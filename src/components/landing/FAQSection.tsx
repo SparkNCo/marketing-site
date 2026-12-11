@@ -117,7 +117,7 @@ const faqData: FAQItem[] = [
 
 function FAQSection() {
   return (
-    <section className="w-full bg-background py-20 ">
+    <section className="w-full bg-base py-20 ">
       <div className="max-w-[850px] mx-auto px-4 md:px-8 lg:px-0">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -125,10 +125,10 @@ function FAQSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-largeBody md:text-heading1 text-foreground mb-4 text-center font-title">
+          <h2 className="text-largeBody md:text-heading1 text-text text-center font-title">
             Frequently Asked Questions
           </h2>
-          <p className="text-body text-foreground mb-12 text-center leading-relaxed max-w-[650px] mx-auto">
+          <p className="mt-4 mb-10 w-full max-w-[650px] mx-auto text-center text-body font-normal leading-snug text-text">
             Everything you need to know about working with us, from ownership
             and security to delivery and pricing.
           </p>
@@ -148,7 +148,7 @@ function FAQSection() {
             >
               <Accordion.Item
                 value={`item-${faq.id}`}
-                className="group border border-foreground/20 bg-background text-foreground overflow-hidden transition-colors duration-300 hover:bg-secondary hover:text-background data-[state=open]:bg-secondary data-[state=open]:text-background"
+                className="group border border-text/20 bg-base text-text overflow-hidden transition-colors duration-300 hover:bg-neutralOne hover:text-text data-[state=open]:bg-neutralOne data-[state=open]:text-text"
               >
                 <Accordion.Header>
                   <Accordion.Trigger className="w-full flex items-center justify-between px-6 py-5 text-left">

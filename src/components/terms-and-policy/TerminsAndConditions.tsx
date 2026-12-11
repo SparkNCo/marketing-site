@@ -1,6 +1,6 @@
 export function TermsIntroduction() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h1 className="text-3xl font-bold">Terms and Conditions</h1>
 
       <h2 className="text-2xl font-semibold">1. Introduction</h2>
@@ -33,7 +33,7 @@ export function TermsIntroduction() {
 
 export function AcceptanceOfTerms() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">2. Acceptance of Terms</h2>
 
       <p className="leading-relaxed">
@@ -51,7 +51,7 @@ export function AcceptanceOfTerms() {
 
 export function ServicesOffered() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">3. Services Offered</h2>
 
       <p className="leading-relaxed">
@@ -75,7 +75,7 @@ export function ServicesOffered() {
 
 export function UserObligations() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">4. User Obligations</h2>
 
       {/* Section A */}
@@ -143,7 +143,7 @@ export function UserObligations() {
 
 export function IntellectualProperty() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">5. Intellectual Property</h2>
 
       <div className="space-y-4 leading-relaxed">
@@ -181,7 +181,7 @@ export function IntellectualProperty() {
 
 export function UserSubmissionsLicense() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">6. User Submissions License</h2>
 
       <p className="leading-relaxed">
@@ -210,7 +210,7 @@ export function UserSubmissionsLicense() {
 
 export function TermsPrivacyReference() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">7. Privacy Policy</h2>
 
       <p className="leading-relaxed">
@@ -231,7 +231,7 @@ export function TermsPrivacyReference() {
 
 export function NoRelianceDisclaimer() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         8. No Reliance / Professional Advice
       </h2>
@@ -254,7 +254,7 @@ export function NoRelianceDisclaimer() {
 
 export function ThirdPartyDisclaimer() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         9. Third-Party Links / Tools Disclaimer
       </h2>
@@ -272,7 +272,7 @@ export function ThirdPartyDisclaimer() {
 
 export function CookieTrackingNotice() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         10. Cookie / Tracking / Analytics Notice
       </h2>
@@ -290,7 +290,7 @@ export function CookieTrackingNotice() {
 
 export function TerminationClause() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         11. Termination / Access Suspension Clause
       </h2>
@@ -308,7 +308,7 @@ export function TerminationClause() {
 
 export function EntireAgreementClause() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">12. Entire Agreement Clause</h2>
 
       <p className="leading-relaxed">
@@ -324,7 +324,7 @@ export function EntireAgreementClause() {
 
 export function AvailabilityDisclaimer() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">
         13. Availability / Accuracy Disclaimer
       </h2>
@@ -344,7 +344,7 @@ export function AvailabilityDisclaimer() {
 
 export function DisclaimersSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">14. Disclaimers</h2>
 
       <p className="leading-relaxed uppercase">
@@ -368,7 +368,7 @@ export function DisclaimersSection() {
 
 export function LimitationOfLiability() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">15. Limitation of Liability</h2>
 
       <p className="leading-relaxed uppercase">
@@ -389,7 +389,7 @@ export function LimitationOfLiability() {
 
 export function IndemnificationSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">16. Indemnification</h2>
 
       <p className="leading-relaxed">
@@ -410,7 +410,7 @@ export function IndemnificationSection() {
 
 export function GoverningLawSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">17. Governing Law</h2>
 
       <p className="leading-relaxed">
@@ -430,7 +430,7 @@ export function GoverningLawSection() {
 
 export function ChangesToTermsSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">18. Changes to Terms</h2>
 
       <p className="leading-relaxed">
@@ -451,7 +451,7 @@ export function ChangesToTermsSection() {
 
 export function TermsContactInformationSection() {
   return (
-    <section className="bg-transparent text-background text-left space-y-6 px-10 py-10">
+    <section className="bg-transparent text-base text-left space-y-6 px-10 py-10">
       <h2 className="text-2xl font-semibold">19. Contact Information</h2>
 
       <p className="leading-relaxed">

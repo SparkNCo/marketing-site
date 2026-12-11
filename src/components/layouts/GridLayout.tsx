@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 interface Square {
+  id: string;
   top?: number;
   bottom?: number;
   left?: number;
   right?: number;
+  /** Left edge, in cells, measured from the horizontal center of the layout. */
+  center?: number;
 
   width: number;
   height: number;
@@ -100,25 +103,30 @@ export default function SquaresGridLayout({
         style={{ zIndex: indexLayout }}
         id="SquareSectionSquares"
       >
-        {squares.map((sq, i) => {
+        {squares.map((sq) => {
           const base = {
             top: sq.top === undefined ? undefined : sq.top * cellSize,
             bottom: sq.bottom === undefined ? undefined : sq.bottom * cellSize,
-            left: sq.left === undefined ? undefined : sq.left * cellSize,
+            left:
+              sq.center === undefined
+                ? sq.left === undefined
+                  ? undefined
+                  : sq.left * cellSize
+                : `calc(50% + ${sq.center * cellSize}px)`,
             right: sq.right === undefined ? undefined : sq.right * cellSize,
             width: sq.width * cellSize,
             height: sq.height * cellSize,
             zIndex: sq.zIndex ?? 0,
-          } as const;
+          };
 
           const fadeDuration = sq.duration ?? 0.8;
           const fadeDelay = sq.colorDelay ?? 0;
-          const key = `sq-${i}-${sq.color}-${sq.width}-${sq.height}`;
 
           if (sq.baseColor === undefined) {
             return (
               <div
-                key={key}
+                key={sq.id}
+                id={sq.id}
                 className="absolute"
                 style={{ ...base, backgroundColor: sq.color }}
               />
@@ -126,7 +134,7 @@ export default function SquaresGridLayout({
           }
 
           return (
-            <div key={key} className="absolute" style={base}>
+            <div key={sq.id} id={sq.id} className="absolute" style={base}>
               <div
                 className="absolute inset-0"
                 style={{ backgroundColor: sq.color }}

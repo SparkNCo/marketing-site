@@ -1,11 +1,13 @@
 ---
 import MetaPixel from "../MetaPixel.astro";
+import Theme from "./Theme.astro";
 /* BaseLayout.astro */
 import { ClientRouter } from "astro:transitions";
 ---
 
 <html lang="en">
   <head>
+    <Theme />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,14 +58,9 @@ import { ClientRouter } from "astro:transitions";
       /* ---------- Theme ---------- */
 
       :root {
-        --font-title: "Space Grotesk";
+        --font-display: "Space Grotesk";
+        --font-title: "Nunito Sans";
         --font-body: "Nunito Sans";
-        --background: #111111;
-        --foreground: #f7f4f0;
-        --primary: #f78035;
-        --secondary: #f7f4f0;
-        --card: #f7f4f0;
-        --donut: #b5b5b5;
 
         .hide-scrollbar {
           scrollbar-width: none; /* Firefox */
@@ -76,17 +73,68 @@ import { ClientRouter } from "astro:transitions";
 
       body {
         margin: 0;
-        background: var(--background);
+        background: var(--base);
+        font-family: var(--font-body);
+        font-weight: 400;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .text-heading1,
+      .text-heading2 {
+        font-family: var(--font-title);
+        font-weight: 800;
+      }
+
+      .font-medium,
+      .font-semibold,
+      .font-bold {
+        font-weight: 600;
+      }
+
+      .font-light,
+      .font-normal {
+        font-weight: 400;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .text-heading1,
+      .text-heading2,
+      h1.font-bold,
+      h2.font-bold,
+      h3.font-bold,
+      h4.font-bold,
+      h5.font-bold,
+      h6.font-bold,
+      .text-heading1.font-bold,
+      .text-heading2.font-bold,
+      .text-heading1.font-semibold,
+      .text-heading2.font-semibold {
+        font-weight: 800;
       }
 
       .font-title {
         font-family: var(--font-title);
-        color: #1a1a1a;
+        color: var(--base);
+      }
+
+      .font-display {
+        font-family: var(--font-display);
+        font-weight: 800;
       }
 
       .font-body {
         font-family: var(--font-body);
-        color: #0d0d0e;
+        color: var(--base);
       }
     </style>
   </head>

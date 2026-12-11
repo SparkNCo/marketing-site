@@ -128,7 +128,7 @@ export default function SectionRenderer({ data, setData, isEditing }: any) {
                       <select
                         value={newListSubtype}
                         onChange={(e) => setNewListSubtype(e.target.value)}
-                        className="bg-card text-body px-3 py-1  appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="bg-base text-body px-3 py-1  appearance-none focus:outline-none focus:ring-2 focus:ring-accentOne"
                       >
                         <option value="bulleted">Bulleted</option>
                         <option value="numbered">Numbered</option>
@@ -162,7 +162,7 @@ export default function SectionRenderer({ data, setData, isEditing }: any) {
                         onChange={(e) =>
                           setNewTableColumns(Number(e.target.value))
                         }
-                        className="bg-card text-body px-3 py-1  w-16 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="bg-base text-body px-3 py-1  w-16 appearance-none focus:outline-none focus:ring-2 focus:ring-accentOne"
                       />
                     </div>
                   );
@@ -184,7 +184,7 @@ export default function SectionRenderer({ data, setData, isEditing }: any) {
                         onChange={(e) =>
                           setNewGridColumns(Number(e.target.value))
                         }
-                        className="bg-card text-body px-3 py-1  w-16 appearance-none focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="bg-base text-body px-3 py-1  w-16 appearance-none focus:outline-none focus:ring-2 focus:ring-accentOne"
                       />
                     </div>
                   );

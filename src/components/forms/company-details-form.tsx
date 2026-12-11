@@ -22,7 +22,7 @@ export type CompanyDetailsFormProps = Readonly<{
 }>;
 
 const fieldClass =
-  "w-full bg-secondary px-4 py-3 text-smalltext text-[#0d0d0e] placeholder:text-[#0d0d0e]/50 focus:outline-none focus:ring-2 focus:ring-primary";
+  "w-full bg-base px-4 py-3 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
 
 function FeatureEditor({
   features,
@@ -37,9 +37,9 @@ function FeatureEditor({
 
   return (
     <section className="space-y-4">
-      <h2 className="text-body font-semibold text-foreground">Starting features</h2>
+      <h2 className="text-body font-semibold text-text">Starting features</h2>
       {features.length === 0 && (
-        <p className="text-smalltext text-foreground/70">
+        <p className="text-smalltext text-text/70">
           Add the features you want this product to include.
         </p>
       )}
@@ -47,13 +47,13 @@ function FeatureEditor({
         {features.map((feature, index) => {
           const id = feature.id ?? `feature-${index}`;
           return (
-            <li key={id} className="space-y-3 border-2 border-foreground/20 p-4">
+            <li key={id} className="space-y-3 border-2 border-text/20 p-4">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-smalltext font-semibold text-foreground">Feature {index + 1}</p>
+                <p className="text-smalltext font-semibold text-text">Feature {index + 1}</p>
                 <button
                   type="button"
                   onClick={() => setFeatures(features.filter((item) => item.id !== feature.id))}
-                  className="text-foreground/50 transition-colors hover:text-red-500"
+                  className="text-text/50 transition-colors hover:text-red-500"
                   aria-label={`Delete feature ${index + 1}`}
                 >
                   <Trash2 className="size-4" />
@@ -126,17 +126,17 @@ export function CompanyDetailsForm({
       onSubmit={(event) => event.preventDefault()}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-primary">Project targets</p>
-        <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Project targets</p>
+        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Set project targets
         </h1>
-        <p className="text-body text-foreground/85">
+        <p className="text-body text-text/85">
           Set a budget and timeline for this work.
         </p>
       </header>
 
       <fieldset className="space-y-3">
-        <legend className="text-body font-semibold text-foreground">Projected Monthly Budget</legend>
+        <legend className="text-body font-semibold text-text">Projected Monthly Budget</legend>
         <Slider
           sharp
           min={200}
@@ -146,9 +146,9 @@ export function CompanyDetailsForm({
           onValueChange={(value) => setBudgetRange(value as [number, number])}
         />
         <div className="flex items-center justify-between text-smalltext">
-          <span className="font-bold text-primary">${budgetRange[0].toLocaleString()}</span>
-          <span className="text-foreground/60">to</span>
-          <span className="font-bold text-primary">
+          <span className="font-bold text-neutralOne">${budgetRange[0].toLocaleString()}</span>
+          <span className="text-text/60">to</span>
+          <span className="font-bold text-neutralOne">
             ${budgetRange[1].toLocaleString()}
             {budgetRange[1] >= 20000 ? "+" : ""}
           </span>
@@ -156,7 +156,7 @@ export function CompanyDetailsForm({
       </fieldset>
 
       <fieldset className="space-y-3">
-        <legend className="text-body font-semibold text-foreground">Estimated Project Timeline</legend>
+        <legend className="text-body font-semibold text-text">Estimated Project Timeline</legend>
         <Slider
           sharp
           min={1}
@@ -166,11 +166,11 @@ export function CompanyDetailsForm({
           onValueChange={(v) => setTimelineRange(v as [number, number])}
         />
         <div className="flex items-center justify-between text-smalltext">
-          <span className="font-bold text-primary">
+          <span className="font-bold text-neutralOne">
             {timelineRange[0]} month{timelineRange[0] > 1 ? "s" : ""}
           </span>
-          <span className="text-foreground/60">to</span>
-          <span className="font-bold text-primary">
+          <span className="text-text/60">to</span>
+          <span className="font-bold text-neutralOne">
             {timelineRange[1]} month{timelineRange[1] > 1 ? "s" : ""}
             {timelineRange[1] >= 24 ? "+" : ""}
           </span>

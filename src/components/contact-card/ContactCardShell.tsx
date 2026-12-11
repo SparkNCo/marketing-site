@@ -30,7 +30,7 @@ type ActionRowProps = {
 
 function ActionRow({ iconSrc, text, href, onClick }: Readonly<ActionRowProps>) {
   const baseClassName =
-    "bg-[#111111] h-9 w-fit flex items-center gap-3 px-3 text-[#F7F4F0] text-[18px] leading-none cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F78035]";
+    "bg-base h-9 w-fit flex items-center gap-3 px-3 text-text text-[18px] leading-none cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentOne";
 
   if (href) {
     return (
@@ -117,18 +117,18 @@ export default function ContactCardShell() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-[#111111] flex items-center justify-center">
-      <main className="w-full min-w-[320px] max-w-[430px] h-[100dvh] max-h-[932px] bg-[#F7F4F0] relative pb-6">
-        <section className="bg-[#111111] text-[#F7F4F0] pt-10 pb-8 px-6">
+    <div className="min-h-screen w-full bg-base flex items-center justify-center">
+      <main className="w-full min-w-[320px] max-w-[430px] h-[100dvh] max-h-[932px] bg-text relative pb-6">
+        <section className="bg-base text-text pt-10 pb-8 px-6">
           <img
             alt="Spark logo"
-            src="/icon.svg"
+            src="/icon2.svg"
             className="w-[107px] h-[87px] mx-auto"
           />
           <h1 className="text-center text-heading1 font-semibold leading-none mt-3">
             spark/co
           </h1>
-          <div className="mt-6 mx-auto max-w-[200px] h-9 bg-[#F7F4F0] text-[#111111] flex items-center gap-3 px-3">
+          <div className="mt-6 mx-auto max-w-[200px] h-9 bg-text text-base flex items-center gap-3 px-3">
             <img alt="" src={iconWeb} className="w-6 h-6 shrink-0" />
             <a
               href="https://buildwithspark.co"
@@ -146,7 +146,7 @@ export default function ContactCardShell() {
           squares={hideMotifSquares ? [] : ContactCardMotifSquaresConfig}
           cellSize={16}
           width="100%"
-          background="#F7F4F0"
+          background="var(--text)"
           indexLayout={0}
           indexComponent={1}
           className="h-[240px]"
@@ -159,16 +159,16 @@ export default function ContactCardShell() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <h2 className="absolute bottom-6 right-8 text-right text-heading1 font-bold leading-none text-[#111111]">
+            <h2 className="absolute bottom-6 right-8 text-right text-heading1 font-bold leading-none text-base">
               Kabir Malkani
             </h2>
-            <p className="absolute bottom-0 right-8 text-right text-body leading-none text-[#111111]">
+            <p className="absolute bottom-0 right-8 text-right text-body leading-none text-base">
               Founder
             </p>
           </div>
         </SquaresGridLayout>
 
-        <section className="px-8 mt-8 bg-[#F7F4F0] pb-8">
+        <section className="px-8 mt-8 bg-text pb-8">
           <div className="space-y-[14px]">
             <ActionRow
               iconSrc={iconPhone}

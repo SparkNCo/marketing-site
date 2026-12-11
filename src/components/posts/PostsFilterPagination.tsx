@@ -12,15 +12,15 @@ export default function PostsFilterPagination({
   selectedFeatures,
 }) {
   return (
-    <div className="w-full flex flex-row items-center justify-between gap-3 bg-foreground px-4 py-2">
+    <div className="w-full flex flex-row items-center justify-between gap-3 bg-neutralOne px-4 py-2 text-text">
       {/* LEFT - TAG */}
       <div className="flex items-center min-w-0">
         {selectedFeatures?.[0] && (
           <span
             className="
               px-3 py-2 text-sm 
-              border border-background 
-              bg-background text-foreground 
+              border border-base 
+              bg-base text-text 
               font-semibold rounded-md
               truncate
             "
@@ -32,11 +32,11 @@ export default function PostsFilterPagination({
 
       {/* RIGHT - PAGINATION */}
       {totalPosts > 0 && (
-        <div className="flex items-center gap-2 text-white shrink-0 ">
+        <div className="flex items-center gap-2 text-text shrink-0 ">
           <button
             onClick={goPrev}
             disabled={page === 1}
-            className="p-2 bg-foreground text-background disabled:opacity-40"
+            className="p-2 bg-neutralOne text-text disabled:opacity-40"
           >
             <img
               src="/GoIcon.svg"
@@ -45,14 +45,14 @@ export default function PostsFilterPagination({
             />
           </button>
 
-          <span className="text-xs sm:text-sm text-background whitespace-nowrap">
+          <span className="text-xs sm:text-sm text-text whitespace-nowrap">
             {startIndex + 1}-{endIndex} of {totalPosts}
           </span>
 
           <button
             onClick={goNext}
             disabled={page === totalPages}
-            className="p-2 bg-foreground text-background disabled:opacity-40"
+            className="p-2 bg-neutralOne text-text disabled:opacity-40"
           >
             <img src="/GoIcon.svg" alt="Next" className="w-8 h-8" />
           </button>

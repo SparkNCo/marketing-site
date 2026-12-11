@@ -45,8 +45,8 @@ const Card = ({
       w-full cursor-pointer overflow-hidden border-2 p-6 text-left transition-colors
       ${
         isSelected
-          ? "border-primary bg-primary text-black"
-          : "border-foreground/30 bg-transparent text-foreground hover:border-primary hover:text-primary"
+          ? "border-accentOne bg-accentOne text-base"
+          : "border-text/30 bg-transparent text-text hover:border-accentOne hover:text-neutralOne"
       }
     `}
     whileTap={{ scale: 0.97 }}
@@ -69,7 +69,7 @@ const Card = ({
     <AnimatePresence mode="wait">
       {isSelected && (
         <motion.p
-          key={`${type}-text`}
+          key={`${type}-base`}
           variants={textVariants}
           initial="initial"
           animate="animate"

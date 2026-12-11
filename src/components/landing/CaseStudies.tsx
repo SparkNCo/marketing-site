@@ -82,13 +82,13 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
   const CardComponent = isMobile ? CaseStudyCardMobile : CaseStudyCard;
 
   return (
-    <section className="bg-background ">
+    <section className="bg-base ">
       <div className="px-6 lg:px-16 mt-16 lg:mt-28 mb-16 lg:mb-28">
-        <h2 className="text-largeBody md:text-heading1 text-foreground mb-4 text-left">
+        <h2 className="text-largeBody md:text-heading1 text-text mb-4 text-left">
           Don't just take our word for it
         </h2>
 
-        <p className="text-body md:text-heading2 text-foreground mb-12 text-left leading-relaxed lg:container">
+        <p className="text-body md:text-heading2 text-text mb-12 text-left leading-relaxed lg:container">
           We partner with teams to ship software that holds up in production,
           not just on a roadmap. Here’s how founders and product leaders
           describe working with us, and what it unlocked for their businesses.

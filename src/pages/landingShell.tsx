@@ -2,6 +2,7 @@
 
 import React from "react";
 import Header from "../components/Header";
+import ImpactBanner from "../components/landing/ImpactBanner";
 import LandingIsland from "../components/LandingIsland";
 import { AppProvider } from "../lib/AppProvider";
 import { AnimatePresence, motion } from "framer-motion";
@@ -41,12 +42,43 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
   const [transitionType, setTransitionType] =
     React.useState<TransitionType>("slide");
   const mode = page >= 1 ? "form" : "index";
+  const [bannerOpen, setBannerOpen] = React.useState(true);
+  const bannerRef = React.useRef<HTMLDivElement>(null);
+  const [bannerHeight, setBannerHeight] = React.useState(0);
+
+  React.useLayoutEffect(() => {
+    const el = bannerRef.current;
+    if (!bannerOpen || !el) {
+      setBannerHeight(0);
+      return;
+    }
+    const update = () => setBannerHeight(el.offsetHeight);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [bannerOpen]);
 
   React.useEffect(() => {
     const onPopState = () => setPage(readPageFromLocation());
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  React.useEffect(() => {
+    if (!bannerOpen || mode !== "index") return;
+    const hero = document.getElementById("landing-hero");
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const { height, bottom } = entry.boundingClientRect;
+      if (!entry.isIntersecting && height > 0 && bottom <= 0) {
+        setBannerOpen(false);
+      }
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [bannerOpen, mode]);
 
   const navigateToPage = (next: number) => {
     const clamped = next < 1 ? 0 : Math.min(Math.floor(next), FORM_PAGE_COUNT);
@@ -88,8 +120,13 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
   return (
     <QueryClientProvider client={queryClient}>
       <AppProvider initialUser={user}>
-        <div className="bg-[#111111]">
-          <Header headerMode={mode} />
+        <div className="bg-base">
+          {bannerOpen && (
+            <div ref={bannerRef} className="sticky top-0 z-40 w-full">
+              <ImpactBanner onClose={() => setBannerOpen(false)} />
+            </div>
+          )}
+          <Header headerMode={mode} offsetTop={bannerHeight} />
 
           <AnimatePresence mode="wait" custom={transitionType}>
             {mode === "index" && (

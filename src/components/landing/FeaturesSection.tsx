@@ -90,7 +90,7 @@ const LeftBox = ({ title, onClick }: Readonly<LeftBoxProps>) => {
     <button
       type="button"
       onClick={onClick}
-      className="p-2 sm:p-4 flex-1 flex flex-col justify-center bg-foreground text-background min-h-[72px] md:min-h-[80px] cursor-pointer text-left"
+      className="p-2 sm:p-4 flex-1 flex flex-col justify-center bg-neutralOne text-text min-h-[72px] md:min-h-[80px] cursor-pointer text-left"
     >
       <div className="flex flex-row items-center gap-3 sm:gap-4">
         <img
@@ -114,16 +114,16 @@ function FeaturesSection({
   const [mode, setMode] = useState<PrincipleMode>("rapidIteration");
 
   return (
-    <div className="mx-auto w-full max-w-[950px]  px-4 sm:px-4 md:px-8 lg:px-12 relative mb-4 lg:mt-40 ">
+    <div className="mx-auto w-full max-w-[950px]  px-4 sm:px-4 md:px-8 lg:px-12 relative mb-4 lg:mt-16 ">
       {" "}
-      <h1 className=" text-largeBody md:text-heading1 text-center tracking-tight text-foreground my-2 leading-tight mt-28 lg:mt-4">
+      <h1 className=" text-largeBody md:text-heading1 text-center tracking-tight text-text leading-tight mt-28 lg:mt-4">
         Operating Principles
       </h1>
-      <h2 className=" text-body text-center tracking-tight text-foreground mb-10 leading-tight max-w-[850px] mx-auto">
+      <p className="mt-4 mb-10 w-full max-w-[650px] mx-auto text-center text-body font-normal leading-snug text-text">
         Good software starts with strong foundations. Ours are backed by
         industry standards, best practices, and experience in a wide range of
         organizations.
-      </h2>
+      </p>
       {/* MOBILE LAYOUT */}
       <div className="flex flex-col gap-4 lg:hidden max-w-[850px]   ">
         {MODES.map((item) => (

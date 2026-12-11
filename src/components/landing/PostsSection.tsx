@@ -115,7 +115,7 @@ export default function PostsSection({ selectedFeatures }: Readonly<PostsSection
               <span className="truncate">#{tag}</span>
               <button
                 onClick={() => removeTag(tag)}
-                className="ml-2 text-black/60 hover:text-black"
+                className="ml-2 text-base/60 hover:text-base"
               >
                 ✕
               </button>

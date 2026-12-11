@@ -26,7 +26,7 @@
 //   };
 
 //   return (
-//     <div className="space-y-6 text-background ">
+//     <div className="space-y-6 text-base ">
 //       {data.map((item: any, index: number) => (
 //         <div key={index} className="relative space-y-2  p-4 ">
 //           {isEditing && (
@@ -41,7 +41,7 @@
 
 //           {Object.entries(item).map(([field, value]) => (
 //             <div key={field}>
-//               <h4 className="text-sm font-semibold text-primary">{field}</h4>
+//               <h4 className="text-sm font-semibold text-neutralOne">{field}</h4>
 
 //               {isEditing ? (
 //                 <input
@@ -61,7 +61,7 @@
 //         <button
 //           type="button"
 //           onClick={addItem}
-//           className="text-sm text-primary hover:underline"
+//           className="text-sm text-neutralOne hover:underline"
 //         >
 //           + Add Item
 //         </button>

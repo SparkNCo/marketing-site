@@ -76,7 +76,7 @@ export default function GridBlock({
         <div className="flex flex-col md:flex-row items-start gap-6 mx-4">
           <button
             onClick={addCard}
-            className="flex items-center gap-2 text-sm text-primary my-auto"
+            className="flex items-center gap-2 text-sm text-neutralOne my-auto"
           >
             <Plus size={16} />
             Add card
@@ -85,7 +85,7 @@ export default function GridBlock({
           <select
             value={newCardSubtype}
             onChange={(e) => setNewCardSubtype(e.target.value)}
-            className="bg-card text-sm px-4 py-2  focus:outline-none focus:ring-1 focus:ring-primary shadow-sm appearance-none"
+            className="bg-base text-sm px-4 py-2  focus:outline-none focus:ring-1 focus:ring-accentOne shadow-sm appearance-none"
           >
             <option value="Technology">Technology</option>
             <option value="Team">Team</option>

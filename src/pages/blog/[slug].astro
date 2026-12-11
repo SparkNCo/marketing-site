@@ -32,28 +32,28 @@ const contentHtml = markdown.trim()
 ---
 
 <StairsLayout>
-  <main class="min-h-screen text-background pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-    <article class="container mx-auto bg-foreground p-8">
+  <main class="min-h-screen text-base pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <article class="container mx-auto bg-text p-8">
       <p class="mb-8">
         <a
           href="/"
-          class="text-primary hover:underline text-body font-medium"
+          class="text-neutralOne hover:underline text-body font-medium"
         >
           ← Home
         </a>
       </p>
 
       <header class="mb-8 space-y-3">
-        <h1 class="text-3xl md:text-4xl font-bold font-title text-background">
+        <h1 class="text-3xl md:text-4xl font-bold font-title text-base">
           {title}
         </h1>
         {author && (
-          <p class="text-body text-background/80">By {author}</p>
+          <p class="text-body text-base/80">By {author}</p>
         )}
       </header>
 
       {coverImage && (
-        <div class="mb-10 w-full overflow-hidden rounded-lg border border-foreground/10">
+        <div class="mb-10 w-full overflow-hidden rounded-lg border border-text/10">
           <img
             src={coverImage}
             alt=""
@@ -76,8 +76,8 @@ const contentHtml = markdown.trim()
   .blog-markdown h1,
   .blog-markdown h2,
   .blog-markdown h3 {
-    font-family: var(--font-title), system-ui, sans-serif;
-    font-weight: 700;
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-weight: 800;
     margin-top: 1.5em;
     margin-bottom: 0.5em;
   }
@@ -94,7 +94,7 @@ const contentHtml = markdown.trim()
     margin-bottom: 1em;
   }
   .blog-markdown a {
-    color: var(--primary);
+    color: var(--neutralOne);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -107,7 +107,7 @@ const contentHtml = markdown.trim()
     margin-bottom: 0.35em;
   }
   .blog-markdown pre {
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     border-radius: 8px;
     padding: 1rem;
     overflow-x: auto;
@@ -122,7 +122,7 @@ const contentHtml = markdown.trim()
     padding: 0;
   }
   .blog-markdown blockquote {
-    border-left: 3px solid var(--primary);
+    border-left: 3px solid var(--accentOne);
     margin: 1em 0;
     padding-left: 1rem;
     opacity: 0.9;

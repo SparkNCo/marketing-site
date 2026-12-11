@@ -45,13 +45,13 @@ export const MissingPasscode = () => {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-3xl -mt-24 items-center px-6 font-body sm:-mt-[6.5rem]">
-      <div className="w-full space-y-8 border-2 border-primary/60 p-6 md:p-8">
+      <div className="w-full space-y-8 border-2 border-accentOne/60 p-6 md:p-8">
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary">Proposal</p>
-          <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Proposal</p>
+          <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Passcode missing
           </h1>
-          <p className="text-body text-foreground/85">
+          <p className="text-body text-text/85">
             Enter the 6-character passcode from your email.
           </p>
         </header>
@@ -67,7 +67,7 @@ export const MissingPasscode = () => {
               autoFocus={index === 0}
               onChange={(e) => handleChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="size-14 bg-secondary text-center text-body font-semibold text-[#0d0d0e] focus:outline-none focus:ring-2 focus:ring-primary"
+              className="size-14 bg-base text-center text-body font-semibold text-text focus:outline-none focus:ring-2 focus:ring-accentOne"
             />
           ))}
         </div>
@@ -79,14 +79,14 @@ export const MissingPasscode = () => {
 export const InvalidPasscode = () => {
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-3xl -mt-24 items-center px-6 font-body sm:-mt-[6.5rem]">
-      <div className="w-full space-y-6 border-2 border-primary/60 p-6 md:p-8">
-        <XCircle className="size-10 text-primary" />
+      <div className="w-full space-y-6 border-2 border-accentOne/60 p-6 md:p-8">
+        <XCircle className="size-10 text-neutralOne" />
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary">Proposal</p>
-          <h1 className="text-heading1 font-bold leading-tight text-foreground md:text-[48px]">
+          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Proposal</p>
+          <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Access denied
           </h1>
-          <p className="text-body text-foreground/85">
+          <p className="text-body text-text/85">
             We couldn&apos;t find a proposal for that passcode. Check the code or request a new link.
           </p>
         </header>
@@ -98,14 +98,14 @@ export const InvalidPasscode = () => {
 export const ProposalInProgress = () => {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 font-body">
-      <div className="w-full space-y-6 border-2 border-primary/60 p-6 md:p-8">
-        <Settings className="size-10 animate-spin text-primary [animation-duration:5.5s]" />
+      <div className="w-full space-y-6 border-2 border-accentOne/60 p-6 md:p-8">
+        <Settings className="size-10 animate-spin text-neutralOne [animation-duration:5.5s]" />
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary">Proposal</p>
-          <h1 className="text-heading1 font-bold leading-tight text-[#f7f4f0] md:text-[48px]">
+          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Proposal</p>
+          <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Proposal in progress
           </h1>
-          <p className="text-body text-[#f7f4f0]">
+          <p className="text-body text-text">
             We&apos;re still putting this together. Check back soon, and we&apos;ll let you know when it&apos;s ready.
           </p>
         </header>
@@ -124,15 +124,15 @@ export const LoadingWrapper = ({
         {/* Loader */}
         <div className="relative flex items-center justify-center">
           {/* Outer ring (bigger, thinner) */}
-          <div className="absolute w-24 h-24 rounded-full border-2 border-primary/30 border-t-primary animate-spin [animation-duration:3.5s]" />
+          <div className="absolute w-24 h-24 rounded-full border-2 border-accentOne/30 border-t-accentOne animate-spin [animation-duration:3.5s]" />
 
           {/* Inner ring (smaller, thicker) */}
-          <div className="w-14 h-14 rounded-full border-4 border-primary/40 border-t-primary animate-spin [animation-duration:1.8s]" />
+          <div className="w-14 h-14 rounded-full border-4 border-accentOne/40 border-t-accentOne animate-spin [animation-duration:1.8s]" />
         </div>
 
         {/* Optional text */}
         <div className="text-center space-y-1">
-          <p className="text-lg font-semibold text-primary">{label}</p>
+          <p className="text-lg font-semibold text-neutralOne">{label}</p>
           {children && (
             <p className="text-sm text-muted-foreground">{children}</p>
           )}
@@ -148,16 +148,16 @@ export const LoadingProposal = () => {
       <div className="flex flex-col items-center gap-6 ">
         <div className="relative flex items-center justify-center ">
           {/* Outer ring (bigger, thinner) */}
-          <div className="absolute w-24 h-24 rounded-full border-2 border-primary/80 border-t-primary border-background border-r-primary animate-spin [animation-duration:1.2s]" />
+          <div className="absolute w-24 h-24 rounded-full border-2 border-accentOne/80 border-t-accentOne border-base border-r-accentOne animate-spin [animation-duration:1.2s]" />
 
           {/* Inner ring (smaller, thicker) */}
-          <div className="w-14 h-14 rounded-full border-4 border-primary/60 border-background border-t-primary border-r-primary animate-spin [animation-duration:1.6s]" />
+          <div className="w-14 h-14 rounded-full border-4 border-accentOne/60 border-base border-t-accentOne border-r-accentOne animate-spin [animation-duration:1.6s]" />
         </div>
 
         {/* Text */}
         <div className="space-y-1 text-center">
-          <p className="text-body font-semibold text-foreground">Loading proposal…</p>
-          <p className="text-smalltext text-foreground/70">Please wait a moment</p>
+          <p className="text-body font-semibold text-text">Loading proposal…</p>
+          <p className="text-smalltext text-text/70">Please wait a moment</p>
         </div>
       </div>
     </div>

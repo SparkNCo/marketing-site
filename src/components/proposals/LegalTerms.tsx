@@ -55,22 +55,22 @@ export default function LegalTerms() {
   return (
     <section className="mb-16 w-[80vw]">
       <div className="mb-6 flex items-center gap-3">
-        <Scale className="h-6 w-6 text-primary" />
-        <h2 className="text-3xl font-bold text-foreground">Legal & Terms</h2>
+        <Scale className="h-6 w-6 text-neutralOne" />
+        <h2 className="text-3xl font-bold text-text">Legal & Terms</h2>
       </div>
 
-      <Card className="border-border bg-card p-8">
+      <Card className="border-border bg-text p-8">
         <div className="space-y-8">
           {legalSections.map((section) => (
             <div key={section.title}>
-              <h3 className="mb-3 text-lg font-semibold text-primary">
+              <h3 className="mb-3 text-lg font-semibold text-neutralOne">
                 {section.title}
               </h3>
 
               {section.paragraphs.map((text, index) => (
                 <p
                   key={index + 1}
-                  className="mb-2 text-sm leading-relaxed text-foreground"
+                  className="mb-2 text-sm leading-relaxed text-text"
                 >
                   {text}
                 </p>

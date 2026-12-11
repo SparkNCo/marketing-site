@@ -108,13 +108,13 @@ export function AIAnalyzedTextarea({
         placeholder={placeholder}
         readOnly={readOnly}
         disabled={readOnly}
-        className={`w-full min-h-48 bg-secondary p-4 text-body focus:outline-none focus:ring-2 focus:ring-primary resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
+        className={`w-full min-h-48 bg-base p-4 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
       />
 
       {showSpinner && (
         <div className="absolute bottom-2 right-3 mb-2">
           {/* Spinner */}
-          <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          <div className="w-4 h-4 border-2 border-accentOne border-t-transparent rounded-full animate-spin" />
         </div>
       )}
     </div>

@@ -17,9 +17,9 @@ type AnimatedStepperProps = Readonly<{
 }>;
 
 function stepClass(isActive: boolean, isCompleted: boolean) {
-  if (isActive) return "border-primary bg-primary text-black";
-  if (isCompleted) return "border-primary text-primary";
-  return "border-foreground/30 text-foreground/50";
+  if (isActive) return "border-accentOne bg-accentOne text-base";
+  if (isCompleted) return "border-accentOne text-neutralOne";
+  return "border-text/30 text-text/50";
 }
 
 export default function AnimatedStepper(props: AnimatedStepperProps) {
@@ -50,7 +50,7 @@ export default function AnimatedStepper(props: AnimatedStepperProps) {
 
             {stepNumber < props.totalSteps && (
               <div
-                className={`mx-2 h-px w-6 sm:w-10 ${isCompleted ? "bg-primary" : "bg-foreground/20"}`}
+                className={`mx-2 h-px w-6 sm:w-10 ${isCompleted ? "bg-accentOne" : "bg-text/20"}`}
               />
             )}
           </div>

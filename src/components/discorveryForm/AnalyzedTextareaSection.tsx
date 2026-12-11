@@ -38,7 +38,7 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
 
   return (
     <fieldset className="space-y-4">
-      <legend className="text-body font-semibold text-foreground">{title}</legend>
+      <legend className="text-body font-semibold text-text">{title}</legend>
 
       <AIAnalyzedTextarea
         value={value}
@@ -48,18 +48,18 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
         placeholder={placeholder}
         wait={2000}
         readOnly={readOnly}
-        className="min-h-28 resize-y text-smalltext text-[#0d0d0e] placeholder:text-[#0d0d0e]/50"
+        className="min-h-28 resize-y text-smalltext text-base placeholder:text-base/50"
       />
 
       <div
-        className="h-1.5 w-full bg-foreground/10"
+        className="h-1.5 w-full bg-text/10"
         role="progressbar"
         aria-valuenow={progress}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="How complete this description is"
       >
-        <div className="h-full bg-primary transition-all duration-300" style={{ width: `${progress}%` }} />
+        <div className="h-full bg-accentOne transition-all duration-300" style={{ width: `${progress}%` }} />
       </div>
 
       <ul className="space-y-2">
@@ -67,8 +67,8 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
           const isDone = analysis[tip.key];
           return (
             <li key={tip.key as string} className="flex items-start gap-2 text-smalltext">
-              <Check className={`mt-0.5 size-4 ${isDone ? "text-primary" : "text-foreground/40"}`} />
-              <span className={isDone ? "text-foreground" : "text-foreground/60"}>{tip.text}</span>
+              <Check className={`mt-0.5 size-4 ${isDone ? "text-neutralOne" : "text-text/40"}`} />
+              <span className={isDone ? "text-text" : "text-text/60"}>{tip.text}</span>
             </li>
           );
         })}

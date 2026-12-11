@@ -88,11 +88,11 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
   const inputClass = `
     w-full rounded-xl px-4 py-2.5 text-sm
     outline-none transition border
-    focus:ring-2 text-background
+    focus:ring-2 text-black
     ${
       mode === "dark"
-        ? "bg-background/60 border-white/10 focus:ring-white/20"
-        : "bg-card border-black/10 focus:ring-black/10"
+        ? "bg-black/60 border-white/10 focus:ring-white/20"
+        : "bg-base border-black/10 focus:ring-black/10"
     }
   `;
 
@@ -103,7 +103,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
         type="button"
         onClick={() => setShow((v) => !v)}
         className={`cursor-pointer transition hover:opacity-80 bg-transparent border-none p-0 ${
-          mode === "dark" ? "text-background" : "text-foreground"
+          mode === "dark" ? "text-base" : "text-text"
         }`}
       >
         <Menu size={28} strokeWidth={2} />
@@ -115,7 +115,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
           <button
             type="button"
             aria-label="Close menu"
-            className="fixed inset-0 z-40 bg-background backdrop-blur-sm w-full border-none p-0"
+            className="fixed inset-0 z-40 bg-base backdrop-blur-sm w-full border-none p-0"
             onClick={closePopover}
           />
 
@@ -132,7 +132,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                 w-full rounded-2xl p-6
                 shadow-2xl border
                 backdrop-blur-xl
-                bg-background border-background
+                bg-base border-base
               `}
             >
               {/* Header */}
@@ -205,8 +205,8 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                       transition active:scale-[0.98]
                       ${
                         mode === "dark"
-                          ? "bg-background text-card hover:bg-background/90"
-                          : "bg-foreground text-background hover:bg-foreground/90"
+                          ? "bg-base text-text hover:bg-base/90"
+                          : "bg-text text-base hover:bg-text/90"
                       }
                     `}
                   >
@@ -246,7 +246,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                   <button
                     type="submit"
                     disabled={resetLoading}
-                    className="w-full rounded-xl py-2.5 text-sm font-medium bg-primary text-background hover:bg-primary/90 transition active:scale-[0.98] disabled:opacity-50"
+                    className="w-full rounded-xl py-2.5 text-sm font-medium bg-accentOne text-base hover:bg-accentOne/90 transition active:scale-[0.98] disabled:opacity-50"
                   >
                     {resetLoading ? "Sending…" : "Send link"}
                   </button>
@@ -268,7 +268,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
                     A reset link has been sent to{" "}
-                    <span className="font-medium text-foreground">
+                    <span className="font-medium text-text">
                       {resetEmail}
                     </span>
                     .
@@ -276,7 +276,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                   <button
                     type="button"
                     onClick={closePopover}
-                    className="w-full rounded-xl py-2.5 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition active:scale-[0.98]"
+                    className="w-full rounded-xl py-2.5 text-sm font-medium bg-accentOne text-base hover:bg-accentOne/90 transition active:scale-[0.98]"
                   >
                     Close
                   </button>

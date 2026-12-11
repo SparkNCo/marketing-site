@@ -25,7 +25,7 @@ import type { DiscoveryFormState } from "../discorveryForm/DiscoveryFormProps";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 
 export const inputBaseClass =
-  "mt-3 h-16 lg:h-10 text-body lg:text-body placeholder:text-3xl lg:placeholder:text-sm placeholder:text-body bg-secondary text-body focus:ring-2 focus:ring-primary selection:bg-primary selection:text-body";
+  "mt-3 h-16 lg:h-10 text-body lg:text-body placeholder:text-3xl lg:placeholder:text-sm placeholder:text-body bg-text text-body focus:ring-2 focus:ring-accentOne selection:bg-accentOne selection:text-body";
 
 type SavedFeature = {
   id: string;
@@ -299,11 +299,11 @@ export function FeaturesCollection({
 
   return (
     <div className="w-full space-y-6 font-body">
-      <h3 className="text-body font-semibold text-foreground">
+      <h3 className="text-body font-semibold text-text">
         Share some of your product ideas and requirements here:
       </h3>
       {suggesting && (
-        <p className="text-smalltext text-foreground/70">Drafting three starting features…</p>
+        <p className="text-smalltext text-text/70">Drafting three starting features…</p>
       )}
 
       {/* Feature List */}

@@ -31,10 +31,10 @@
 //   };
 
 //   return (
-//     <div className="space-y-4 text-background ">
+//     <div className="space-y-4 text-base ">
 //       {Object.entries(data || {}).map(([key, value]) => (
 //         <div key={key}>
-//           <h3 className="text-sm font-semibold text-primary">{key}</h3>
+//           <h3 className="text-sm font-semibold text-neutralOne">{key}</h3>
 
 //           {isEditing ? (
 //             <div className="flex gap-2 items-center">
@@ -77,7 +77,7 @@
 //           <button
 //             type="button"
 //             onClick={addField}
-//             className="px-3 py-2 bg-primary text-primary-foreground rounded-md"
+//             className="px-3 py-2 bg-accentOne text-base rounded-md"
 //           >
 //             Add
 //           </button>

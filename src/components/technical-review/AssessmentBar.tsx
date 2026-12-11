@@ -23,7 +23,7 @@ export function SignInToSave({ defaultEmail }: Readonly<{ defaultEmail: string }
     <>
       <button
         type="button"
-        className="border-2 border-foreground px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+        className="border-2 border-text px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-accentOne hover:text-neutralOne"
         onClick={() => setOpen(true)}
       >
         Sign in to save progress
@@ -35,12 +35,12 @@ export function SignInToSave({ defaultEmail }: Readonly<{ defaultEmail: string }
 
 export function AssessmentBar({ score, showScore, sectionsDone, sectionsTotal, signedInEmail, onSignOut }: Readonly<Props>) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground/10 pb-5">
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-text/10 pb-5">
       {signedInEmail ? (
-        <div className="text-sm text-foreground/70">
+        <div className="text-sm text-text/70">
           <span>
-            Saving to <strong className="text-foreground">{signedInEmail}</strong> ·{" "}
-            <button type="button" className="underline hover:text-primary" onClick={onSignOut}>
+            Saving to <strong className="text-text">{signedInEmail}</strong> ·{" "}
+            <button type="button" className="underline hover:text-neutralOne" onClick={onSignOut}>
               Sign out
             </button>
           </span>
@@ -50,12 +50,12 @@ export function AssessmentBar({ score, showScore, sectionsDone, sectionsTotal, s
         {sectionsTotal > 0 && (
           <div className="text-right" aria-live="polite">
             {showScore ? (
-              <p className="text-heading2 font-bold leading-none text-primary">
+              <p className="text-heading2 font-bold leading-none text-neutralOne">
                 {score ? score.overall : "–"}
-                <span className="text-sm text-foreground/50">/100</span>
+                <span className="text-sm text-text/50">/100</span>
               </p>
             ) : null}
-            <p className="text-xs uppercase tracking-[0.15em] text-foreground/60">
+            <p className="text-xs uppercase tracking-[0.15em] text-text/60">
               {showScore ? "Score · " : ""}
               {sectionsDone} of {sectionsTotal} topics
             </p>

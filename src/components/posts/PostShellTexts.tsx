@@ -71,7 +71,7 @@ function PostContent({
         {!edit && (
           <div className="absolute inset-0 bg-transparent opacity-50 z-20" />
         )}
-        <div className="layout title-foreground ">
+        <div className="layout title-card ">
           {isCentered ? (
             <PostPageCentered
               key={uniquePost.id}
@@ -90,9 +90,9 @@ function PostContent({
 
           <PostFooter
             height="h-[180px]"
-            bgColor={isCentered ? "bg-[#111111]" : "bg-[#F7F4F0]"}
-            imgSrc={isCentered ? "/icon.svg" : "/icon2.svg"}
-            arrowColor={isCentered ? "white" : "black"}
+            bgColor={isCentered ? "bg-base" : "bg-text"}
+            imgSrc={isCentered ? "/icon2.svg" : "/icon.svg"}
+            arrowColor={isCentered ? "black" : "white"}
             className=" w-[1000px] px-[40px]"
           />
         </div>

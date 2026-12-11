@@ -177,13 +177,13 @@ export default function ProposalPage({
     currentState: proposal.lead?.discovery_state ?? "",
   };
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background font-body lg:flex-row ">
+    <div className="flex min-h-screen w-full flex-col bg-base font-body lg:flex-row ">
       {/* Sidebar - hidden when viewing features */}
       {!showFeatures && (
         <aside
           className="
             fixed top-0 left-0 hidden 2xl:flex h-screen w-[min(20rem,32vw)] shrink-0 flex-col
-            border-foreground/10 bg-secondary/25  lg:border-r
+            border-text/10 bg-text/25  lg:border-r
           "
         >
           <ProposalSidebar sections={sections} onSelect={scrollToSection} />
@@ -202,7 +202,7 @@ export default function ProposalPage({
           </div>
         )}
         <div
-          className="bg-background 
+          className="bg-base 
 "
         >
           <div className="mx-auto w-full max-w-3xl px-6 pb-24 pt-4">
@@ -214,8 +214,8 @@ export default function ProposalPage({
                   <DraftPlate
                     value={showFeatures ? "features" : "proposal"}
                     onChange={(v) => setShowFeatures(v === "features")}
-                    bgColor="bg-background"
-                    textColor="text-foreground"
+                    bgColor="bg-base"
+                    textColor="text-text"
                     rounded="rounded-none"
                     options={[
                       {
@@ -248,8 +248,8 @@ export default function ProposalPage({
                   <DraftPlate
                     value={showFeatures ? "features" : "proposal"}
                     onChange={(v) => setShowFeatures(v === "features")}
-                    bgColor="bg-background"
-                    textColor="text-foreground"
+                    bgColor="bg-base"
+                    textColor="text-text"
                     rounded="rounded-none"
                     options={[
                       {
@@ -295,7 +295,7 @@ export default function ProposalPage({
                   <DraftPlate
                     value={localProposal.stage}
                     onChange={setStage}
-                    bgColor="bg-primary"
+                    bgColor="bg-accentOne"
                     rounded="rounded-none"
                     options={[
                       {

@@ -13,7 +13,7 @@ export default function TextBlock({
 
   if (!isEditing) {
     return (
-      <p className="text-body leading-relaxed text-foreground/85">
+      <p className="text-body leading-relaxed text-text/85">
         {block.content}
       </p>
     );
@@ -23,7 +23,7 @@ export default function TextBlock({
     <textarea
       value={block.content}
       onChange={(e) => handleChange(e.target.value)}
-      className="w-full rounded-none border border-foreground/30 bg-secondary p-3 text-smalltext text-[#0d0d0e]"
+      className="w-full rounded-none border border-base/30 bg-base p-3 text-smalltext text-text"
       rows={4}
     />
   );
