@@ -92,7 +92,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
     ${
       mode === "dark"
         ? "bg-black/60 border-white/10 focus:ring-white/20"
-        : "bg-base border-black/10 focus:ring-black/10"
+        : "bg-white border-black/10 focus:ring-black/10"
     }
   `;
 

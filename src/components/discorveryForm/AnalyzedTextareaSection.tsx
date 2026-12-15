@@ -48,7 +48,7 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
         placeholder={placeholder}
         wait={2000}
         readOnly={readOnly}
-        className="min-h-28 resize-y text-smalltext text-base placeholder:text-base/50"
+        className="min-h-28 resize-y text-smalltext text-text placeholder:text-text/50"
       />
 
       <div

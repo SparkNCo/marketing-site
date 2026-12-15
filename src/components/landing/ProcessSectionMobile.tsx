@@ -1,10 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { steps } from "./ProcessSection";
 import { ProcessStepItem, TimelineLine } from "./ProcessItems";
+import ProcessHeading from "./ProcessHeading";
+import ProcessVideos from "./ProcessVideos";
+import type { EngagementPath } from "./engagementPath";
+import { PROCESS_BY_PATH } from "./processContent";
 
-export default function ProcessSectionMobile() {
-  const visibleSteps = steps.filter((s) => s.title);
+export default function ProcessSectionMobile({
+  selectedPath,
+  onSelectPath,
+}: Readonly<{
+  selectedPath: EngagementPath;
+  onSelectPath: (path: EngagementPath) => void;
+}>) {
+  const visibleSteps = PROCESS_BY_PATH[selectedPath];
 
   const [activeStep, setActiveStep] = useState<number>(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -41,14 +50,16 @@ export default function ProcessSectionMobile() {
       window.removeEventListener("scroll", updateActiveStep);
       window.removeEventListener("resize", updateActiveStep);
     };
-  }, []);
+  }, [selectedPath]);
 
   return (
     <section className="bg-base py-16 text-text mt-8">
       <div className="px-6">
-        <h2 className="text-largeBody text-center mb-10">
-          The Spark & Co Process
-        </h2>
+        <ProcessHeading
+          value={selectedPath}
+          onChange={onSelectPath}
+          className="mb-10 justify-center text-center text-largeBody"
+        />
 
         <div className="relative">
           <TimelineLine className="left-[50px] top-[20px] bottom-[50px] w-[2px]" />
@@ -93,13 +104,12 @@ export default function ProcessSectionMobile() {
                         {step.description}
                       </p>
 
-                      {/* IMAGE */}
+                      <ProcessVideos videos={step.videos} />
+
                       <div
                         className="bg-center bg-contain bg-no-repeat transition-all duration-500"
                         style={{
-                          backgroundImage: `url(${
-                            step.image || "/dashboard.png"
-                          })`,
+                          backgroundImage: "url(/dashboard.png)",
                           minHeight: "220px",
                         }}
                       />

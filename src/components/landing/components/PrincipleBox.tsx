@@ -26,7 +26,7 @@ export const PrincipleBox = ({
         setMode(modeKey);
         setSelectedFeatures?.([title]);
       }}
-      className="w-full text-left cursor-pointer bg-neutralOne text-text transition-all duration-300 border-none p-0"
+      className="group w-full text-left cursor-pointer bg-neutralOne text-text transition-all duration-300 border-none p-0"
     >
       <div className="p-5 flex justify-left items-center gap-4 ">
         <img
@@ -34,7 +34,7 @@ export const PrincipleBox = ({
           alt="spark/co"
           className="w-6 h-6 sm:w-8 sm:h-8 object-contain cursor-pointer"
         />
-        <h3 className="text-heading2 font-bold ">{title}</h3>
+        <h3 className="text-heading2 font-bold group-hover:underline">{title}</h3>
       </div>
 
       {/* MOBILE EXPAND AREA */}

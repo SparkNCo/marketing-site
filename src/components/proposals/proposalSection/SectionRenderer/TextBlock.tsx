@@ -23,7 +23,7 @@ export default function TextBlock({
     <textarea
       value={block.content}
       onChange={(e) => handleChange(e.target.value)}
-      className="w-full rounded-none border border-base/30 bg-base p-3 text-smalltext text-text"
+      className="w-full rounded-none border border-base/30 bg-white p-3 text-smalltext text-text"
       rows={4}
     />
   );

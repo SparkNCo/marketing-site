@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import EmailCapture from "../../../ui/EmailTemplate/EmailInput";
 import { cn } from "./utils";
@@ -26,7 +26,8 @@ const SEGMENTS: Segment[] = [
     color: "var(--accentOne)",
     hoverColor: "var(--accentOne)",
     glowColor: "color-mix(in srgb, var(--accentOne) 40%, transparent)",
-    description: "Define product vision, requirements, and roadmap",
+    description:
+      "Design defines the product vision, requirements, and roadmap before building starts.",
     completionHint:
       "Design alone sets direction but doesn't ship products. Without development, testing, and deployment, plans remain theoretical.",
   },
@@ -35,10 +36,11 @@ const SEGMENTS: Segment[] = [
     name: "Development",
     shortName: "Development",
     percentage: 16.67,
-    color: "color-mix(in srgb, var(--accentOne) 50%, var(--accentTwo))",
-    hoverColor: "color-mix(in srgb, var(--accentOne) 50%, var(--accentTwo))",
-    glowColor: "color-mix(in srgb, var(--accentOne) 20%, var(--accentTwo) 20%, transparent)",
-    description: "Write code and build features",
+    color: "color-mix(in srgb, var(--accentTwo) 40%, var(--accentOne))",
+    hoverColor: "color-mix(in srgb, var(--accentTwo) 40%, var(--accentOne))",
+    glowColor: "color-mix(in srgb, var(--accentTwo) 40%, var(--accentOne) 60%, transparent)",
+    description:
+      "Development turns that plan into working software by writing and shipping features.",
     completionHint:
       "Development alone is not enough. Without testing, CI/CD, and monitoring, this is only partially complete.",
   },
@@ -47,10 +49,11 @@ const SEGMENTS: Segment[] = [
     name: "Testing / QA",
     shortName: "Testing",
     percentage: 16.67,
-    color: "var(--accentTwo)",
-    hoverColor: "var(--accentTwo)",
-    glowColor: "color-mix(in srgb, var(--accentTwo) 40%, transparent)",
-    description: "Ensure quality through automated and manual testing",
+    color: "color-mix(in srgb, var(--accentTwo) 80%, var(--accentOne))",
+    hoverColor: "color-mix(in srgb, var(--accentTwo) 80%, var(--accentOne))",
+    glowColor: "color-mix(in srgb, var(--accentTwo) 80%, var(--accentOne) 20%, transparent)",
+    description:
+      "Testing checks quality with automated and manual tests before users ever see it.",
     completionHint:
       "Testing validates code but can't verify production behavior. Real-world issues surface in deployment and monitoring.",
   },
@@ -59,10 +62,11 @@ const SEGMENTS: Segment[] = [
     name: "CI/CD / Deployment",
     shortName: "CI/CD",
     percentage: 16.67,
-    color: "color-mix(in srgb, var(--accentTwo) 50%, var(--accentThree))",
-    hoverColor: "color-mix(in srgb, var(--accentTwo) 50%, var(--accentThree))",
-    glowColor: "color-mix(in srgb, var(--accentTwo) 20%, var(--accentThree) 20%, transparent)",
-    description: "Automate building, testing, and deploying",
+    color: "color-mix(in srgb, var(--accentThree) 20%, var(--accentTwo))",
+    hoverColor: "color-mix(in srgb, var(--accentThree) 20%, var(--accentTwo))",
+    glowColor: "color-mix(in srgb, var(--accentThree) 20%, var(--accentTwo) 80%, transparent)",
+    description:
+      "CI/CD automates building, testing, and deploying so every release is repeatable.",
     completionHint:
       "CI/CD automates delivery but without monitoring, you're flying blind. Deployment is just the beginning.",
   },
@@ -71,10 +75,11 @@ const SEGMENTS: Segment[] = [
     name: "Monitoring / Observability",
     shortName: "Monitoring",
     percentage: 16.67,
-    color: "var(--accentThree)",
-    hoverColor: "var(--accentThree)",
-    glowColor: "color-mix(in srgb, var(--accentThree) 40%, transparent)",
-    description: "Track performance, errors, and user behavior",
+    color: "color-mix(in srgb, var(--accentThree) 60%, var(--accentTwo))",
+    hoverColor: "color-mix(in srgb, var(--accentThree) 60%, var(--accentTwo))",
+    glowColor: "color-mix(in srgb, var(--accentThree) 60%, var(--accentTwo) 40%, transparent)",
+    description:
+      "Monitoring tracks performance, errors, and behavior once the product is live.",
     completionHint:
       "Monitoring reveals issues but without a feedback loop to design, insights don't drive improvement.",
   },
@@ -83,16 +88,15 @@ const SEGMENTS: Segment[] = [
     name: "Analysis / Product Feedback",
     shortName: "Analysis",
     percentage: 16.65,
-    color: "color-mix(in srgb, var(--accentThree) 50%, var(--accentOne))",
-    hoverColor: "color-mix(in srgb, var(--accentThree) 50%, var(--accentOne))",
-    glowColor: "color-mix(in srgb, var(--accentThree) 20%, var(--accentOne) 20%, transparent)",
-    description: "Learn from users and continuously improve",
+    color: "var(--accentThree)",
+    hoverColor: "var(--accentThree)",
+    glowColor: "color-mix(in srgb, var(--accentThree) 40%, transparent)",
+    description:
+      "Analysis learns from real users and feeds those insights into the next cycle.",
     completionHint:
       "Analysis captures learnings but without governance, changes can introduce risk and technical debt.",
   },
 ];
-
-const ALL_SEGMENT_IDS = new Set(SEGMENTS.map((s) => s.id));
 
 const SIZE = 320;
 const STROKE_WIDTH = 44;
@@ -348,10 +352,45 @@ type SDLCDonutChartProps = {
 };
 
 export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
-  const [selectedSegments, setSelectedSegments] = useState<Set<string>>(
-    () => new Set(ALL_SEGMENT_IDS),
-  );
+  const [selectedSegments, setSelectedSegments] = useState<Set<string>>(() => new Set());
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = chartRef.current;
+    if (!node) return;
+
+    let started = false;
+    const timeouts: number[] = [];
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || started) return;
+        started = true;
+        observer.disconnect();
+        SEGMENTS.forEach((segment, index) => {
+          timeouts.push(
+            window.setTimeout(() => {
+              setSelectedSegments((prev) => {
+                if (prev.has(segment.id)) return prev;
+                const next = new Set(prev);
+                next.add(segment.id);
+                return next;
+              });
+            }, index * 300),
+          );
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      timeouts.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
   const [hoveredSegment, setHoveredSegment] = useState<string | null>(null);
+  const [hoveredButtonId, setHoveredButtonId] = useState<string | null>(null);
+  const [mobileDetailId, setMobileDetailId] = useState<string | null>(null);
   const [isComplete] = useState(false);
   const [completingIndex] = useState(-1);
 
@@ -401,15 +440,28 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
   const hoveredAngle = hoveredSegment
     ? segmentAngles[SEGMENTS.findIndex((s) => s.id === hoveredSegment)]
     : null;
+  const hoveredButtonIndex = SEGMENTS.findIndex((segment) => segment.id === hoveredButtonId);
+  const hoveredButtonPosition =
+    hoveredButtonIndex === -1
+      ? null
+      : (() => {
+          const { startAngle, endAngle } = segmentAngles[hoveredButtonIndex];
+          const angleRad = (((startAngle + endAngle) / 2 - 90) * Math.PI) / 180;
+          return {
+            left: (SIZE + LABEL_RADIUS * 2) / 2 + LABEL_RADIUS * Math.cos(angleRad),
+            top: (SIZE + LABEL_RADIUS * 2) / 2 + LABEL_RADIUS * Math.sin(angleRad),
+          };
+        })();
   return (
     <div
+      ref={chartRef}
       className={cn(
-        "flex w-full flex-col items-center justify-center gap-8",
-        "lg:flex-row lg:items-center lg:justify-center lg:gap-10",
+        "flex w-full flex-col items-center justify-center ",
+        "lg:flex-row lg:items-center lg:justify-center",
       )}
     >
-      <div className="flex w-full flex-col items-center gap-6 overflow-hidden lg:w-fit lg:overflow-visible">
-        <div className="-mb-[250px] origin-top md:mb-0 scale-75 md:scale-100">
+      <div className="flex w-full flex-col items-center gap-6 overflow-hidden md:overflow-visible lg:w-fit">
+        <div className="-mb-[250px] lg:-ml-[100px] origin-top md:mb-0 scale-75 md:scale-100">
           <div
             className="relative"
             style={{
@@ -577,6 +629,10 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                     key={segment.id}
                     type="button"
                     onClick={() => toggleSegment(segment.id)}
+                    onMouseEnter={() => setHoveredButtonId(segment.id)}
+                    onMouseLeave={() => setHoveredButtonId(null)}
+                    onFocus={() => setHoveredButtonId(segment.id)}
+                    onBlur={() => setHoveredButtonId(null)}
                     className={cn(
                       "absolute flex items-center gap-3 border border-transparent px-[18px] py-[9px] text-body font-medium transition-all whitespace-nowrap pointer-events-auto lg:gap-2 lg:px-3 lg:py-1.5",
                       selectedSegments.has(segment.id) || isComplete
@@ -602,6 +658,18 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
                   </button>
                 );
               })}
+              {hoveredButtonPosition && (
+                <p
+                  className="pointer-events-none absolute z-30 w-64 bg-neutralOne px-3 py-2 text-center text-smalltext leading-snug text-text"
+                  style={{
+                    left: hoveredButtonPosition.left,
+                    top: hoveredButtonPosition.top,
+                    transform: "translate(-50%, 28px)",
+                  }}
+                >
+                  {SEGMENTS[hoveredButtonIndex].description}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -613,7 +681,10 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
             <button
               key={`mobile-${segment.id}`}
               type="button"
-              onClick={() => toggleSegment(segment.id)}
+              aria-pressed={mobileDetailId === segment.id}
+              onClick={() =>
+                setMobileDetailId((current) => (current === segment.id ? null : segment.id))
+              }
               className={cn(
                 "flex items-center gap-2 border px-3 py-2 text-smalltext font-medium transition-all",
                 selectedSegments.has(segment.id) || isComplete
@@ -633,6 +704,11 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
               {segment.shortName}
             </button>
           ))}
+          {mobileDetailId && (
+            <p className="basis-full bg-neutralOne px-4 py-3 text-center text-smalltext leading-snug text-text">
+              {SEGMENTS.find((segment) => segment.id === mobileDetailId)?.description}
+            </p>
+          )}
         </div>
 
         {/* <AnimatePresence>
@@ -680,12 +756,11 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
           "lg:max-w-none lg:w-2/5 lg:items-start lg:px-0 lg:pr-8 lg:text-left",
         )}
       >
-        <h2 className="text-largeBody md:text-heading1 text-text">
+        <h2 className="text-largeBody md:text-heading1 mt-12 md:mt-0 text-text">
           Ready for launch?
         </h2>
         <p className="text-body md:text-heading2 text-text mb-4">
-          Prototypes and MVPs have never been easier, but are you ready for the
-          next step? Sign up with Spark &amp; Co and close the gap.
+          Prototypes and MVPs have never been easier, but are you ready for real users? Hover over the steps in the SDLC to see what you might be missing.
         </p>
         <EmailCapture
           containerClassName="w-full max-w-xl items-center lg:items-start"

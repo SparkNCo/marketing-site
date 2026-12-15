@@ -46,7 +46,7 @@ export default function CardBlock({
           <textarea
             value={ref.quote}
             onChange={(e) => updateRef("quote", e.target.value)}
-            className="w-full border rounded-none bg-base text-text px-2 py-1 text-sm"
+            className="w-full border rounded-none bg-white text-text px-2 py-1 text-sm"
           />
         )}
 
@@ -63,19 +63,19 @@ export default function CardBlock({
               <input
                 value={ref.author}
                 onChange={(e) => updateRef("author", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
 
               <input
                 value={ref.position}
                 onChange={(e) => updateRef("position", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
 
               <input
                 value={ref.company}
                 onChange={(e) => updateRef("company", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
             </>
           )}
@@ -95,7 +95,7 @@ export default function CardBlock({
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -117,7 +117,7 @@ export default function CardBlock({
                       );
                       updateContent(newItems);
                     }}
-                    className="border rounded-none bg-base text-text px-2 py-1 text-sm"
+                    className="border rounded-none bg-white text-text px-2 py-1 text-sm"
                   />
 
                   <textarea
@@ -128,7 +128,7 @@ export default function CardBlock({
                       );
                       updateContent(newItems);
                     }}
-                    className="border rounded-none bg-base text-text px-2 py-1 text-sm"
+                    className="border rounded-none bg-white text-text px-2 py-1 text-sm"
                   />
                 </div>
               )}
@@ -156,7 +156,7 @@ export default function CardBlock({
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -169,7 +169,7 @@ export default function CardBlock({
               <input
                 value={tech.Purpose}
                 onChange={(e) => updateTech("Purpose", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -182,7 +182,7 @@ export default function CardBlock({
               <input
                 value={tech.Motive}
                 onChange={(e) => updateTech("Motive", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -208,7 +208,7 @@ export default function CardBlock({
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -221,7 +221,7 @@ export default function CardBlock({
               <input
                 value={member.Purpose}
                 onChange={(e) => updateMember("Purpose", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -234,7 +234,7 @@ export default function CardBlock({
               <input
                 value={member.Motive}
                 onChange={(e) => updateMember("Motive", e.target.value)}
-                className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+                className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
               />
             )}
           </div>
@@ -254,7 +254,7 @@ export default function CardBlock({
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -266,7 +266,7 @@ export default function CardBlock({
             onChange={(e) =>
               updateContent({ ...content, text: e.target.value })
             }
-            className="w-full border rounded-none bg-base text-text px-2 py-1 text-sm"
+            className="w-full border rounded-none bg-white text-text px-2 py-1 text-sm"
           />
         )}
       </div>
@@ -284,7 +284,7 @@ export default function CardBlock({
           <input
             value={title}
             onChange={(e) => updateTitle(e.target.value)}
-            className="border rounded-none bg-base text-text px-2 py-1 text-sm w-full"
+            className="border rounded-none bg-white text-text px-2 py-1 text-sm w-full"
           />
         )}
 
@@ -296,7 +296,7 @@ export default function CardBlock({
             onChange={(e) =>
               updateContent({ ...content, text: e.target.value })
             }
-            className="w-full border rounded-none bg-base text-text px-2 py-1 text-sm"
+            className="w-full border rounded-none bg-white text-text px-2 py-1 text-sm"
           />
         )}
 
@@ -314,7 +314,7 @@ export default function CardBlock({
                   acceptanceCriteria: e.target.value,
                 })
               }
-              className="w-full border rounded-none bg-base text-text px-2 py-1 text-sm"
+              className="w-full border rounded-none bg-white text-text px-2 py-1 text-sm"
             />
           )}
         </div>

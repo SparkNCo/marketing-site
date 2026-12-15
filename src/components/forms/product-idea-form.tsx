@@ -84,7 +84,7 @@ export function ProductIdeaForm({
       }}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Your product</p>
+        <p className="text-sm uppercase tracking-[0.2em]">Your product</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Describe your product idea
         </h1>
@@ -111,7 +111,7 @@ export function ProductIdeaForm({
           onAnalysis={setAnalysis}
           placeholder="Describe your software product idea..."
           wait={500}
-          className="min-h-28 resize-y text-smalltext text-base placeholder:text-base/50"
+          className="min-h-28 resize-y text-smalltext text-text placeholder:text-text/50"
         />
         <div
           className="h-1.5 w-full bg-text/10"

@@ -67,7 +67,7 @@ export const MissingPasscode = () => {
               autoFocus={index === 0}
               onChange={(e) => handleChange(e.target.value, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className="size-14 bg-base text-center text-body font-semibold text-text focus:outline-none focus:ring-2 focus:ring-accentOne"
+              className="size-14 bg-white text-center text-body font-semibold text-text focus:outline-none focus:ring-2 focus:ring-accentOne"
             />
           ))}
         </div>

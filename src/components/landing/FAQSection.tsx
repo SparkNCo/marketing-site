@@ -13,105 +13,81 @@ type FAQItem = {
 const faqData: FAQItem[] = [
   {
     id: 1,
-    question: "Who owns the IP of the work created?",
+    question: "What does Spark & Co do, and who is it for?",
     answer:
-      "You own 100% of the intellectual property. Upon payment, all code, infrastructure, and deliverables are fully transferred to you. There is no lock-in.",
+      "We help you reach your business objectives by deploying reliable software systems that bring clarity, efficiency and structure to how your product gets built. Founders with an AI prototype come to us to get it into production (Build). Businesses without a dev team come to modernize without taking on the engineering burden (Modernize). Businesses that already have engineers use us to gain speed and visibility, through our platform, our forward-deployed engineers (FDEs), or both (Scale).",
   },
   {
     id: 2,
-    question: "Where are your developers located?",
+    question: "What does working with you look like?",
     answer:
-      "We are a Canadian-based agency working with a vetted global team. We ensure strong timezone overlap, clear communication, and consistent delivery standards across all contributors.",
+      "Each path follows five clear steps, beginning with scoping (product discovery) and ending in launch and ongoing improvement. Work happens in short cycles (agile sprints), and your client portal keeps you current at every stage, so you always know what ships next and how it's performing. You stay in control without having to manage day-to-day development.",
   },
   {
     id: 3,
-    question: "What security policies do you follow?",
+    question: "What outcomes can I expect?",
     answer:
-      "We follow industry-standard practices including access control, least-privilege permissions, secure credential management, and monitored environments. Our processes align with SOC 2–style controls, even where formal certification is not required.",
+      "You get software you can trust to reach your business goals, along with delivery you can see as it happens. The codebase stays maintainable for people and AI alike. Automated testing, CI/CD, monitoring and reporting sit underneath and make that assurance real.",
   },
   {
     id: 4,
-    question: "What commitments and risk mitigations are in place?",
+    question: "How do you price your services?",
     answer:
-      "We define clear scope and deliverables upfront, provide continuous visibility into progress, and structure work in a way that allows early feedback and course correction. Risk is reduced through transparency and systematized delivery.",
+      "Pricing is value-based and shaped by what your project needs. Depending on the engagement, it can include per-engineer pricing, platform licensing, and implementation or consulting fees. Hiring our engineers brings the platform along with them. If you tell us what you're trying to achieve, we'll recommend the setup that fits.",
   },
   {
     id: 5,
-    question: "What happens if something goes wrong?",
+    question: "What is the Spark platform?",
     answer:
-      "We build systems with monitoring, alerting, and rollback capabilities. Issues are detected quickly, contained, and resolved with minimal disruption.",
+      "It's the client portal our delivery runs on, designed so you always know where things stand. From one place you can track every ticket, review demos and test results, and approve work. You can also ask questions about your app and data in plain language. Delivery metrics such as DORA (the standard measures of delivery speed and stability) are always on hand, so nothing happens in a black box.",
   },
   {
     id: 6,
-    question: "What does working with you look like?",
+    question: "Do you work with existing systems, or alongside my team?",
     answer:
-      "We start by defining the problem and solution, build and validate the product, launch with production-ready systems, and continue supporting with monitoring and iteration. You stay informed without needing to manage day-to-day development.",
+      "We work with new and existing systems alike, whether that means building from scratch or improving and scaling what's already running. Where you have engineers, we can work next to them, support them or take ownership of specific areas. We also connect with the ticketing tools you already use, such as Linear or Jira.",
   },
   {
     id: 7,
-    question: "What do I actually receive at the end?",
+    question: "How are you different from AI tools like Cursor or ChatGPT?",
     answer:
-      "You receive more than code: a deployed product, CI/CD pipeline, test coverage, monitoring and alerts, reporting visibility, and a clean, maintainable codebase.",
+      "AI tools generate code, but they don't take responsibility for delivering it. We do. That means structured requirements, review, testing, deployment and monitoring, with engineers standing behind the result. AI makes us faster, and the structure around it is what makes the result reliable.",
   },
   {
     id: 8,
-    question: "Do you work with existing systems or only new products?",
+    question: "How do you use AI, and how do you keep quality high?",
     answer:
-      "Both. We work with early-stage ideas, post-MVP products, and production systems. We can build from scratch or improve and scale what you already have.",
+      "We use AI extensively, but always inside a structured workflow (AI-assisted delivery). Before anything ships, it passes quality gates such as code standards, automated tests, validation pipelines and human review. AI-generated work is never released without verification.",
   },
   {
     id: 9,
-    question: "Can you work alongside my internal team?",
+    question: "How fast can you build, and does it stay fast?",
     answer:
-      "Yes. We can integrate with your existing team, support them, or take ownership of specific areas. Our systems are designed to work collaboratively.",
+      "Fast, and it stays that way as the project grows. Many teams build quickly at the start and then slow down once the code begins to bloat. Because we apply real engineering discipline, the codebase stays clean and modular, and the product never becomes unmanageable for people or for AI.",
   },
   {
     id: 10,
-    question: "How are you different from AI tools like Cursor or ChatGPT?",
+    question: "What happens after launch, or if something goes wrong?",
     answer:
-      "AI tools generate code. We build the system around that code, including validation, deployment, monitoring, and reporting, so it can operate reliably in production.",
+      "We stay on it. Systems ship with monitoring, alerting and rollback, and a support process sits behind them so someone is on top of any issue as soon as it happens. Problems get caught early, contained and resolved with minimal disruption, and after launch we keep improving the product alongside you.",
   },
   {
     id: 11,
-    question: "Do you use AI in your development process?",
+    question: 'What does "production-ready" actually mean?',
     answer:
-      "Yes, extensively. We use AI to accelerate development, but always within structured workflows that ensure quality, consistency, and maintainability.",
+      "Production-ready software is tested, deployable, observable and maintainable, which goes well beyond simply functioning. It's also SLA-ready: a service-level agreement and a support system stand behind it, so if something fails, someone is accountable and already on it.",
   },
   {
     id: 12,
-    question: "How do you ensure quality when using AI?",
+    question: "Who owns the IP of the work created?",
     answer:
-      "We apply quality gates such as testing, code standards, validation pipelines, and production monitoring. AI output is never shipped without verification.",
+      "You own 100% of the intellectual property. Once you've paid, all code, infrastructure and deliverables transfer to you, and there's no lock-in.",
   },
   {
     id: 13,
-    question: "How do you price your services?",
+    question: "Who works on my project, and how is it kept secure?",
     answer:
-      "We typically work on a per-developer basis, allowing you to scale the team up or down as needed. This keeps pricing flexible and aligned with your goals.",
-  },
-  {
-    id: 14,
-    question: "How fast can you build?",
-    answer:
-      "We move quickly, but prioritize building systems that don't break after launch. Speed is valuable only when paired with stability and structure.",
-  },
-  {
-    id: 15,
-    question: "What happens after launch?",
-    answer:
-      "We continue with monitoring, iteration, and performance visibility. Launch is not the end. It is the start of a system that needs to evolve.",
-  },
-  {
-    id: 16,
-    question: 'Why isn\'t a deployed app "done"?',
-    answer:
-      "Because without monitoring, feedback loops, and structured iteration, issues go unnoticed and progress stalls. A deployed app is just the starting point.",
-  },
-  {
-    id: 17,
-    question: 'What does "production-ready" actually mean?',
-    answer:
-      "Production-ready means tested, deployable, observable, and maintainable, not just functional. It is software that can run, adapt, and scale reliably.",
+      "We're a Canadian-based agency working with a vetted nearshore and global team, chosen for strong timezone overlap and consistent standards. On security, we follow industry-standard practices, including access control, least-privilege permissions, secure credential management and monitored environments. Our processes align with SOC 2–style controls even where formal certification isn't required.",
   },
 ];
 
@@ -152,7 +128,7 @@ function FAQSection() {
               >
                 <Accordion.Header>
                   <Accordion.Trigger className="w-full flex items-center justify-between px-6 py-5 text-left">
-                    <span className="text-body md:text-heading2 pr-4 text-inherit [font-family:var(--font-title)]">
+                    <span className="text-body md:text-heading2 font-normal pr-4 text-inherit [font-family:var(--font-title)]">
                       {faq.question}
                     </span>
                     <ChevronDown

@@ -1,8 +1,59 @@
 import React from "react";
+import { ArrowRight } from "lucide-react";
 import type { HeroSectionProps } from "../utils/interfaces";
-import EmailCapture from "../ui/EmailTemplate/EmailInput";
+import type { EngagementPath } from "./engagementPath";
 
-const HeroSection: React.FC<HeroSectionProps> = ({ setMode }) => {
+const PATHS = [
+  {
+    title: "Build",
+    description:
+      "Take your idea or AI prototype to production, so it works in the real world, with real users.",
+  },
+  {
+    title: "Modernize",
+    description:
+      "Deploy systems that take your business to the next level, without the engineering burden.",
+  },
+  {
+    title: "Scale",
+    description:
+      "Multiply your team's speed and visibility with structured AI delivery and forward-deployed engineers.",
+  },
+] as const;
+
+const HeroSection: React.FC<
+  HeroSectionProps & {
+    selectedPath?: EngagementPath | null;
+    onSelectPath?: (path: EngagementPath) => void;
+  }
+> = ({ setMode, selectedPath = null, onSelectPath }) => {
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const [locked, setLocked] = React.useState(false);
+  const activePath = PATHS[activeIndex];
+
+  React.useEffect(() => {
+    if (!selectedPath) return;
+    const index = PATHS.findIndex((path) => path.title === selectedPath);
+    if (index < 0) return;
+    setActiveIndex(index);
+    setLocked(true);
+  }, [selectedPath]);
+
+  React.useEffect(() => {
+    if (locked) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % PATHS.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [locked]);
+
+  const selectPath = (index: number) => {
+    const path = PATHS[index];
+    setActiveIndex(index);
+    setLocked(true);
+    onSelectPath?.(path.title);
+  };
+
   return (
     <main className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8">
       <section
@@ -10,13 +61,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({ setMode }) => {
         className="relative mt-[25px] flex w-full max-w-[640px] flex-col items-center pb-8 text-center"
       >
         <div className="flex w-full flex-col items-center">
-          <h1 className="mb-6 max-w-[520px] text-center font-display text-largeBody font-extrabold leading-tight tracking-tight text-base md:text-heading1">
-            Software that&apos;s up to speed
+          <h1 className="mb-2 max-w-[520px] text-center font-display text-largeBody font-extrabold leading-tight tracking-tight text-base md:text-heading1">
+            Ship quality software, quickly
           </h1>
-          <p className="mb-6 max-w-[500px] text-center text-body leading-snug text-base md:text-heading2">
-            Build <span className="font-bold">[unbreakable]</span> software with{" "}
-            <span className="font-bold text-neutralOne">AI supercharged</span>{" "}
-            efficiency.
+          <p className="mb-8 max-w-[500px] text-center text-body leading-snug text-base md:text-heading2">
+            AI-powered speed, proven engineering principles.
+          </p>
+          <p className="mb-4 w-full max-w-[500px] text-body text-left leading-snug text-base">
+            What can we help you with today?
           </p>
           {/* <div className="mb-10 flex items-center justify-center gap-5">
             {[
@@ -37,13 +89,37 @@ const HeroSection: React.FC<HeroSectionProps> = ({ setMode }) => {
               </div>
             ))}
           </div> */}
-          <EmailCapture
-            label="Ready to build?"
-            buttonClassName="w-[130px] h-[60px] text-text bg-base"
-            containerClassName="mb-6 w-full max-w-[420px] items-center"
-            inputWrapperClassName="w-full max-w-[380px] md:max-w-full"
-            onValidSubmit={() => setMode?.("form")}
-          />
+          <div className="mb-6 flex w-full max-w-[500px] flex-col gap-3 pb-10">
+            <div className="flex w-full gap-3">
+              {PATHS.map((path, index) => {
+                const selected = index === activeIndex;
+                return (
+                  <button
+                    key={path.title}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => selectPath(index)}
+                    className={`flex-1 border-2 border-base px-3 py-4 text-center text-base transition-colors ${selected ? "bg-base text-text" : "bg-transparent text-base hover:bg-base hover:text-text"}`}
+                  >
+                    <span className="font-title text-body">{path.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-4 border-2 border-base bg-base px-5 py-4 text-left font-body text-body leading-snug text-text">
+              <p aria-live="polite" className="flex-1">
+                {activePath.description}
+              </p>
+              <button
+                type="button"
+                aria-label="Continue"
+                onClick={() => setMode?.("form")}
+                className="shrink-0 bg-accentOne p-2 text-base"
+              >
+                <ArrowRight className="size-6" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </main>

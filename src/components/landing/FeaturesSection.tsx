@@ -7,7 +7,6 @@ import { SquaresConfigMVP } from "./components/SquaresConfigMVP";
 import { PrincipleBox } from "./components/PrincipleBox";
 
 const MODES = [
-  "rapidIteration",
   "fullOrchestration",
   "builtToScale",
   "businessTransparency",
@@ -20,60 +19,49 @@ const principleContent: Record<
   PrincipleMode,
   { title: string; description: string; bullets: string[] }
 > = {
-  rapidIteration: {
-    title: "Rapid Iteration",
-    description:
-      "Quickly turn ideas into working software through structured, repeatable development cycles.",
-    bullets: [
-      "Launch features in weeks, not months",
-      "Continuous improvements based on real user feedback",
-      "Speed without sacrificing long-term stability",
-    ],
-  },
   fullOrchestration: {
-    title: "Full Orchestration",
+    title: "Integrated SDLC",
     description:
-      "All parts of development are connected, automated, and optimized into one seamless system.",
+      "Every stage of the software development lifecycle (SDLC) runs through one connected workflow.",
     bullets: [
       "Planning, development, and deployment fully aligned",
       "Fewer bottlenecks across tools and teams",
-      "Consistent delivery through integrated workflows",
+      "Full visibility and access to the development process",
     ],
   },
   builtToScale: {
-    title: "Built to Scale",
+    title: "Scalable Architecture",
     description:
       "Software designed to grow with your business without costly rewrites or limitations.",
     bullets: [
       "Architecture supports increasing users and features",
-      "Avoid rebuilds as your product gains traction",
+      "Clean, modular code that stays manageable for people and AI",
       "Flexible systems adapt to changing business needs",
     ],
   },
   businessTransparency: {
-    title: "Business Transparency",
+    title: "Stakeholder Clarity",
     description:
       "Clear visibility into progress, risks, and performance without needing constant check ins.",
     bullets: [
       "Real-time insight into project status and metrics",
       "Early visibility into risks and delays",
-      "Less oversight required, more confidence in delivery",
+      "Approve work as it ships, with more confidence in delivery",
     ],
   },
   aiInfrastructure: {
-    title: "AI as Infrastructure",
+    title: "AI-Assisted Delivery",
     description:
-      "AI is embedded across development to accelerate delivery, improve quality, and reduce risk.",
+      "AI is embedded across delivery, with experts in command of the decisions that matter most.",
     bullets: [
       "Faster development through AI-assisted workflows",
       "Improved reliability with intelligent testing and monitoring",
-      "Continuous optimization across the entire development lifecycle",
+      "Human review and quality gates before anything ships",
     ],
   },
 };
 
 const featuresConfig: Record<PrincipleMode, string[]> = {
-  rapidIteration: principleContent.rapidIteration.bullets,
   fullOrchestration: principleContent.fullOrchestration.bullets,
   builtToScale: principleContent.builtToScale.bullets,
   businessTransparency: principleContent.businessTransparency.bullets,
@@ -90,15 +78,17 @@ const LeftBox = ({ title, onClick }: Readonly<LeftBoxProps>) => {
     <button
       type="button"
       onClick={onClick}
-      className="p-2 sm:p-4 flex-1 flex flex-col justify-center bg-neutralOne text-text min-h-[72px] md:min-h-[80px] cursor-pointer text-left"
+      className="group p-2 sm:p-4 flex-1 flex flex-col justify-center bg-neutralOne text-text min-h-[72px] md:min-h-[80px] cursor-pointer text-left"
     >
       <div className="flex flex-row items-center gap-3 sm:gap-4">
         <img
           src={"/Frame.png"}
           alt="spark/co"
-          className="w-6 h-6 sm:w-8 sm:h-8 object-contain shrink-0"
+          className="w-4 h-4 sm:w-6 sm:h-6 object-contain shrink-0"
         />
-        <h3 className="text-heading2 font-bold">{title}</h3>
+        <h3 className="text-heading2 font-bold group-hover:underline">
+          {title}
+        </h3>
       </div>
     </button>
   );
@@ -111,7 +101,7 @@ type FeaturesSectionProps = {
 function FeaturesSection({
   setSelectedFeatures,
 }: Readonly<FeaturesSectionProps>) {
-  const [mode, setMode] = useState<PrincipleMode>("rapidIteration");
+  const [mode, setMode] = useState<PrincipleMode>("fullOrchestration");
 
   return (
     <div className="mx-auto w-full max-w-[950px]  px-4 sm:px-4 md:px-8 lg:px-12 relative mb-4 lg:mt-16 ">
@@ -120,9 +110,9 @@ function FeaturesSection({
         Operating Principles
       </h1>
       <p className="mt-4 mb-10 w-full max-w-[650px] mx-auto text-center text-body font-normal leading-snug text-text">
-        Good software starts with strong foundations. Ours are backed by
-        industry standards, best practices, and experience in a wide range of
-        organizations.
+        Good software starts with strong foundations. Ours are built on industry
+        standards and best practices, and the articles below show how we apply
+        them.
       </p>
       {/* MOBILE LAYOUT */}
       <div className="flex flex-col gap-4 lg:hidden max-w-[850px]   ">
@@ -155,7 +145,7 @@ function FeaturesSection({
           ))}
         </div>
         {/* RIGHT COLUMN */}
-        <div className="flex relative min-h-[400px] ">
+        <div className="flex relative min-h-[300px] ">
           <SquaresPostLayout squares={SquaresConfigMVP}>
             <FeaturesOptions
               mode={mode}

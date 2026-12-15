@@ -11,9 +11,10 @@ import Footer from "./Footer";
 import SquaresGridLayout from "./layouts/GridLayout";
 import { useResponsiveCellSize } from "./utils/useResponsiveCellSize";
 import DonutChatSection from "./landing/DonutChatSection";
+import type { EngagementPath } from "./landing/engagementPath";
 
 /** Flip between the centered hero and the original side-by-side hero. */
-const HERO_VERSION = "current" as "v1" | "current";
+export const HERO_VERSION = "current" as "v1" | "current";
 
 /* Lazy sections */
 const HeroSection = lazy(() => import("./landing/HeroSection"));
@@ -29,12 +30,16 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   // setMode,
   goToFormSlide,
   goToFormFade,
+  goToFormCover,
 }) => {
   const [isMobile, setIsMobile] = useState(false);
   const cellSize = useResponsiveCellSize();
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([
-    "Rapid Iteration",
+    "Integrated SDLC",
   ]);
+  const [engagementPath, setEngagementPath] = useState<EngagementPath | null>(
+    null,
+  );
 
   useEffect(() => {
     const checkScreen = () => {
@@ -69,8 +74,14 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
           >
             <HeroSection
               setMode={
-                typeof goToFormSlide === "function" ? goToFormSlide : () => {}
+                typeof goToFormCover === "function"
+                  ? goToFormCover
+                  : typeof goToFormFade === "function"
+                    ? goToFormFade
+                    : () => {}
               }
+              selectedPath={engagementPath}
+              onSelectPath={setEngagementPath}
             />
           </SquaresGridLayout>
         )}
@@ -82,7 +93,11 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
         }
       />
 
-      <ProcessSection isMobile={isMobile} />
+      <ProcessSection
+        isMobile={isMobile}
+        selectedPath={engagementPath}
+        onSelectPath={setEngagementPath}
+      />
 
       <SquaresGridLayout
         squares={FastTrackSquaresConfig}

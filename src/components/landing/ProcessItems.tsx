@@ -31,10 +31,10 @@ export function ProcessStepItem({
       {/* Title box */}
       <div className="flex items-center border-4">
         <h3
-          className={`flex items-center justify-center text-heading2 md:text-heading2 font-bold 
+          className={`flex items-center justify-center text-body md:text-heading2 font-bold leading-snug
            border-white
           w-full 
-          px-4 py-2 md:py-3
+          px-3 py-2 md:px-4 md:py-3
           text-center
           transition-colors duration-300
           ${

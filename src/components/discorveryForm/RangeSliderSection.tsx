@@ -38,9 +38,9 @@ export function RangeSliderSection({
       />
 
       <div className="flex items-center justify-between text-smalltext">
-        <span className="font-bold text-neutralOne">{format(value[0])}</span>
+        <span className="font-bold text-text">{format(value[0])}</span>
         <span className="text-text/60">to</span>
-        <span className="font-bold text-neutralOne">
+        <span className="font-bold text-text">
           {format(value[1])}
           {value[1] >= max ? "+" : ""}
         </span>

@@ -6,14 +6,14 @@ const EXCLUSIVE = new Set(["none", "dont_know", "not_sure"]);
 const EXCLUSIVE_BY_QUESTION: Record<string, string[]> = { scope_users: ["internal"] };
 
 const inputClass =
-  "w-full px-4 py-3 bg-base text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/50";
+  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/50";
 
 function choiceClass(selected: boolean) {
   return [
     "px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
     selected
       ? "border-accentOne bg-accentOne text-base font-semibold"
-      : "border-text/30 text-text hover:border-accentOne hover:text-neutralOne",
+      : "border-text/30 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
   ].join(" ");
 }
 

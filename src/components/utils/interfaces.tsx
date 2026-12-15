@@ -58,6 +58,7 @@ export interface LandingIslandProps {
   mode: "index" | "form";
   goToFormSlide: () => void;
   goToFormFade: () => void;
+  goToFormCover?: () => void;
 }
 
 export interface HeroSectionProps {

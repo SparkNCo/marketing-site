@@ -22,7 +22,7 @@ export type CompanyDetailsFormProps = Readonly<{
 }>;
 
 const fieldClass =
-  "w-full bg-base px-4 py-3 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
+  "w-full bg-white px-4 py-3 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
 
 function FeatureEditor({
   features,
@@ -126,7 +126,7 @@ export function CompanyDetailsForm({
       onSubmit={(event) => event.preventDefault()}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Project targets</p>
+        <p className="text-sm uppercase tracking-[0.2em]">Project targets</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Set project targets
         </h1>
@@ -146,9 +146,9 @@ export function CompanyDetailsForm({
           onValueChange={(value) => setBudgetRange(value as [number, number])}
         />
         <div className="flex items-center justify-between text-smalltext">
-          <span className="font-bold text-neutralOne">${budgetRange[0].toLocaleString()}</span>
+          <span className="font-bold text-text">${budgetRange[0].toLocaleString()}</span>
           <span className="text-text/60">to</span>
-          <span className="font-bold text-neutralOne">
+          <span className="font-bold text-text">
             ${budgetRange[1].toLocaleString()}
             {budgetRange[1] >= 20000 ? "+" : ""}
           </span>
@@ -166,11 +166,11 @@ export function CompanyDetailsForm({
           onValueChange={(v) => setTimelineRange(v as [number, number])}
         />
         <div className="flex items-center justify-between text-smalltext">
-          <span className="font-bold text-neutralOne">
+          <span className="font-bold text-text">
             {timelineRange[0]} month{timelineRange[0] > 1 ? "s" : ""}
           </span>
           <span className="text-text/60">to</span>
-          <span className="font-bold text-neutralOne">
+          <span className="font-bold text-text">
             {timelineRange[1]} month{timelineRange[1] > 1 ? "s" : ""}
             {timelineRange[1] >= 24 ? "+" : ""}
           </span>

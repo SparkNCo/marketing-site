@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 type Mode = "email" | "code" | "password" | "done";
 
 const inputClass =
-  "w-full bg-base px-3 py-2.5 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
+  "w-full bg-white px-3 py-2.5 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
 const primaryClass =
   "inline-flex w-full items-center justify-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-base hover:opacity-90 disabled:opacity-50";
 const linkClass = "text-sm text-text/70 underline hover:text-neutralOne disabled:opacity-50";

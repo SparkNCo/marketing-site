@@ -108,7 +108,7 @@ export function AIAnalyzedTextarea({
         placeholder={placeholder}
         readOnly={readOnly}
         disabled={readOnly}
-        className={`w-full min-h-48 bg-base p-4 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
+        className={`w-full min-h-48 bg-white p-4 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
       />
 
       {showSpinner && (

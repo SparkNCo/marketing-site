@@ -100,7 +100,7 @@ export function SortableFeatureCard({
             w-full
             h-14 sm:h-16 lg:h-10
             text-body sm:text-body
-            bg-base text-black
+            bg-white text-black
             focus:ring-accentOne
             selection:bg-accentOne selection:text-black selection:font-bold
             rounded-none
@@ -119,7 +119,7 @@ export function SortableFeatureCard({
           className="
             w-full
             min-h-40 resize-none
-            bg-base
+            bg-white
             px-4 pt-4 pb-8
             text-body text-black
             placeholder:text-black/50

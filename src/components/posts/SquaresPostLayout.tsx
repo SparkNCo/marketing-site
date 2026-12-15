@@ -140,7 +140,7 @@ export default function SquaresPostLayout({
               w-fit min-w-[120px]
               text-black font-semibold
               
-              bg-base
+              bg-white
               text-center
               outline-none
               border-none

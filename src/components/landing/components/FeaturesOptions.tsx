@@ -16,7 +16,7 @@ export const FeaturesOptions = ({
   };
 
   return (
-    <div className="bg-neutralOne border p-2 sm:p-4 flex flex-col justify-between text-title min-h-[400px] w-[534px] text-body text-text ">
+    <div className="bg-neutralOne border p-2 sm:p-4 flex flex-col justify-between text-title min-h-[350px] w-[534px] text-body text-text ">
       <AnimatePresence mode="wait">
         <motion.div
           key={mode} // triggers animation when mode changes
@@ -26,11 +26,6 @@ export const FeaturesOptions = ({
           exit="exit"
         >
           <div className="flex items-around justify-left w-full gap-2">
-            <img
-              src={"/Frame.png"}
-              alt="spark/co"
-              className="w-6 h-6 sm:w-8 sm:h-8 object-contain cursor-pointer"
-            />
             <h3 className="text-heading2  font-bold ">
               {title}
             </h3>

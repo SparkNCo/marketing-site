@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 
+/** Flip to true to re-enable the load stair wipe. */
+const STAIRS_ANIMATION_ENABLED = false;
+
 interface StairsProps {
   children?: ReactNode;
   location: string;
@@ -12,6 +15,7 @@ const Stairs: React.FC<StairsProps> = ({ children, location }) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    if (!STAIRS_ANIMATION_ENABLED) return;
     setMounted(true); // trigger enter animation once
   }, []);
 
@@ -39,36 +43,38 @@ const Stairs: React.FC<StairsProps> = ({ children, location }) => {
   return (
     <div className={`${location === "/" ? "bg-text" : "bg-base"} `}>
       {" "}
-      <AnimatePresence>
-        {mounted && (
-          <>
-            {/* Background overlay */}
-            <motion.div
-              initial="initial"
-              animate="enter"
-              exit="exit"
-              variants={overlay}
-              className="absolute inset-0  "
-            />
+      {STAIRS_ANIMATION_ENABLED && (
+        <AnimatePresence>
+          {mounted && (
+            <>
+              {/* Background overlay */}
+              <motion.div
+                initial="initial"
+                animate="enter"
+                exit="exit"
+                variants={overlay}
+                className="absolute inset-0  "
+              />
 
-            {/* Columns */}
-            <div className="absolute inset-0 flex">
-              {new Array(nmOfColumns).fill(undefined).map((_, i) => (
-                <motion.div
-                  key={i}
-                  custom={i}
-                  initial="initial"
-                  animate="enter"
-                  exit="exit"
-                  variants={expand}
-                  className="relative flex-1 bg-base z-50"
-                  style={{ top: 0 }}
-                />
-              ))}
-            </div>
-          </>
-        )}
-      </AnimatePresence>
+              {/* Columns */}
+              <div className="absolute inset-0 flex">
+                {new Array(nmOfColumns).fill(undefined).map((_, i) => (
+                  <motion.div
+                    key={i}
+                    custom={i}
+                    initial="initial"
+                    animate="enter"
+                    exit="exit"
+                    variants={expand}
+                    className="relative flex-1 bg-base z-50"
+                    style={{ top: 0 }}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </AnimatePresence>
+      )}
       {/* Page content */}
       <div className="relative z-10 pointer-events-auto">{children}</div>
       {location === "/" && (

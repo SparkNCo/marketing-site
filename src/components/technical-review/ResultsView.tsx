@@ -62,7 +62,7 @@ function ConfirmEmail({ reviewId, initialEmail }: Readonly<{ reviewId: string; i
       {editing ? (
         <input
           type="email"
-          className="w-full bg-base px-4 py-3 text-smalltext text-text focus:outline-none focus:ring-2 focus:ring-accentOne"
+          className="w-full bg-white px-4 py-3 text-smalltext text-text focus:outline-none focus:ring-2 focus:ring-accentOne"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-label="Email for your report"

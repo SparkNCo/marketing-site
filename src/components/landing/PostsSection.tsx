@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import PostCard from "../posts/PostCard1";
 import PostsFilterPagination from "../posts/PostsFilterPagination";
 import { fetchContentfulList } from "../../lib/contentfulPost";
+import { contentfulTagsForPrinciple } from "./principleLabels";
 
 const fetchPosts = () => fetchContentfulList("igPost");
 
@@ -46,19 +47,25 @@ export default function PostsSection({ selectedFeatures }: Readonly<PostsSection
   const filteredPosts = useMemo(() => {
     if (!allPosts.length) return [];
 
-    const activeFilters = [
-      ...tags,
-      ...(selectedFeatures || []).map((f) => f.toLowerCase()),
-    ];
+    const principleTagSets = (selectedFeatures || []).map((feature) =>
+      contentfulTagsForPrinciple(feature).map((tag) => tag.toLowerCase()),
+    );
 
-    if (activeFilters.length === 0) return allPosts;
+    if (tags.length === 0 && principleTagSets.length === 0) return allPosts;
 
     return allPosts.filter((post) => {
       const postTags = Array.isArray(post.tags)
         ? post.tags.map((t) => String(t).toLowerCase())
         : [];
 
-      return activeFilters.every((filter) => postTags.includes(filter));
+      const matchesSearchTags = tags.every((filter) =>
+        postTags.includes(filter),
+      );
+      const matchesPrinciples = principleTagSets.every((allowed) =>
+        allowed.some((tag) => postTags.includes(tag)),
+      );
+
+      return matchesSearchTags && matchesPrinciples;
     });
   }, [tags, selectedFeatures, allPosts]);
 

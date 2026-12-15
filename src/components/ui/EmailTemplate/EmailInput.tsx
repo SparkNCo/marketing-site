@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
 import PrimaryButton from "../primary-button";
 import { useApp } from "../../../lib/AppProvider";
 import { trackMetaPixel } from "../../../lib/metaPixel";
-import { startLead } from "../../../lib/leadProgress";
 
 interface EmailCaptureProps {
   onValidSubmit?: (email: string) => void;
@@ -27,16 +25,6 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
   const [email, setEmail] = useState(leadEmail || "");
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
-
-  const submitMutation = useMutation({
-    mutationFn: async ({ email, leadId }: { email: string; leadId: string }) => {
-      await startLead(leadId, email);
-    },
-    onError: (err) => {
-      console.error(err);
-      // Optional: you can show a toast instead of blocking UX
-    },
-  });
 
   const isValidEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -63,8 +51,6 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
     onValidSubmit?.(cleanEmail);
 
     trackMetaPixel("Lead");
-    // ✅ Fire request in background (don't block UX)
-    submitMutation.mutate({ email: cleanEmail, leadId });
   };
 
   return (
@@ -94,7 +80,7 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
           onKeyDown={(e) => {
             if (e.key === "Enter") handleSubmit();
           }}
-          className="flex-1 px-4 py-3 outline-none text-black text-body "
+          className="flex-1 bg-white px-4 py-3 outline-none text-text text-body placeholder:text-text/50"
         />
       </div>
 
@@ -110,10 +96,10 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
 
       <PrimaryButton
         onClick={handleSubmit}
-        disabled={submitMutation.isPending || !email.trim()}
+        disabled={!email.trim()}
         className={`mt-4 ${buttonClassName}`}
       >
-        {submitMutation.isPending ? "Sending..." : "Let’s Go"}
+        Let’s Go
       </PrimaryButton>
     </div>
   );

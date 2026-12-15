@@ -3,7 +3,7 @@
 import React from "react";
 import Header from "../components/Header";
 import ImpactBanner from "../components/landing/ImpactBanner";
-import LandingIsland from "../components/LandingIsland";
+import LandingIsland, { HERO_VERSION } from "../components/LandingIsland";
 import { AppProvider } from "../lib/AppProvider";
 import { AnimatePresence, motion } from "framer-motion";
 import IndexShell from "./IndexShell";
@@ -17,7 +17,7 @@ type Props = {
   initialPage?: number;
 };
 
-type TransitionType = "slide" | "fade";
+type TransitionType = "slide" | "fade" | "cover";
 
 function readPageFromLocation() {
   return parseFormPage(new URLSearchParams(window.location.search).get("page"));
@@ -39,12 +39,15 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
   const [page, setPage] = React.useState(() =>
     initialPage < 1 ? 0 : Math.min(initialPage, FORM_PAGE_COUNT),
   );
-  const [transitionType, setTransitionType] =
-    React.useState<TransitionType>("slide");
+  const [transitionType, setTransitionType] = React.useState<TransitionType>(
+    HERO_VERSION === "v1" ? "slide" : "fade",
+  );
   const mode = page >= 1 ? "form" : "index";
-  const [bannerOpen, setBannerOpen] = React.useState(true);
+  const [bannerOpen, setBannerOpen] = React.useState(false);
   const bannerRef = React.useRef<HTMLDivElement>(null);
   const [bannerHeight, setBannerHeight] = React.useState(0);
+  const [coverVisible, setCoverVisible] = React.useState(false);
+  const coverNavigated = React.useRef(false);
 
   React.useLayoutEffect(() => {
     const el = bannerRef.current;
@@ -64,6 +67,15 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  React.useEffect(() => {
+    if (page >= 1 || initialPage >= 1) {
+      setBannerOpen(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setBannerOpen(true), 1000);
+    return () => window.clearTimeout(timer);
+  }, [page, initialPage]);
 
   React.useEffect(() => {
     if (!bannerOpen || mode !== "index") return;
@@ -88,44 +100,92 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
 
   const goToFormSlide = () => {
     setTransitionType("slide");
+    window.scrollTo(0, 0);
     navigateToPage(1);
   };
 
   const goToFormFade = () => {
     setTransitionType("fade");
+    window.scrollTo(0, 0);
     navigateToPage(1);
   };
 
+  const goToFormCover = () => {
+    setTransitionType("cover");
+    window.scrollTo(0, 0);
+    coverNavigated.current = false;
+    setCoverVisible(true);
+  };
+
+  // Keep the cover opaque until page=1 has swapped in, then drop it and fade the form.
+  React.useEffect(() => {
+    if (!coverVisible || !coverNavigated.current || page < 1) return;
+
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => {
+        setCoverVisible(false);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(outer);
+      window.cancelAnimationFrame(inner);
+    };
+  }, [page, coverVisible]);
+
+  // "slide" = v1 horizontal swipe. "fade" = soft crossfade. "cover" = base panel
+  // slides up over the hero, then the form fades in.
   const variants = {
     hidden: (type: TransitionType) => {
+      if (type === "fade" || type === "cover") {
+        return { opacity: 0 };
+      }
+      return { x: "-100%", opacity: 1 };
+    },
+    enter: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (type: TransitionType) => {
+      if (type === "cover") {
+        return { opacity: 1 };
+      }
       if (type === "fade") {
         return { opacity: 0 };
       }
       return { x: "-100%", opacity: 1 };
     },
-
-    enter: {
-      x: 0,
-      opacity: 1,
-    },
-
-    exit: (type: TransitionType) => {
-      if (type === "fade") {
-        return { opacity: 0 }; // 👈 fade only
-      }
-      return { x: "-100%", opacity: 1 }; // 👈 slide
-    },
   };
+
+  const landingInitial = HERO_VERSION === "v1" ? "hidden" : false;
 
   return (
     <QueryClientProvider client={queryClient}>
       <AppProvider initialUser={user}>
         <div className="bg-base">
-          {bannerOpen && (
-            <div ref={bannerRef} className="sticky top-0 z-40 w-full">
-              <ImpactBanner onClose={() => setBannerOpen(false)} />
-            </div>
-          )}
+          <AnimatePresence>
+            {bannerOpen && (
+              <motion.div
+                ref={bannerRef}
+                key="impact-banner"
+                className="sticky top-0 z-40 w-full overflow-hidden"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+              >
+                <motion.div
+                  initial={{ y: "-100%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "-100%" }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                >
+                  <ImpactBanner onClose={() => setBannerOpen(false)} />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <Header headerMode={mode} offsetTop={bannerHeight} />
 
           <AnimatePresence mode="wait" custom={transitionType}>
@@ -134,19 +194,22 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
                 key="landing"
                 variants={variants}
                 custom={transitionType}
-                initial="hidden"
+                initial={landingInitial}
                 animate="enter"
                 exit="exit"
                 transition={
-                  transitionType === "fade"
-                    ? { duration: 0.5, ease: "easeOut" }
-                    : { duration: 0.8, ease: "easeInOut" }
+                  transitionType === "cover"
+                    ? { duration: 0 }
+                    : transitionType === "fade"
+                      ? { duration: 0.5, ease: "easeOut" }
+                      : { duration: 0.8, ease: "easeInOut" }
                 }
               >
                 <LandingIsland
                   mode={mode}
                   goToFormSlide={goToFormSlide}
                   goToFormFade={goToFormFade}
+                  goToFormCover={goToFormCover}
                 />
               </motion.div>
             )}
@@ -157,16 +220,44 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
                 variants={variants}
                 custom={transitionType}
                 initial="hidden"
-                animate="enter"
+                // Stay invisible under the cover until it is removed, then fade in.
+                animate={
+                  transitionType === "cover" && coverVisible
+                    ? "hidden"
+                    : "enter"
+                }
                 exit="exit"
                 transition={
-                  transitionType === "fade"
-                    ? { duration: 0.25, ease: "easeOut" }
-                    : { duration: 0.4, ease: "easeInOut" }
+                  transitionType === "cover"
+                    ? { duration: 0.45, ease: "easeOut" }
+                    : transitionType === "fade"
+                      ? { duration: 0.45, ease: "easeOut" }
+                      : { duration: 0.4, ease: "easeInOut" }
                 }
               >
                 <IndexShell page={page} onPageChange={navigateToPage} />
               </motion.div>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence>
+            {coverVisible && (
+              <motion.div
+                key="form-cover"
+                className="fixed inset-0 z-[90] bg-base pointer-events-none"
+                initial={{ y: "100%" }}
+                animate={{ y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  y: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                  opacity: { duration: 0 },
+                }}
+                onAnimationComplete={() => {
+                  if (coverNavigated.current) return;
+                  coverNavigated.current = true;
+                  navigateToPage(1);
+                }}
+              />
             )}
           </AnimatePresence>
         </div>

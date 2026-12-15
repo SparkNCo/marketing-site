@@ -83,7 +83,7 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
 
   return (
     <section className="bg-base ">
-      <div className="px-6 lg:px-16 mt-16 lg:mt-28 mb-16 lg:mb-28">
+      <div className="px-6 lg:px-16 mt-16 lg:mt-28 mb-16 ">
         <h2 className="text-largeBody md:text-heading1 text-text mb-4 text-left">
           Don't just take our word for it
         </h2>

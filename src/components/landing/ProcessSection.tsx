@@ -2,56 +2,24 @@
 import { useEffect, useRef, useState } from "react";
 import ProcessSectionMobile from "./ProcessSectionMobile";
 import { ProcessStepItem, TimelineLine } from "./ProcessItems";
+import ProcessHeading from "./ProcessHeading";
+import ProcessVideos from "./ProcessVideos";
+import type { EngagementPath } from "./engagementPath";
+import { PROCESS_BY_PATH } from "./processContent";
 
-export const steps = [
-  { id: 0, title: "" },
-  /* {
-    id: 1,
-    title: "Sign Up",
-    description:
-      "The more we can solidify at the start of the project, the smoother the project will be. We start with a discovery call to go through the ins and outs of your industry, ICPs and problem statements.",
-  }, */
-  {
-    id: 2,
-    title: "Discovery",
-    description:
-      "We work with you to define the problem, shape the solution, and align on what actually matters. Using our structured methodology and quick iteration, we turn early ideas into a clear product direction with prioritized features and a path to execution.",
-  },
-  {
-    id: 3,
-    title: "MVP",
-    description:
-      "We build the first version of your product to validate real demand quickly. This is not a throwaway prototype, but a production-ready foundation designed to get in front of users quickly. By combining strong engineering with AI-accelerated workflows, we reduce time to insight and move you toward product-market fit with less waste.",
-  },
-  /*   {
-    id: 4,
-    title: "Beta",
-    description: "You test your product with real users and gather feedback.",
-  }, */
-  {
-    id: 5,
-    title: "Launch",
-    description:
-      "We take your product live with the reliability and performance expected of modern software. From final QA to release orchestration, everything is designed to hold up under real-world usage, so your launch is a milestone, not a risk.",
-  },
-  {
-    id: 6,
-    title: "Scale",
-    description:
-      "As your business grows, your product evolves with it. We enhance capabilities, improve performance, and adapt your systems to handle increasing complexity. Our focus is on building scalable, resilient software that doesn’t need to be rebuilt as you grow.",
-  },
-  {
-    id: 7,
-    title: "Support",
-    description:
-      "We give you continuous visibility into product health, delivery, and performance without the overhead. Through integrated dashboards, automated reporting, and AI-assisted insights, you stay informed and in control while focusing on growth, not operations.",
-  },
-  { id: 8, title: "" },
-];
-
-export default function ProcessSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
+export default function ProcessSection({
+  isMobile,
+  selectedPath,
+  onSelectPath,
+}: Readonly<{
+  isMobile: boolean;
+  selectedPath: EngagementPath | null;
+  onSelectPath: (path: EngagementPath) => void;
+}>) {
   const [activeStep, setActiveStep] = useState(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const path = selectedPath ?? "Build";
+  const steps = PROCESS_BY_PATH[path];
 
   useEffect(() => {
     if (isMobile) return;
@@ -98,24 +66,25 @@ export default function ProcessSection({ isMobile }: Readonly<{ isMobile: boolea
     return () => {
       observers.forEach((observer) => observer.disconnect());
     };
-  }, [isMobile]);
+  }, [isMobile, path]);
 
   if (isMobile) {
-    return <ProcessSectionMobile />;
+    return (
+      <ProcessSectionMobile selectedPath={path} onSelectPath={onSelectPath} />
+    );
   }
 
-  const visibleSteps = steps.filter((step) => step.title);
-  const currentStep = visibleSteps[activeStep];
+  const currentStep = steps[activeStep];
 
   return (
     <section className="bg-base  relative  ">
       <div className="w-full">
-        <div className="grid grid-cols-[180px_1fr] md:grid-cols-[260px_1fr] lg:grid-cols-12 w-full ">
+        <div className="grid grid-cols-[180px_1fr] md:grid-cols-[340px_1fr] lg:grid-cols-12 w-full ">
           {/* LEFT SIDE */}
-          <div className="lg:col-span-4 pr-2 md:pr-4 relative z-10 w-full max-w-[400px] pb-[100%] mt-[25%] pl-8 mx-auto">
-            <TimelineLine className="left-[58px] md:left-[64px] lg:left-[64px] h-[1510px] top-[235px] bottom-[230px]" />
+          <div className="lg:col-span-5 pr-2 md:pr-4 relative z-10 w-full max-w-[460px] pb-[100%] pl-8 mx-auto">
+            <TimelineLine className="left-[58px] md:left-[64px] lg:left-[64px] top-[8%] bottom-[8%]" />
 
-            {visibleSteps.map((step, index) => {
+            {steps.map((step, index) => {
               const isFocused = index === activeStep;
 
               return (
@@ -142,34 +111,29 @@ export default function ProcessSection({ isMobile }: Readonly<{ isMobile: boolea
           </div>
 
           {/* RIGHT SIDE */}
-          <div className="lg:col-span-8 relative flex flex-col md:min-h-[200vh] text-text w-full ">
-            <div className="sticky top-0 h-screen flex flex-col justify-end ">
-              <div
-                className="
-                  flex flex-col 
-                  md:justify-center
-                  lg:justify-end
-                  xl:justify-end
-                  w-full
-                  items-center lg:items-start 
-                "
-              >
-                <h2 className="w-full collapse lg:visible text-largeBody md:text-heading1 text-text md:mb-0 lg:mb-0 pb-2">
-                  The Spark & Co Process
-                </h2>
-                <div className="w-full collapse lg:visible font-semibold text-heading2 flex items-end lg:mb-6">
+          <div className="relative flex w-full flex-col text-text md:min-h-[200vh] lg:col-span-7">
+            <div className="sticky top-[150px] flex h-[calc(100vh-150px)] flex-col">
+              <div className="flex h-full min-h-0 w-full flex-col items-center lg:items-start">
+                <ProcessHeading
+                  value={path}
+                  onChange={onSelectPath}
+                  className="w-full text-largeBody text-text md:mb-0 md:text-heading1 lg:mb-0 pb-2"
+                />
+                <div className="mb-4 flex w-full items-end font-semibold text-heading2">
                   {currentStep?.title}
                 </div>
 
-                <p className="text-body xl:w-4/5 mb-[5vh] pr-4">
+                <p className="mb-6 pr-4 text-body xl:w-4/5">
                   {currentStep?.description}
                 </p>
 
-                <div className="relative h-[50vh] w-full overflow-x-hidden">
+                {currentStep ? <ProcessVideos videos={currentStep.videos} /> : null}
+
+                <div className="relative min-h-0 w-full flex-1 self-stretch overflow-x-clip max-w-[100%] max-h-[700px]">
                   <img
                     src="/dashboard.png"
                     alt="Process visual"
-                    className="absolute bottom-0 right-0 h-full object-fill "
+                    className="absolute bottom-0 right-0 h-full w-auto max-w-none translate-x-[15%] translate-y-[10%]"
                   />
                 </div>
               </div>

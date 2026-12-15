@@ -99,13 +99,13 @@ export default function CalendlyBooking({
       "border-2 px-4 py-3 text-smalltext font-body transition-colors",
       selected
         ? "border-accentOne bg-accentOne font-semibold text-base"
-        : "border-text/30 text-text hover:border-accentOne hover:text-neutralOne",
+        : "border-text/30 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
     ].join(" ");
 
   return (
     <div className="space-y-10 text-text">
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Discovery call</p>
+        <p className="text-sm uppercase tracking-[0.2em]">Discovery call</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Schedule a discovery call
         </h1>
