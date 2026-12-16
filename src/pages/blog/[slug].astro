@@ -8,30 +8,65 @@ import {
 } from "../../lib/contentfulPost";
 
 const slug = Astro.params.slug;
-if (!slug) {
-  return new Response(null, { status: 404 });
+
+let post: Awaited<ReturnType<typeof fetchPostByUrl>> = null;
+if (slug) {
+  try {
+    post = await fetchPostByUrl(slug, CONTENTFUL_CONTENT_TYPE_BLOG_POST);
+  } catch {
+    post = null;
+  }
 }
 
-let post: Awaited<ReturnType<typeof fetchPostByUrl>>;
-try {
-  post = await fetchPostByUrl(slug, CONTENTFUL_CONTENT_TYPE_BLOG_POST);
-} catch {
-  return new Response(null, { status: 404 });
+const title = typeof post?.title === "string" ? post.title.trim() : "";
+const notFound = title.length === 0;
+
+if (notFound) {
+  Astro.response.status = 404;
+  Astro.response.statusText = "Not Found";
 }
 
-const title =
-  typeof post.title === "string" ? post.title : "Blog post";
-const author = typeof post.author === "string" ? post.author : "";
+const author =
+  !notFound && typeof post?.author === "string" ? post.author : "";
 const coverImage =
-  typeof post.coverImage === "string" ? post.coverImage : "";
+  !notFound && typeof post?.coverImage === "string" ? post.coverImage : "";
 
-const markdown = getMarkdownFromPost(post);
-const contentHtml = markdown.trim()
-  ? await marked.parse(markdown)
-  : "";
+const markdown = notFound || !post ? "" : getMarkdownFromPost(post);
+const contentHtml = markdown.trim() ? await marked.parse(markdown) : "";
 ---
 
-<StairsLayout>
+{notFound ? (
+  <StairsLayout title="Article not found | Spark & Co">
+    <main class="flex min-h-screen items-center px-4 py-24 text-text sm:px-6 lg:px-8">
+      <article class="mx-auto w-full max-w-[850px]">
+        <p class="font-display text-smalltext font-extrabold uppercase tracking-[0.22em] text-accentThree">
+          Blog
+        </p>
+        <h1 class="mt-4 max-w-xl font-title text-4xl font-extrabold leading-[0.95] tracking-tight md:text-6xl">
+          Article not found
+        </h1>
+        <div class="mt-6 h-1 w-16 bg-accentOne" aria-hidden="true"></div>
+        <p class="mt-6 max-w-lg text-body leading-relaxed text-text/80">
+          There isn’t an article with this title. It may have been renamed, or it was never published.
+        </p>
+        {slug && (
+          <p class="mt-4 break-all font-display text-body text-text/55">
+            /blog/{slug}
+          </p>
+        )}
+        <p class="mt-10">
+          <a
+            href="/"
+            class="inline-flex bg-text px-5 py-3 font-display text-body font-extrabold text-base transition-colors hover:bg-accentThree"
+          >
+            Back home
+          </a>
+        </p>
+      </article>
+    </main>
+  </StairsLayout>
+) : (
+<StairsLayout title={`${title} | Spark & Co`}>
   <main class="min-h-screen text-base pt-24 pb-16 px-4 sm:px-6 lg:px-8">
     <article class="container mx-auto bg-text p-8">
       <p class="mb-8">
@@ -71,6 +106,7 @@ const contentHtml = markdown.trim()
     </article>
   </main>
 </StairsLayout>
+)}
 
 <style is:global>
   .blog-markdown h1,

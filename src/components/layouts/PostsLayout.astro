@@ -4,6 +4,11 @@ import Theme from "./Theme.astro";
 import Posthog from "../posthog.astro";
 import CookieBanner from "../utils/CookieBanner";
 
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
 const location = Astro.url.pathname;
 ---
 
@@ -23,6 +28,7 @@ const location = Astro.url.pathname;
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
   </head>
 
   <body class="bg-base">

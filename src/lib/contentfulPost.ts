@@ -38,7 +38,7 @@ function contentfulAuthHeaders(): HeadersInit {
 export async function fetchPostByUrl(
   url: string,
   contentType: string,
-): Promise<ContentfulPostFields> {
+): Promise<ContentfulPostFields | null> {
   const params = new URLSearchParams();
   params.set("url", url);
   params.set("contentType", contentType);
@@ -54,7 +54,12 @@ export async function fetchPostByUrl(
     throw new Error(`Failed to fetch post: ${res.status}`);
   }
 
-  return res.json();
+  const json: unknown = await res.json();
+  if (!json || typeof json !== "object" || Array.isArray(json)) {
+    return null;
+  }
+
+  return json as ContentfulPostFields;
 }
 
 /** List entries by Contentful content type (e.g. landing posts grid). */

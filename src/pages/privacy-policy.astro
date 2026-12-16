@@ -7,7 +7,7 @@ const user = Astro.locals.user;
 const location = Astro.url.pathname;
 ---
 
-<BaseLayout>
+<BaseLayout title="Privacy Policy | Spark & Co">
   <main>
     <PolicyShell location={location} client:load user={user} />
     <Footer />

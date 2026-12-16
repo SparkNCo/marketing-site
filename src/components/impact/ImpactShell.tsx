@@ -62,7 +62,7 @@ const ImpactShell: React.FC = () => {
                     Eligibility Requirements
                   </h2>
                   <p className="text-body mb-4">
-                    <span className="font-bold text-neutralOne">
+                    <span className="font-bold ">
                       Projects must be not for profit to qualify.
                     </span>
                   </p>
