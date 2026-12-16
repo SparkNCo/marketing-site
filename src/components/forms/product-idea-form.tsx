@@ -10,7 +10,7 @@ import type { AnswerValue, Question } from "../technical-review/types";
 
 const STAGE_QUESTION: Question = {
   id: "stage",
-  text: "Where is your product today?",
+  text: "Has work started on your product yet?",
   type: "single",
   required: true,
   options: [

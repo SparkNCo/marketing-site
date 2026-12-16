@@ -129,11 +129,11 @@ export default function ProcessSection({
 
                 {currentStep ? <ProcessVideos videos={currentStep.videos} /> : null}
 
-                <div className="relative min-h-0 w-full flex-1 self-stretch overflow-x-clip max-w-[100%] max-h-[700px]">
+                <div className="relative w-full flex-1 self-stretch overflow-x-clip hidden lg:block">
                   <img
                     src="/dashboard.png"
                     alt="Process visual"
-                    className="absolute bottom-0 right-0 h-full w-auto max-w-none translate-x-[15%] translate-y-[10%]"
+                    className="absolute bottom-0 right-0 w-100% h-auto max-h-[125%] translate-x-[10%] translate-y-[25%]"
                   />
                 </div>
               </div>

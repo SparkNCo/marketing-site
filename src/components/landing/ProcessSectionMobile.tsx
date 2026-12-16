@@ -106,13 +106,13 @@ export default function ProcessSectionMobile({
 
                       <ProcessVideos videos={step.videos} />
 
-                      <div
+                      {/* <div
                         className="bg-center bg-contain bg-no-repeat transition-all duration-500"
                         style={{
                           backgroundImage: "url(/dashboard.png)",
                           minHeight: "220px",
                         }}
-                      />
+                      /> */}
                     </div>
                   </div>
                 </div>

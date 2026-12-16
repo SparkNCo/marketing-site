@@ -47,7 +47,7 @@ export const MissingPasscode = () => {
     <div className="mx-auto flex min-h-screen w-full max-w-3xl -mt-24 items-center px-6 font-body sm:-mt-[6.5rem]">
       <div className="w-full space-y-8 border-2 border-accentOne/60 p-6 md:p-8">
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Proposal</p>
+          <p className="text-sm uppercase tracking-[0.2em] text-text">Proposal</p>
           <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Passcode missing
           </h1>
@@ -82,7 +82,7 @@ export const InvalidPasscode = () => {
       <div className="w-full space-y-6 border-2 border-accentOne/60 p-6 md:p-8">
         <XCircle className="size-10 text-neutralOne" />
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Proposal</p>
+          <p className="text-sm uppercase tracking-[0.2em] text-text">Proposal</p>
           <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Access denied
           </h1>
@@ -101,7 +101,7 @@ export const ProposalInProgress = () => {
       <div className="w-full space-y-6 border-2 border-accentOne/60 p-6 md:p-8">
         <Settings className="size-10 animate-spin text-neutralOne [animation-duration:5.5s]" />
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">Proposal</p>
+          <p className="text-sm uppercase tracking-[0.2em] text-text">Proposal</p>
           <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Proposal in progress
           </h1>

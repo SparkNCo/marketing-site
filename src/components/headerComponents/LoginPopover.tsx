@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useApp } from "../../lib/AppProvider";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";
 
 type AuthPopoverProps = {
@@ -85,28 +85,28 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
     }
   };
 
-  const inputClass = `
-    w-full rounded-xl px-4 py-2.5 text-sm
-    outline-none transition border
-    focus:ring-2 text-black
-    ${
-      mode === "dark"
-        ? "bg-black/60 border-white/10 focus:ring-white/20"
-        : "bg-white border-black/10 focus:ring-black/10"
-    }
-  `;
+  // Fixed brand colors — do not follow navbar scroll mode.
+  const inputClass =
+    "w-full rounded-none px-4 py-2.5 text-sm outline-none transition border border-text/15 bg-white text-text focus:border-text/40";
+
+  const primaryButtonClass =
+    "w-full rounded-none py-2.5 text-sm font-medium transition active:scale-[0.98] bg-text text-base hover:bg-text/90 disabled:opacity-50";
+
+  // Opposite of navbar: charcoal on sand navbar, sand on charcoal navbar.
+  // Button text matches the navbar fill.
+  const triggerClass =
+    mode === "dark"
+      ? "bg-base text-text hover:opacity-90"
+      : "bg-text text-base hover:opacity-90";
 
   return (
     <div className="relative z-10">
-      {/* Hamburger trigger */}
       <button
         type="button"
         onClick={() => setShow((v) => !v)}
-        className={`cursor-pointer transition hover:opacity-80 bg-transparent border-none p-0 ${
-          mode === "dark" ? "text-base" : "text-text"
-        }`}
+        className={`cursor-pointer border-none px-6 py-2 text-smalltext transition ${triggerClass}`}
       >
-        <Menu size={28} strokeWidth={2} />
+        Login
       </button>
 
       {show && (
@@ -127,14 +127,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
               lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:translate-y-1/2
             `}
           >
-            <div
-              className={`
-                w-full rounded-2xl p-6
-                shadow-2xl border
-                backdrop-blur-xl
-                bg-base border-base
-              `}
-            >
+            <div className="w-full rounded-none border border-text/20 bg-base p-6 shadow-2xl text-text">
               {/* Header */}
               <div className="mb-4 flex items-start justify-between">
                 <div>
@@ -164,8 +157,9 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                   )}
                 </div>
                 <button
+                  type="button"
                   onClick={closePopover}
-                  className="opacity-50 hover:opacity-100 transition"
+                  className="opacity-50 hover:opacity-100 transition bg-transparent border-none p-0 cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -198,17 +192,10 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                   )}
 
                   <button
+                    type="button"
                     onClick={handleLogin}
                     disabled={loginLoading}
-                    className={`
-                      w-full rounded-xl py-2.5 text-sm font-medium
-                      transition active:scale-[0.98]
-                      ${
-                        mode === "dark"
-                          ? "bg-base text-text hover:bg-base/90"
-                          : "bg-text text-base hover:bg-text/90"
-                      }
-                    `}
+                    className={primaryButtonClass}
                   >
                     {loginLoading ? "Signing in…" : "Sign in"}
                   </button>
@@ -246,7 +233,7 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
                   <button
                     type="submit"
                     disabled={resetLoading}
-                    className="w-full rounded-xl py-2.5 text-sm font-medium bg-accentOne text-base hover:bg-accentOne/90 transition active:scale-[0.98] disabled:opacity-50"
+                    className={primaryButtonClass}
                   >
                     {resetLoading ? "Sending…" : "Send link"}
                   </button>
@@ -266,17 +253,14 @@ export default function LoginPopover({ mode }: Readonly<AuthPopoverProps>) {
               {/* Sent view */}
               {view === "sent" && (
                 <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm opacity-70">
                     A reset link has been sent to{" "}
-                    <span className="font-medium text-text">
-                      {resetEmail}
-                    </span>
-                    .
+                    <span className="font-medium text-text">{resetEmail}</span>.
                   </p>
                   <button
                     type="button"
                     onClick={closePopover}
-                    className="w-full rounded-xl py-2.5 text-sm font-medium bg-accentOne text-base hover:bg-accentOne/90 transition active:scale-[0.98]"
+                    className={primaryButtonClass}
                   >
                     Close
                   </button>

@@ -75,14 +75,21 @@ export default function Header({
 
         {/* Auth */}
         {user ? (
-          <div className="flex items-center gap-3 z-10 ">
-            <div className="h-9 w-9 rounded-full bg-base text-text  hidden  md:flex items-center justify-center font-bold">
+          <div className="flex items-center gap-3 z-10">
+            <div
+              className={`h-9 w-9 hidden md:flex items-center justify-center font-bold ${
+                mode === "dark" ? "bg-base text-text" : "bg-text text-base"
+              }`}
+            >
               {user.email?.charAt(0).toUpperCase()}
             </div>
 
             <button
+              type="button"
               onClick={logout}
-              className="text-smalltext hover:opacity-70 transition bg-base px-6 py-2 rounded-full"
+              className={`text-smalltext border-none px-6 py-2 transition hover:opacity-90 cursor-pointer ${
+                mode === "dark" ? "bg-base text-text" : "bg-text text-base"
+              }`}
             >
               Logout
             </button>

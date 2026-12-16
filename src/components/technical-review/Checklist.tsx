@@ -111,7 +111,7 @@ export function ChecklistHome({
   return (
     <div className="space-y-4">
       <header className="space-y-4">
-        <p className="text-smalltext uppercase tracking-[0.2em] text-neutralOne">Your technical assessment</p>
+        <p className="text-smalltext uppercase tracking-[0.2em] text-text">Your technical assessment</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">Build with Confidence</h1>
         <p className="text-body text-text/85">
           Complete the modules below to generate a report of where you are today, and where you need to be for a secure and profitable venture.
@@ -121,7 +121,7 @@ export function ChecklistHome({
           <ul className="grid gap-3 sm:grid-cols-3">
             {REPORT_INCLUDES.map((item) => (
               <li key={item.n} className="border border-text/20 px-4 py-4">
-                <span className="font-title text-sm font-semibold tracking-[0.14em] text-neutralOne">{item.n}</span>
+                <span className="font-title text-sm font-semibold tracking-[0.14em] text-text">{item.n}</span>
                 <p className="mt-2 font-title text-[17px] font-semibold leading-snug text-text">{item.text}</p>
               </li>
             ))}

@@ -33,6 +33,8 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   goToFormCover,
 }) => {
   const [isMobile, setIsMobile] = useState(false);
+  /** Process section uses the stacked mobile layout through tablet (< lg). */
+  const [isProcessMobile, setIsProcessMobile] = useState(false);
   const cellSize = useResponsiveCellSize();
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([
     "Integrated SDLC",
@@ -44,6 +46,7 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   useEffect(() => {
     const checkScreen = () => {
       setIsMobile(window.innerWidth < 768);
+      setIsProcessMobile(window.innerWidth < 1024);
     };
 
     checkScreen();
@@ -94,7 +97,7 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
       />
 
       <ProcessSection
-        isMobile={isMobile}
+        isMobile={isProcessMobile}
         selectedPath={engagementPath}
         onSelectPath={setEngagementPath}
       />

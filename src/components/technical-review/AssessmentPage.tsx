@@ -14,7 +14,7 @@ export default function AssessmentPage() {
       <div className="flex min-h-screen flex-col bg-base text-text font-body">
         {/* "form" = light theme, always visible. */}
         <Header headerMode="form" />
-        <main className="mt-10 flex-1 pb-24 pt-20 lg:pt-24">
+        <main className="mt-10 flex-1 pb-12 md:pb-24 pt-20 lg:pt-24">
           <div className="mx-auto max-w-3xl px-6 lg:px-0">
             <AssessmentFlow />
           </div>

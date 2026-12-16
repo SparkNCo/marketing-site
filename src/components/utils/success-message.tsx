@@ -6,7 +6,7 @@ export function SuccessMessage() {
   return (
     <div className="space-y-8 border-2 border-accentOne/60 p-6 md:p-8">
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">You&apos;re booked</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-text">You&apos;re booked</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           You&apos;re all set
         </h1>

@@ -106,15 +106,22 @@ const HeroSection: React.FC<
                 );
               })}
             </div>
-            <div className="flex items-center gap-4 border-2 border-base bg-base px-5 py-4 text-left font-body text-body leading-snug text-text">
+            <div className="flex flex-col gap-4 border-2 border-base bg-base px-5 py-4 text-left font-body text-body leading-snug text-text md:flex-row md:items-center mb-10 lg:mb-0">
               <p aria-live="polite" className="flex-1">
                 {activePath.description}
               </p>
               <button
                 type="button"
+                onClick={() => setMode?.("form")}
+                className="w-full bg-accentOne px-4 py-3 text-center font-title text-body text-base transition-opacity hover:opacity-90 md:hidden"
+              >
+                Let's Go
+              </button>
+              <button
+                type="button"
                 aria-label="Continue"
                 onClick={() => setMode?.("form")}
-                className="shrink-0 bg-accentOne p-2 text-base"
+                className="hidden shrink-0 bg-accentOne p-2 text-base transition-opacity hover:opacity-90 md:inline-flex"
               >
                 <ArrowRight className="size-6" aria-hidden="true" />
               </button>
