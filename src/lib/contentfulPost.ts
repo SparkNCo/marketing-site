@@ -167,8 +167,14 @@ function richTextToHtml(node: RichTextNode): string {
   return tag ? `<${tag}>${inner}</${tag}>` : inner;
 }
 
-// "## Title", "- item", "1. item", "> quote", "---", or **bold** anywhere.
-const MARKDOWN_SYNTAX = /^(#{1,6} |\s*[-*+] |\s*\d+\. |> |---\s*$)|\*\*[^*\n]+\*\*/m;
+// A line starting with "## Title", "- item", "1. item", "> quote" or "---".
+const MARKDOWN_LINE_START = /^(?:#{1,6} |[-*+] |\d{1,3}\. |> |---)/;
+// **bold** anywhere.
+const MARKDOWN_BOLD = /\*\*[^*\n]+\*\*/;
+
+const looksLikeMarkdown = (text: string) =>
+  MARKDOWN_BOLD.test(text) ||
+  text.split("\n").some((line) => MARKDOWN_LINE_START.test(line.trimStart()));
 
 /**
  * Some posts have markdown pasted as plain text into the rich text editor:
@@ -188,7 +194,7 @@ function markdownPastedAsRichText(doc: RichTextNode): string | null {
     paragraphs.push(text);
   }
   const markdown = paragraphs.join("\n\n");
-  return MARKDOWN_SYNTAX.test(markdown) ? markdown : null;
+  return looksLikeMarkdown(markdown) ? markdown : null;
 }
 
 async function markdownToHtml(markdown: string): Promise<string> {
