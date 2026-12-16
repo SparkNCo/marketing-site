@@ -1,21 +1,26 @@
 ---
 import StairsLayout from "../../components/layouts/StairsLayout.astro";
-import { marked } from "marked";
 import {
   CONTENTFUL_CONTENT_TYPE_BLOG_POST,
   fetchPostByUrl,
-  getMarkdownFromPost,
+  getHtmlFromPost,
 } from "../../lib/contentfulPost";
 
 const slug = Astro.params.slug;
-if (!slug) {
+if (!slug || slug === "null" || slug === "undefined") {
   return new Response(null, { status: 404 });
 }
 
 let post: Awaited<ReturnType<typeof fetchPostByUrl>>;
 try {
-  post = await fetchPostByUrl(slug, CONTENTFUL_CONTENT_TYPE_BLOG_POST);
+  // Some entries have their url saved as "/blog/<slug>" in Contentful.
+  post =
+    (await fetchPostByUrl(slug, CONTENTFUL_CONTENT_TYPE_BLOG_POST)) ??
+    (await fetchPostByUrl(`/blog/${slug}`, CONTENTFUL_CONTENT_TYPE_BLOG_POST));
 } catch {
+  return new Response(null, { status: 404 });
+}
+if (!post) {
   return new Response(null, { status: 404 });
 }
 
@@ -25,10 +30,7 @@ const author = typeof post.author === "string" ? post.author : "";
 const coverImage =
   typeof post.coverImage === "string" ? post.coverImage : "";
 
-const markdown = getMarkdownFromPost(post);
-const contentHtml = markdown.trim()
-  ? await marked.parse(markdown)
-  : "";
+const contentHtml = await getHtmlFromPost(post);
 ---
 
 <StairsLayout>
