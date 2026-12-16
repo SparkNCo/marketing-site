@@ -1,4 +1,5 @@
 import SquaresGridLayout from "../layouts/GridLayout.tsx";
+import { blogSlugFromUrl } from "../../lib/contentfulPost";
 
 const squaresConfig = [
   { id: "post-card-1", right: 9, top: 8.17, width: 1, height: 1, color: "var(--text)" },
@@ -22,6 +23,10 @@ type PostCardProps = {
 };
 
 export default function PostCard({ img, title, url }: Readonly<PostCardProps>) {
+  // No url in Contentful: show the card without a link instead of /blog/null.
+  const slug = blogSlugFromUrl(url);
+  const href = slug ? `/blog/${slug}` : undefined;
+
   return (
     <article className=" w-full m:w-[275px] h-[387px] overflow-hidden shadow-lg bg-text title-white flex flex-col mx-auto ">
       <div className="h-[80%] ">
@@ -35,7 +40,7 @@ export default function PostCard({ img, title, url }: Readonly<PostCardProps>) {
           indexComponent={0}
         >
           <a
-            href={`/blog/${url}`}
+            href={href}
             aria-label={title}
             className="block h-[280px] w-full bg-cover "
             style={{ backgroundImage: `url(${img})` }}
@@ -46,7 +51,7 @@ export default function PostCard({ img, title, url }: Readonly<PostCardProps>) {
       <div className="h-full p-4 flex flex-col  ">
         <div className="flex flex-col text-right gap-2">
           <a
-            href={`/blog/${url}`}
+            href={href}
             className="
     text-body font-light text-base
     hover:text-base transition-colors font-medium
