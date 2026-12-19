@@ -28,9 +28,16 @@ h1,
 
 @media (max-width: 767px) {
   .text-heading1 {
-    font-size: 24px;
+    font-size: 28px;
   }
 }
+
+@media (max-width: 424px) {
+  .text-heading1 {
+    font-size: 20px;
+  }
+}
+
 /* 
 h2,
 .text-heading2 {
@@ -147,6 +154,36 @@ h2,
 
 .animate-loading-dot {
   animation: loading-dot 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes typewriter-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  background-color: var(--accentOne);
+  vertical-align: -0.04em;
+}
+
+.typewriter-cursor.is-idle {
+  animation: typewriter-cursor-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor.is-idle {
+    animation: none;
+  }
 }
 
 @keyframes accordion-down {

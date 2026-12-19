@@ -101,7 +101,7 @@ export function ContactForm({
     >
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-[0.2em]">A quick introduction</p>
-        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
+        <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
           Tell us about yourself
         </h1>
         <p className="text-body text-text/75">

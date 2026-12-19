@@ -112,7 +112,7 @@ export function ChecklistHome({
     <div className="space-y-4">
       <header className="space-y-4">
         <p className="text-smalltext uppercase tracking-[0.2em] text-text">Your technical assessment</p>
-        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">Build with Confidence</h1>
+        <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">Build with Confidence</h1>
         <p className="text-body text-text/75">
           Complete the modules below to generate a report of where you are today, and where you need to be for a secure and profitable venture. Your report will include:
         </p>
@@ -262,7 +262,7 @@ export function SectionView({
         <p className="flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-text/75">
           Assessment <span className="h-px w-8 bg-text/30" aria-hidden="true" /> {pad(index + 1)} / {pad(count)}
         </p>
-        <h1 id="section-title" className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
+        <h1 id="section-title" className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
           {section.title}
         </h1>
         {section.copy && <p className="text-body text-text/75">{section.copy}</p>}

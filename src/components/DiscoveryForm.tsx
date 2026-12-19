@@ -142,7 +142,7 @@ export default function DiscoveryForm({
     <section className="space-y-10 font-body text-text">
       <header className="space-y-3 pt-8">
         <p className="text-sm uppercase tracking-[0.2em] text-text">Discovery</p>
-        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
+        <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
           Before we meet
         </h1>
         <p className="text-body text-text/75">

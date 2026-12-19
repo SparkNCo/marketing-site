@@ -48,7 +48,7 @@ export const MissingPasscode = () => {
       <div className="w-full space-y-8 border-2 border-accentOne/60 p-6 md:p-8">
         <header className="space-y-3">
           <p className="text-sm uppercase tracking-[0.2em] text-text">Proposal</p>
-          <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
+          <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
             Passcode missing
           </h1>
           <p className="text-body text-text/75">
@@ -83,7 +83,7 @@ export const InvalidPasscode = () => {
         <XCircle className="size-10 text-neutralOne" />
         <header className="space-y-3">
           <p className="text-sm uppercase tracking-[0.2em] text-text">Proposal</p>
-          <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
+          <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
             Access denied
           </h1>
           <p className="text-body text-text/75">
@@ -102,7 +102,7 @@ export const ProposalInProgress = () => {
         <Settings className="size-10 animate-spin text-neutralOne [animation-duration:5.5s]" />
         <header className="space-y-3">
           <p className="text-sm uppercase tracking-[0.2em] text-text">Proposal</p>
-          <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
+          <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
             Proposal in progress
           </h1>
           <p className="text-body text-text">
