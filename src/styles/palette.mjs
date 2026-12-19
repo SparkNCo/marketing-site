@@ -4,7 +4,7 @@
  */
 export const palette = {
   black: "#111111",
-  text: "#24211E", // charcoal
+  text: "#1D1A16", // charcoal
   base: "#EFE8DC", // sand
   neutralOne: "#F8F5EF", // linen
   neutralTwo: "#E7D6C3", // clay
