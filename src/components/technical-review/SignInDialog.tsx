@@ -16,10 +16,10 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 type Mode = "email" | "code" | "password" | "done";
 
 const inputClass =
-  "w-full bg-white px-3 py-2.5 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
+  "w-full bg-white px-3 py-2.5 text-smalltext text-text placeholder:text-text/75 focus:outline-none focus:ring-2 focus:ring-accentOne";
 const primaryClass =
   "inline-flex w-full items-center justify-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-base hover:opacity-90 disabled:opacity-50";
-const linkClass = "text-sm text-text/70 underline hover:text-neutralOne disabled:opacity-50";
+const linkClass = "text-sm text-text/75 underline disabled:opacity-50";
 const MIN_PASSWORD = 8;
 
 function Field({ label, children }: Readonly<{ label: string; children: React.ReactNode }>) {
@@ -179,7 +179,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
           <div className="space-y-5">
             <DialogHeader className="gap-3">
               <DialogTitle className="text-heading2 font-bold text-text">You're signed in</DialogTitle>
-              <DialogDescription className="text-smalltext text-text/80">
+              <DialogDescription className="text-smalltext text-text/75">
                 Your progress now saves to your account. Sign in with your email and password to continue on any device.
               </DialogDescription>
             </DialogHeader>
@@ -193,7 +193,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
               <DialogTitle className="text-heading2 font-bold text-text">
                 {mode === "password" ? "Sign in" : "Save your progress"}
               </DialogTitle>
-              <DialogDescription className="text-smalltext text-text/80">
+              <DialogDescription className="text-smalltext text-text/75">
                 {mode === "code" && sentTo ? (
                   <>
                     We've sent a temporary passcode to <strong className="text-text">{sentTo}</strong>. Enter it below
@@ -208,7 +208,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
             </DialogHeader>
 
             {busy === "sending" && (
-              <p className="flex items-center gap-2 text-smalltext text-text/80">
+              <p className="flex items-center gap-2 text-smalltext text-text/75">
                 <Spinner className="size-4 text-neutralOne" /> Sending your passcode…
               </p>
             )}

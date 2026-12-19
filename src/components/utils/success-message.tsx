@@ -10,13 +10,13 @@ export function SuccessMessage() {
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           You&apos;re all set
         </h1>
-        <p className="text-body text-text/85">
+        <p className="text-body text-text/75">
           We&apos;ve received your information and confirmed your discovery call.
         </p>
       </header>
 
-      <div className="flex items-center gap-3 text-smalltext text-text/85">
-        <Mail className="size-5 shrink-0 text-neutralOne" />
+      <div className="flex items-center gap-3 text-smalltext text-text/75">
+        <Mail className="size-5 shrink-0 text-accentOne" />
         <p>We&apos;ll send you an email with next steps.</p>
       </div>
     </div>

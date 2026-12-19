@@ -12,34 +12,35 @@ import { continueButtonClass } from "../landing/components/NextFormButton";
 const INTRO_QUESTIONS: Question[] = [
   {
     id: "intro_email",
-    text: "Where should we send your personalized report?",
+    text: "Email",
     type: "email",
     required: true,
     placeholder: "bob@example.com",
   },
   {
     id: "intro_name",
-    text: "Your name",
+    text: "Name",
     type: "text",
     required: true,
     placeholder: "Bob Smith",
   },
   {
     id: "intro_company",
-    text: "Company name",
+    text: "Company",
     type: "text",
     required: false,
     placeholder: "Acme Inc.",
   },
   {
     id: "intro_role",
-    text: "What best describes you?",
+    text: "Which role best describes you?",
     type: "single",
     required: true,
     options: [
       { value: "founder", label: "Founder" },
       { value: "cto", label: "CTO / Head of Engineering" },
-      { value: "product", label: "Product owner / PM" },
+      { value: "engineer", label: "Architect / SWE" },
+      { value: "product", label: "Product Owner / PM" },
       { value: "operations", label: "Operations" },
       { value: "other", label: "Other" },
     ],
@@ -103,7 +104,7 @@ export function ContactForm({
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Tell us about yourself
         </h1>
-        <p className="text-body text-text/85">
+        <p className="text-body text-text/75">
           Just a few details to get you started.
         </p>
       </header>

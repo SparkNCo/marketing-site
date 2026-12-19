@@ -21,7 +21,7 @@ export type ChecklistSection = {
 const primaryButtonClass =
   "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
 const backButtonClass =
-  "inline-flex items-center gap-2 text-smalltext font-semibold text-text/70 hover:text-neutralOne transition-colors";
+  "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:text-neutralOne transition-colors";
 
 // `shown` is every question on screen, including optional ones. `total` is
 // the required ones (or all of them, when none are required): that's what
@@ -113,11 +113,10 @@ export function ChecklistHome({
       <header className="space-y-4">
         <p className="text-smalltext uppercase tracking-[0.2em] text-text">Your technical assessment</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">Build with Confidence</h1>
-        <p className="text-body text-text/85">
-          Complete the modules below to generate a report of where you are today, and where you need to be for a secure and profitable venture.
+        <p className="text-body text-text/75">
+          Complete the modules below to generate a report of where you are today, and where you need to be for a secure and profitable venture. Your report will include:
         </p>
         <div className="space-y-3 py-2">
-          <p className="text-sm uppercase tracking-[0.2em] text-text/50">Your report will include</p>
           <ul className="grid gap-3 sm:grid-cols-3">
             {REPORT_INCLUDES.map((item) => (
               <li key={item.n} className="border border-text/20 px-4 py-4">
@@ -126,7 +125,7 @@ export function ChecklistHome({
               </li>
             ))}
           </ul>
-          <p className="text-body text-text/85 py-3">
+          <p className="text-body text-text/75 py-3">
             From there, you can book 30 minutes with us to walk you through your report and review your codebase.
           </p>
           {nextSection ? (
@@ -142,7 +141,7 @@ export function ChecklistHome({
         <section className="flex flex-col gap-4 border-2 border-accentOne bg-accentOne/10 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <h2 className="text-heading2 font-bold text-text">Your results are ready</h2>
-            <p className="text-smalltext text-text/85">
+            <p className="text-smalltext text-text/75">
               See your score, what to fix first, and an AGENTS.md file for your repository.
             </p>
           </div>
@@ -163,7 +162,7 @@ export function ChecklistHome({
           <h2 id="contents-heading" className="text-heading2 font-bold text-text">
             Table of contents
           </h2>
-          <span className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-text/60">
+          <span className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-text/75">
             {updating && <Spinner className="size-3.5 text-neutralOne" />}
             {updating ? "Updating your checklist…" : `${pad(sections.length)} topics`}
           </span>
@@ -176,26 +175,26 @@ export function ChecklistHome({
                 <button
                   type="button"
                   onClick={() => onOpen(s.key)}
-                  className="group flex w-full items-center gap-4 border border-text/15 bg-text/5 px-5 py-4 text-left transition-colors hover:border-accentOne"
+                  className="group flex w-full items-center gap-4 border border-text/15 bg-neutralOne px-5 py-4 text-left transition-colors hover:border-accentOne"
                 >
-                  <span className="text-smalltext font-semibold text-text/50">{pad(i + 1)}</span>
+                  <span className="text-smalltext font-semibold text-accentTwo">{pad(i + 1)}</span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-body font-semibold text-text group-hover:text-neutralOne">{s.title}</span>
+                      <span className="text-body font-semibold text-text group-hover:text-accentOne">{s.title}</span>
                       {newKeys.has(s.key) && (
                         <span className="bg-accentOne px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-base">
                           {newKeys.get(s.key)}
                         </span>
                       )}
                     </span>
-                    {s.copy && <span className="block text-sm text-text/70">{s.copy}</span>}
-                    <span className="block text-sm text-text/50">
+                    {s.copy && <span className="block text-sm text-text/75">{s.copy}</span>}
+                    <span className="block text-sm text-text/75">
                       {p.shown} question{p.shown === 1 ? "" : "s"}
                     </span>
                   </span>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-sm font-semibold ${
-                      p.done ? "bg-accentOne text-base" : "border border-text/20 text-text/80"
+                      p.done ? "bg-accentOne text-base" : "border border-text/20 text-text/75"
                     }`}
                   >
                     {p.done && <CheckIcon />}
@@ -212,7 +211,7 @@ export function ChecklistHome({
       {/* Off-white with black text, so it stands out on the dark page. */}
       <aside className="flex flex-col gap-4 bg-text p-6 text-base sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm uppercase tracking-[0.2em] text-base/60">code scan and consult</p>
+          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">code scan and consult</p>
           <h2 className="text-body font-bold text-base">Want a second set of eyes?</h2>
           <p className="text-smalltext text-base/80">
             Book a 30 minute call with a specialist who can review both your code and your business, and help guide you to your next step
@@ -260,18 +259,18 @@ export function SectionView({
       </button>
 
       <header className="space-y-3">
-        <p className="flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-text/60">
+        <p className="flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-text/75">
           Assessment <span className="h-px w-8 bg-text/30" aria-hidden="true" /> {pad(index + 1)} / {pad(count)}
         </p>
         <h1 id="section-title" className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           {section.title}
         </h1>
-        {section.copy && <p className="text-body text-text/85">{section.copy}</p>}
-        {section.note && <p className="border-l-2 border-accentOne pl-4 text-smalltext text-text/85">{section.note}</p>}
+        {section.copy && <p className="text-body text-text/75">{section.copy}</p>}
+        {section.note && <p className="border-l-2 border-accentOne pl-4 text-smalltext text-text/75">{section.note}</p>}
       </header>
 
       <div className="space-y-2">
-        <div className="flex justify-between text-smalltext text-text/70">
+        <div className="flex justify-between text-smalltext text-text/75">
           <span>Section progress</span>
           <span>
             <strong className="text-text">{p.answered}</strong> of {p.total} answered
@@ -299,7 +298,7 @@ export function SectionView({
           <Chevron left /> Back to all topics
         </button>
         <div className="flex items-center gap-4">
-          <span className="text-sm text-text/50">Progress saves automatically</span>
+          <span className="text-sm text-accentTwo">Progress saves automatically</span>
           {p.done && (
             <button type="button" className={primaryButtonClass} onClick={onNext ?? onFinish}>
               {onNext ? "Next topic" : "Finish"}

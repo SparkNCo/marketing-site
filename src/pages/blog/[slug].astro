@@ -1,10 +1,12 @@
 ---
 import StairsLayout from "../../components/layouts/StairsLayout.astro";
+import BlogArticleChrome from "../../components/posts/BlogArticleChrome";
 import {
   CONTENTFUL_CONTENT_TYPE_BLOG_POST,
   fetchPostByUrl,
   getHtmlFromPost,
 } from "../../lib/contentfulPost";
+import { withBlogHeadingIds } from "../../lib/blogHeadings";
 
 const slug = Astro.params.slug;
 
@@ -33,83 +35,119 @@ const author =
 const coverImage =
   !notFound && typeof post?.coverImage === "string" ? post.coverImage : "";
 
-const contentHtml = notFound || !post ? "" : await getHtmlFromPost(post);
+const rawHtml = notFound || !post ? "" : await getHtmlFromPost(post);
+const { html: contentHtml, headings } = withBlogHeadingIds(rawHtml);
 ---
 
 {notFound ? (
   <StairsLayout title="Article not found | Spark & Co">
-    <main class="flex min-h-screen items-center px-4 py-24 text-text sm:px-6 lg:px-8">
-      <article class="mx-auto w-full max-w-[850px]">
-        <p class="font-display text-smalltext font-extrabold uppercase tracking-[0.22em] text-accentThree">
-          Blog
-        </p>
-        <h1 class="mt-4 max-w-xl font-title text-4xl font-extrabold leading-[0.95] tracking-tight md:text-6xl">
-          Article not found
-        </h1>
-        <div class="mt-6 h-1 w-16 bg-accentOne" aria-hidden="true"></div>
-        <p class="mt-6 max-w-lg text-body leading-relaxed text-text/80">
-          There isn’t an article with this title. It may have been renamed, or it was never published.
-        </p>
-        {slug && (
-          <p class="mt-4 break-all font-display text-body text-text/55">
-            /blog/{slug}
+    <BlogArticleChrome client:load>
+      <main class="flex min-h-[70vh] items-center px-4 pb-16 pt-32 text-text sm:px-6 lg:px-8">
+        <article class="mx-auto w-full max-w-[850px]">
+          <p class="font-display text-smalltext font-extrabold uppercase tracking-[0.22em] text-accentThree">
+            Blog
           </p>
-        )}
-        <p class="mt-10">
-          <a
-            href="/"
-            class="inline-flex bg-text px-5 py-3 font-display text-body font-extrabold text-base transition-colors hover:bg-accentThree"
-          >
-            Back home
-          </a>
-        </p>
-      </article>
-    </main>
+          <h1 class="mt-4 max-w-xl font-title text-4xl font-extrabold leading-[0.95] tracking-tight md:text-6xl">
+            Article not found
+          </h1>
+          <div class="mt-6 h-1 w-16 bg-accentOne" aria-hidden="true"></div>
+          <p class="mt-6 max-w-lg text-body leading-relaxed text-text/75">
+            There isn’t an article with this title. It may have been renamed, or it was never published.
+          </p>
+          {slug && (
+            <p class="mt-4 break-all font-display text-body text-text/75">
+              /blog/{slug}
+            </p>
+          )}
+          <p class="mt-10">
+            <a
+              href="/"
+              class="inline-flex bg-text px-5 py-3 font-display text-body font-extrabold text-base transition-colors hover:bg-accentThree"
+            >
+              Back home
+            </a>
+          </p>
+        </article>
+      </main>
+    </BlogArticleChrome>
   </StairsLayout>
 ) : (
-<StairsLayout title={`${title} | Spark & Co`}>
-  <main class="min-h-screen text-base pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-    <article class="container mx-auto bg-text p-8">
-      <p class="mb-8">
-        <a
-          href="/"
-          class="text-neutralOne hover:underline text-body font-medium"
-        >
-          ← Home
-        </a>
-      </p>
+  <StairsLayout title={`${title} | Spark & Co`}>
+    <BlogArticleChrome client:load>
+      <main class="px-4 pb-16 pt-32 text-text sm:px-6 lg:px-8">
+        <article class="container mx-auto p-8">
+          {coverImage && (
+            <div class="mb-10 w-full overflow-hidden rounded-lg border border-text/10">
+              <img
+                src={coverImage}
+                alt=""
+                class="w-full h-auto object-cover max-h-[min(50vh,480px)]"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )}
 
-      <header class="mb-8 space-y-3">
-        <h1 class="text-3xl md:text-4xl font-bold font-title text-base">
-          {title}
-        </h1>
-        {author && (
-          <p class="text-body text-base/80">By {author}</p>
-        )}
-      </header>
+          <p class="mb-8">
+            <a
+              href="/"
+              class="text-text hover:underline text-body font-medium"
+            >
+              ← Home
+            </a>
+          </p>
 
-      {coverImage && (
-        <div class="mb-10 w-full overflow-hidden rounded-lg border border-text/10">
-          <img
-            src={coverImage}
-            alt=""
-            class="w-full h-auto object-cover max-h-[min(50vh,480px)]"
-            loading="eager"
-            decoding="async"
+          {headings.length > 0 && (
+            <nav class="mb-10" aria-label="Table of contents">
+              <p class="mb-3 font-display text-smalltext font-extrabold uppercase tracking-[0.22em] text-accentTwo">
+                Contents
+              </p>
+              <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
+                {headings.map((heading, index) => (
+                  <a
+                    href={`#${heading.id}`}
+                    class="flex min-h-[7.5rem] w-52 shrink-0 snap-start flex-col justify-between border border-text/15 bg-neutralOne p-4 text-text no-underline transition-colors hover:border-accentTwo"
+                  >
+                    <span class="font-title text-body font-bold leading-snug">
+                      {heading.text}
+                    </span>
+                    <span class="mt-4 self-end font-display text-smalltext font-extrabold tracking-[0.18em] text-accentTwo">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )}
+
+          <header class="mb-8 space-y-3">
+            <h1 class="text-3xl md:text-4xl font-bold font-title text-text">
+              {title}
+            </h1>
+            {author && (
+              <p class="text-body text-text/80">By {author}</p>
+            )}
+          </header>
+
+          <div
+            class="blog-markdown text-text text-body leading-relaxed space-y-4"
+            set:html={contentHtml}
           />
-        </div>
-      )}
-
-      <div
-        class="blog-markdown text-body leading-relaxed space-y-4"
-        set:html={contentHtml}
-      />
-    </article>
-  </main>
-</StairsLayout>
+        </article>
+      </main>
+    </BlogArticleChrome>
+  </StairsLayout>
 )}
 
 <style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   .blog-markdown h1,
   .blog-markdown h2,
   .blog-markdown h3 {
@@ -123,6 +161,15 @@ const contentHtml = notFound || !post ? "" : await getHtmlFromPost(post);
   }
   .blog-markdown h2 {
     font-size: 1.375rem;
+    scroll-margin-top: 7.5rem;
+  }
+  .blog-markdown h2::before {
+    content: "";
+    display: block;
+    width: 25%;
+    height: 2px;
+    margin: 2rem auto;
+    background: var(--accentTwo);
   }
   .blog-markdown h3 {
     font-size: 1.125rem;
@@ -131,7 +178,7 @@ const contentHtml = notFound || !post ? "" : await getHtmlFromPost(post);
     margin-bottom: 1em;
   }
   .blog-markdown a {
-    color: var(--neutralOne);
+    color: var(--text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }

@@ -6,11 +6,11 @@ const EXCLUSIVE = new Set(["none", "dont_know", "not_sure"]);
 const EXCLUSIVE_BY_QUESTION: Record<string, string[]> = { scope_users: ["internal"] };
 
 const inputClass =
-  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/50";
+  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/75";
 
 function choiceClass(selected: boolean) {
   return [
-    "px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
+    "flex flex-col justify-start px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
     selected
       ? "border-accentOne bg-accentOne text-base font-semibold"
       : "border-text/30 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
@@ -27,7 +27,8 @@ type Props = {
   missing?: boolean;
   // The intake steps say what's needed in the question itself.
   hideRequiredMark?: boolean;
-};
+  columns?: 2 | 3;
+}
 
 export function QuestionField({
   question: q,
@@ -37,6 +38,7 @@ export function QuestionField({
   placeholder,
   missing = false,
   hideRequiredMark = false,
+  columns = 2,
 }: Readonly<Props>) {
   const value = answers[q.id];
   const labelId = `${q.id}-label`;
@@ -61,15 +63,15 @@ export function QuestionField({
       <legend id={labelId} className="text-body font-semibold text-text">
         {/* The technical subtitle sits just above the question. Inside the
             legend, since a fieldset's legend has to come first. */}
-        {q.subtitle && <span className="mb-1 block text-sm font-normal italic text-text/60">{q.subtitle}</span>}
+        {q.subtitle && <span className="mb-1 block text-sm font-normal italic text-text/75">{q.subtitle}</span>}
         {questionText(q, answers)}
-        {q.required && !hideRequiredMark && (
+        {/* {q.required && !hideRequiredMark && (
           <span aria-hidden="true" className="ml-1 text-neutralOne">
             *
           </span>
-        )}
+        )} */}
         {q.required && <span className="sr-only"> (required)</span>}
-        {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-text/50">(optional)</span>} */}
+        {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-text/75">(optional)</span>} */}
         {missing && <span className="ml-2 text-smalltext font-normal text-red-400">Required</span>}
       </legend>
       {hint && <p className="-mt-1 text-sm text-neutralOne/90">{hint}</p>}
@@ -100,7 +102,13 @@ export function QuestionField({
         <div
           role="radiogroup"
           aria-labelledby={labelId}
-          className={q.type === "check" ? "flex flex-wrap gap-3" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}
+          className={
+            q.type === "check"
+              ? "flex flex-wrap gap-3"
+              : columns === 3
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-3"
+                : "grid grid-cols-1 gap-3 sm:grid-cols-2"
+          }
         >
           {q.options?.map((o) => (
             <button
@@ -111,7 +119,14 @@ export function QuestionField({
               className={`${choiceClass(value === o.value)} ${q.type === "check" ? "min-w-24 text-center" : ""}`}
               onClick={() => onChange(q.id, o.value)}
             >
-              {o.label}
+              {o.title ? (
+                <>
+                  <span className="block font-semibold">{o.title}</span>
+                  <span className="mt-1 block font-normal">{o.label}</span>
+                </>
+              ) : (
+                o.label
+              )}
             </button>
           ))}
         </div>
@@ -134,7 +149,7 @@ export function QuestionField({
               </button>
             );
           })}
-          <p className="text-sm text-text/50 sm:col-span-2">Pick all that apply.</p>
+          <p className="text-sm text-accentTwo sm:col-span-2">Pick all that apply.</p>
         </div>
       )}
     </fieldset>

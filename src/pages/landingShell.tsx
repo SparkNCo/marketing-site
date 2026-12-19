@@ -10,40 +10,77 @@ import IndexShell from "./IndexShell";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../lib/tanStack";
 import { FORM_PAGE_COUNT, parseFormPage } from "../components/utils/formPage";
+import {
+  engagementPathFromIntake,
+  intakePathFromEngagement,
+  parseIntakePath,
+  type EngagementPath,
+  type IntakePath,
+} from "../components/landing/engagementPath";
 
 type Props = {
   user?: { email: string };
   location: string;
   initialPage?: number;
+  initialPath?: IntakePath | null;
 };
 
 type TransitionType = "slide" | "fade" | "cover";
 
-function readPageFromLocation() {
-  return parseFormPage(new URLSearchParams(window.location.search).get("page"));
+function readSearchParams() {
+  return new URLSearchParams(window.location.search);
 }
 
-function writePage(page: number) {
+function readPageFromLocation() {
+  return parseFormPage(readSearchParams().get("page"));
+}
+
+function readPathFromLocation() {
+  const parsed = parseIntakePath(readSearchParams().get("path"));
+  return parsed ? engagementPathFromIntake(parsed) : null;
+}
+
+function writeFormUrl(
+  page: number,
+  path: EngagementPath | null,
+  historyMode: "push" | "replace" = "push",
+) {
   const url = new URL(window.location.href);
-  if (page < 1) url.searchParams.delete("page");
-  else url.searchParams.set("page", String(page));
+  if (page < 1) {
+    url.searchParams.delete("page");
+    url.searchParams.delete("path");
+  } else {
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("path", intakePathFromEngagement(path ?? "Build"));
+  }
 
   const nextUrl = `${url.pathname}${url.search}${url.hash}`;
   const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (nextUrl === currentUrl) return;
 
-  window.history.pushState({ page }, "", nextUrl);
+  if (historyMode === "replace") window.history.replaceState({ page, path }, "", nextUrl);
+  else window.history.pushState({ page, path }, "", nextUrl);
 }
 
-export default function LandingShell({ user, initialPage = 0 }: Props) {
+export default function LandingShell({
+  user,
+  initialPage = 0,
+  initialPath = null,
+}: Props) {
   const [page, setPage] = React.useState(() =>
     initialPage < 1 ? 0 : Math.min(initialPage, FORM_PAGE_COUNT),
+  );
+  const [engagementPath, setEngagementPath] = React.useState<EngagementPath | null>(
+    () => {
+      if (initialPath) return engagementPathFromIntake(initialPath);
+      return initialPage >= 1 ? "Build" : null;
+    },
   );
   const [transitionType, setTransitionType] = React.useState<TransitionType>(
     HERO_VERSION === "v1" ? "slide" : "fade",
   );
   const mode = page >= 1 ? "form" : "index";
-  const [bannerOpen, setBannerOpen] = React.useState(false);
+  const [bannerOpen, setBannerOpen] = React.useState(initialPage < 1);
   const bannerRef = React.useRef<HTMLDivElement>(null);
   const [bannerHeight, setBannerHeight] = React.useState(0);
   const [coverVisible, setCoverVisible] = React.useState(false);
@@ -63,18 +100,24 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
   }, [bannerOpen]);
 
   React.useEffect(() => {
-    const onPopState = () => setPage(readPageFromLocation());
+    const onPopState = () => {
+      const nextPage = readPageFromLocation();
+      setPage(nextPage);
+      const urlPath = readPathFromLocation();
+      if (urlPath) setEngagementPath(urlPath);
+      else if (nextPage >= 1) setEngagementPath("Build");
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   React.useEffect(() => {
-    if (page >= 1 || initialPage >= 1) {
-      setBannerOpen(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setBannerOpen(true), 1000);
-    return () => window.clearTimeout(timer);
+    if (page < 1) return;
+    writeFormUrl(page, engagementPath ?? "Build", "replace");
+  }, [page, engagementPath]);
+
+  React.useEffect(() => {
+    setBannerOpen(page < 1 && initialPage < 1);
   }, [page, initialPage]);
 
   React.useEffect(() => {
@@ -94,8 +137,10 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
 
   const navigateToPage = (next: number) => {
     const clamped = next < 1 ? 0 : Math.min(Math.floor(next), FORM_PAGE_COUNT);
+    const nextPath = clamped >= 1 ? (engagementPath ?? "Build") : engagementPath;
+    if (clamped >= 1 && !engagementPath) setEngagementPath("Build");
     setPage(clamped);
-    writePage(clamped);
+    writeFormUrl(clamped, nextPath);
   };
 
   const goToFormSlide = () => {
@@ -210,6 +255,8 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
                   goToFormSlide={goToFormSlide}
                   goToFormFade={goToFormFade}
                   goToFormCover={goToFormCover}
+                  selectedPath={engagementPath}
+                  onSelectPath={setEngagementPath}
                 />
               </motion.div>
             )}
@@ -235,7 +282,11 @@ export default function LandingShell({ user, initialPage = 0 }: Props) {
                       : { duration: 0.4, ease: "easeInOut" }
                 }
               >
-                <IndexShell page={page} onPageChange={navigateToPage} />
+                <IndexShell
+                  page={page}
+                  onPageChange={navigateToPage}
+                  path={intakePathFromEngagement(engagementPath ?? "Build")}
+                />
               </motion.div>
             )}
           </AnimatePresence>

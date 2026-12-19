@@ -71,14 +71,24 @@ const featuresConfig: Record<PrincipleMode, string[]> = {
 type LeftBoxProps = {
   title: string;
   onClick: () => void;
+  selected?: boolean;
 };
 
-const LeftBox = ({ title, onClick }: Readonly<LeftBoxProps>) => {
+const LeftBox = ({
+  title,
+  onClick,
+  selected = false,
+}: Readonly<LeftBoxProps>) => {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="group p-2 sm:p-4 flex-1 flex flex-col justify-center bg-neutralOne text-text min-h-[72px] md:min-h-[80px] cursor-pointer text-left"
+      aria-pressed={selected}
+      className={`group p-2 sm:p-4 flex-1 flex flex-col justify-center cursor-pointer text-left transition-colors ${
+        selected
+          ? "bg-accentThree text-neutralOne"
+          : "bg-neutralOne text-text"
+      }`}
     >
       <div className="flex flex-row items-center gap-3 sm:gap-4">
         <img
@@ -86,7 +96,7 @@ const LeftBox = ({ title, onClick }: Readonly<LeftBoxProps>) => {
           alt="spark/co"
           className="w-4 h-4 sm:w-6 sm:h-6 object-contain shrink-0"
         />
-        <h3 className="text-heading2 font-bold group-hover:underline">
+        <h3 className="font-normal group-hover:underline">
           {title}
         </h3>
       </div>
@@ -133,10 +143,11 @@ function FeaturesSection({
       <div className="hidden lg:flex flex-row gap-4 items-stretch w-full max-w-[850px] mx-auto ">
         {/* LEFT COLUMN - title only; full copy in the expanded panel */}
         <div className="flex flex-col min-w-[300px] gap-4 ">
-          {MODES.filter((m) => m !== mode).map((item) => (
+          {MODES.map((item) => (
             <LeftBox
               key={item}
               title={principleContent[item].title}
+              selected={item === mode}
               onClick={() => {
                 setMode(item);
                 setSelectedFeatures?.([principleContent[item].title]);

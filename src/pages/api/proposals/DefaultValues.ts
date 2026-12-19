@@ -65,7 +65,7 @@ export const DEFAULT_SUMMARY_ITEMS: SummaryItem[] = [
   {
     title: "Client Objectives (Test)",
     content:
-      "Acme Corp seeks to modernize their legacy inventory management system to improve operational efficiency, reduce manual errors, and provide real-time visibility across 15 warehouse locations.",
+      "Acme Corp seeks to streamline their legacy inventory management system to improve operational efficiency, reduce manual errors, and provide real-time visibility across 15 warehouse locations.",
   },
   {
     title: "Opportunity & Value Statement (Test) ",

@@ -5,6 +5,11 @@ import { Slider } from "../ui/slider2";
 import type { FormStep } from "../utils/interfaces";
 import type { LeadFeature } from "../../lib/leadProgress";
 import { AnalyzedTextareaSection } from "../discorveryForm/AnalyzedTextareaSection";
+import {
+  EMPTY_SCALE_ANALYSIS,
+  SCALE_TIPS,
+  debounceEndpoint,
+} from "./ideaAnalysis";
 
 export type CompanyDetailsFormProps = Readonly<{
   currentStep: string;
@@ -22,7 +27,7 @@ export type CompanyDetailsFormProps = Readonly<{
 }>;
 
 const fieldClass =
-  "w-full bg-white px-4 py-3 text-smalltext text-text placeholder:text-text/50 focus:outline-none focus:ring-2 focus:ring-accentOne";
+  "w-full bg-white px-4 py-3 text-smalltext text-text placeholder:text-text/75 focus:outline-none focus:ring-2 focus:ring-accentOne";
 
 function FeatureEditor({
   features,
@@ -39,7 +44,7 @@ function FeatureEditor({
     <section className="space-y-4">
       <h2 className="text-body font-semibold text-text">Starting features</h2>
       {features.length === 0 && (
-        <p className="text-smalltext text-text/70">
+        <p className="text-smalltext text-text/75">
           Add the features you want this product to include.
         </p>
       )}
@@ -53,7 +58,7 @@ function FeatureEditor({
                 <button
                   type="button"
                   onClick={() => setFeatures(features.filter((item) => item.id !== feature.id))}
-                  className="text-text/50 transition-colors hover:text-red-500"
+                  className="text-accentTwo transition-colors hover:text-red-500"
                   aria-label={`Delete feature ${index + 1}`}
                 >
                   <Trash2 className="size-4" />
@@ -92,13 +97,6 @@ function FeatureEditor({
   );
 }
 
-const CURRENT_SYSTEM_TIPS = [
-  { key: "user", text: "Who will use the system?" },
-  { key: "capability", text: "What capabilities exist?" },
-  { key: "reason", text: "Why are you looking to scale now?" },
-  { key: "limitations", text: "What are the current limitations?" },
-];
-
 export function CompanyDetailsForm({
   currentStep,
   setCurrentStep,
@@ -113,12 +111,7 @@ export function CompanyDetailsForm({
   setCurrentState,
   saving = false,
 }: CompanyDetailsFormProps) {
-  const [currentSystemAnalysis, setCurrentSystemAnalysis] = useState({
-    user: false,
-    capability: false,
-    reason: false,
-    limitations: false,
-  });
+  const [currentSystemAnalysis, setCurrentSystemAnalysis] = useState(EMPTY_SCALE_ANALYSIS);
 
   return (
     <form
@@ -130,7 +123,7 @@ export function CompanyDetailsForm({
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Set project targets
         </h1>
-        <p className="text-body text-text/85">
+        <p className="text-body text-text/75">
           Set a budget and timeline for this work.
         </p>
       </header>
@@ -147,7 +140,7 @@ export function CompanyDetailsForm({
         />
         <div className="flex items-center justify-between text-smalltext">
           <span className="font-bold text-text">${budgetRange[0].toLocaleString()}</span>
-          <span className="text-text/60">to</span>
+          <span className="text-text/75">to</span>
           <span className="font-bold text-text">
             ${budgetRange[1].toLocaleString()}
             {budgetRange[1] >= 20000 ? "+" : ""}
@@ -169,7 +162,7 @@ export function CompanyDetailsForm({
           <span className="font-bold text-text">
             {timelineRange[0]} month{timelineRange[0] > 1 ? "s" : ""}
           </span>
-          <span className="text-text/60">to</span>
+          <span className="text-text/75">to</span>
           <span className="font-bold text-text">
             {timelineRange[1]} month{timelineRange[1] > 1 ? "s" : ""}
             {timelineRange[1] >= 24 ? "+" : ""}
@@ -182,10 +175,10 @@ export function CompanyDetailsForm({
           title="Current system"
           value={currentState}
           onChange={setCurrentState}
-          endpoint="/debounce?type=current-state"
+          endpoint={debounceEndpoint("scale")}
           analysis={currentSystemAnalysis}
           setAnalysis={setCurrentSystemAnalysis}
-          tips={CURRENT_SYSTEM_TIPS}
+          tips={SCALE_TIPS}
           placeholder="Current resources, tools..."
         />
       ) : (

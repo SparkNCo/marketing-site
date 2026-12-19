@@ -201,7 +201,7 @@ const textCaseStudies: TextCaseStudy[] = [
 function SectionRule() {
   return (
     <p
-      className="my-8 text-center text-body text-text/35 tracking-[0.2em]"
+      className="my-8 text-center text-body text-text/75 tracking-[0.2em]"
       aria-hidden
     >
       ⸻
@@ -226,8 +226,8 @@ function CaseStudyMeta({
     ? "text-smalltext text-neutralOne font-semibold uppercase tracking-wide"
     : "text-smalltext md:text-body text-neutralOne font-semibold uppercase tracking-wide";
   const valueClass = dense
-    ? "text-smalltext text-text/90"
-    : "text-body text-text/90";
+    ? "text-smalltext text-text/75"
+    : "text-body text-text/75";
 
   return (
     <div className="space-y-6">
@@ -288,8 +288,8 @@ function Testimonial({
       <blockquote
         className={
           compact
-            ? "text-smalltext italic text-text/80 leading-relaxed"
-            : "text-body italic text-text/85 leading-relaxed"
+            ? "text-smalltext italic text-text/75 leading-relaxed"
+            : "text-body italic text-text/75 leading-relaxed"
         }
       >
         &ldquo;{review}&rdquo;
@@ -369,19 +369,19 @@ function FeaturedSection({ study }: Readonly<{ study: FeaturedCaseStudy }>) {
           stack={study.stack}
         />
 
-        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-text/95">
+        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-text/75">
           {study.subtitle}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-text/90">
+        <p className="text-body leading-relaxed text-text/75">
           {study.paragraph1}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-text/90">
+        <p className="text-body leading-relaxed text-text/75">
           {study.paragraph2}
         </p>
 
@@ -410,19 +410,19 @@ function FeaturedTextOnlySection({
           stack={study.stack}
         />
 
-        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-text/95">
+        <p className="mt-6 text-body md:text-heading2 leading-relaxed text-text/75">
           {study.subtitle}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-text/90">
+        <p className="text-body leading-relaxed text-text/75">
           {study.paragraph1}
         </p>
 
         <SectionRule />
 
-        <p className="text-body leading-relaxed text-text/90">
+        <p className="text-body leading-relaxed text-text/75">
           {study.paragraph2}
         </p>
 
@@ -431,7 +431,7 @@ function FeaturedTextOnlySection({
             {study.highlights.map((item) => (
               <li
                 key={item}
-                className="border-l-2 border-accentOne pl-4 text-smalltext font-semibold uppercase tracking-wide text-text/85 md:text-body"
+                className="border-l-2 border-accentOne pl-4 text-smalltext font-semibold uppercase tracking-wide text-text/75 md:text-body"
               >
                 {item}
               </li>
@@ -462,13 +462,13 @@ function TextOnlyCard({ study }: Readonly<{ study: TextCaseStudy }>) {
         dense
       />
 
-      <p className="mt-6 text-smalltext leading-relaxed text-text/90 sm:text-body">
+      <p className="mt-6 text-smalltext leading-relaxed text-text/75 sm:text-body">
         {study.subtitle}
       </p>
 
       <SectionRule />
 
-      <p className="text-smalltext leading-relaxed text-text/85 sm:text-body">
+      <p className="text-smalltext leading-relaxed text-text/75 sm:text-body">
         {study.paragraph1} {study.paragraph2}
       </p>
 

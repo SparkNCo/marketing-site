@@ -44,14 +44,10 @@ export default function Header({
       style={{ top: `calc(1.5rem + ${offsetTop}px)` }}
     >
       <div
-        className={`relative  rounded px-6 py-2
+        className={`relative  px-6 py-2
         flex items-center justify-between
         shadow-lg backdrop-blur-md transition-colors duration-300
-        ${
-          mode === "dark"
-            ? "bg-text text-text"
-            : "bg-base text-text"
-        }`}
+        ${mode === "dark" ? "bg-text text-text" : "bg-base text-text"}`}
       >
         {/* Logo */}
         <div className="w-12 h-12 flex items-center justify-center z-10">

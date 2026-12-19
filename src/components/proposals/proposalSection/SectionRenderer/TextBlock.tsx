@@ -13,7 +13,7 @@ export default function TextBlock({
 
   if (!isEditing) {
     return (
-      <p className="text-body leading-relaxed text-text/85">
+      <p className="text-body leading-relaxed text-text/75">
         {block.content}
       </p>
     );

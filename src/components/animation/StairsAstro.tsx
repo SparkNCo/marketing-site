@@ -19,7 +19,7 @@ const Stairs: React.FC<StairsProps> = ({ children, location }) => {
     setMounted(true); // trigger enter animation once
   }, []);
 
-  const nmOfColumns = 10;
+  const nmOfColumns = 1;
 
   const expand = {
     initial: { top: "100", height: "screen-h" },

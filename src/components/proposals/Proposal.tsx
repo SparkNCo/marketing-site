@@ -145,7 +145,7 @@ const ProposalIsland: React.FC<ProposalIslandProps> = ({ passcode }) => {
           Something went wrong
         </p>
         {import.meta.env.DEV && (
-          <p className="max-w-md text-center font-mono text-smalltext text-text/70">
+          <p className="max-w-md text-center font-mono text-smalltext text-text/75">
             {errMsg}
           </p>
         )}

@@ -2,7 +2,7 @@
 // (portal/supabase/functions/technical-review). Flow and question IDs:
 // docs/TECHNICAL_REVIEW_FLOW.md
 
-export type Option = { value: string; label: string };
+export type Option = { value: string; label: string; title?: string };
 
 export type Cond =
   | { q: string; in: string[] }

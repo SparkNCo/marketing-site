@@ -2,10 +2,12 @@
 import StairsLayout from "../components/layouts/StairsLayout.astro";
 import LandingShell from "./landingShell";
 import { parseFormPage } from "../components/utils/formPage";
+import { parseIntakePath } from "../components/landing/engagementPath";
 
 const user = Astro.locals.user;
 const location = Astro.url.pathname;
 const initialPage = parseFormPage(Astro.url.searchParams.get("page"));
+const initialPath = parseIntakePath(Astro.url.searchParams.get("path"));
 ---
 
 <StairsLayout title="Spark & Co">
@@ -14,5 +16,6 @@ const initialPage = parseFormPage(Astro.url.searchParams.get("page"));
     client:load
     user={user}
     initialPage={initialPage}
+    initialPath={initialPath}
   />
 </StairsLayout>

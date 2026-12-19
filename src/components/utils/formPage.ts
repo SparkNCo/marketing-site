@@ -3,14 +3,13 @@ import type { FormStep } from "./interfaces";
 export const FORM_STEPS: FormStep[] = [
   "contact",
   "product",
-  "company",
   "calendar",
   "success",
 ];
 
 export const FORM_PAGE_COUNT = FORM_STEPS.length;
 
-/** 0 means the landing page. 1–5 are form steps. */
+/** 0 means the landing page. 1–4 are form steps. */
 export function parseFormPage(value: string | null | undefined): number {
   if (!value || !/^[1-9]\d*$/.test(value)) return 0;
   return Math.min(Number(value), FORM_PAGE_COUNT);

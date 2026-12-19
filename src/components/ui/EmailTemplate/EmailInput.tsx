@@ -80,7 +80,7 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
           onKeyDown={(e) => {
             if (e.key === "Enter") handleSubmit();
           }}
-          className="flex-1 bg-white px-4 py-3 outline-none text-text text-body placeholder:text-text/50"
+          className="flex-1 bg-white px-4 py-3 outline-none text-text text-body placeholder:text-text/75"
         />
       </div>
 

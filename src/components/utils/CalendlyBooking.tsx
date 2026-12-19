@@ -109,7 +109,7 @@ export default function CalendlyBooking({
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Schedule a discovery call
         </h1>
-        <p className="text-body text-text/85">Pick a day and time that works for you.</p>
+        <p className="text-body text-text/75">Pick a day and time that works for you.</p>
       </header>
 
       {/* STEP 1 - SELECT DAY */}
@@ -269,7 +269,7 @@ export default function CalendlyBooking({
       {!selectedDate && (
         <section>
           <h2 className="mb-4 text-body font-semibold text-text">Available times</h2>
-          <div className="flex h-32 items-center justify-center border-2 border-text/20 text-smalltext text-text/70">
+          <div className="flex h-32 items-center justify-center border-2 border-text/20 text-smalltext text-text/75">
             Select a date to see available time slots
           </div>
         </section>

@@ -1,3 +1,5 @@
+import type { EngagementPath, IntakePath } from "../landing/engagementPath";
+
 export interface BudgetRange {
   min: number;
   max: number;
@@ -52,6 +54,7 @@ export interface FormIslandProps {
   submissionId: string;
   page?: number;
   onPageChange?: (page: number) => void;
+  path?: IntakePath;
 }
 
 export interface LandingIslandProps {
@@ -59,6 +62,8 @@ export interface LandingIslandProps {
   goToFormSlide: () => void;
   goToFormFade: () => void;
   goToFormCover?: () => void;
+  selectedPath?: EngagementPath | null;
+  onSelectPath?: (path: EngagementPath) => void;
 }
 
 export interface HeroSectionProps {

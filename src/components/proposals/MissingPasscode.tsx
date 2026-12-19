@@ -51,7 +51,7 @@ export const MissingPasscode = () => {
           <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Passcode missing
           </h1>
-          <p className="text-body text-text/85">
+          <p className="text-body text-text/75">
             Enter the 6-character passcode from your email.
           </p>
         </header>
@@ -86,7 +86,7 @@ export const InvalidPasscode = () => {
           <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Access denied
           </h1>
-          <p className="text-body text-text/85">
+          <p className="text-body text-text/75">
             We couldn&apos;t find a proposal for that passcode. Check the code or request a new link.
           </p>
         </header>
@@ -157,7 +157,7 @@ export const LoadingProposal = () => {
         {/* Text */}
         <div className="space-y-1 text-center">
           <p className="text-body font-semibold text-text">Loading proposal…</p>
-          <p className="text-smalltext text-text/70">Please wait a moment</p>
+          <p className="text-smalltext text-text/75">Please wait a moment</p>
         </div>
       </div>
     </div>

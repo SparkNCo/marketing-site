@@ -303,7 +303,7 @@ export function FeaturesCollection({
         Share some of your product ideas and requirements here:
       </h3>
       {suggesting && (
-        <p className="text-smalltext text-text/70">Drafting three starting features…</p>
+        <p className="text-smalltext text-text/75">Drafting three starting features…</p>
       )}
 
       {/* Feature List */}

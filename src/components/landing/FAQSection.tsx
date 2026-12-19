@@ -15,7 +15,7 @@ const faqData: FAQItem[] = [
     id: 1,
     question: "What does Spark & Co do, and who is it for?",
     answer:
-      "We help you reach your business objectives by deploying reliable software systems that bring clarity, efficiency and structure to how your product gets built. Founders with an AI prototype come to us to get it into production (Build). Businesses without a dev team come to modernize without taking on the engineering burden (Modernize). Businesses that already have engineers use us to gain speed and visibility, through our platform, our forward-deployed engineers (FDEs), or both (Scale).",
+      "We help you reach your business objectives by deploying reliable software systems that bring clarity, efficiency and structure to how your product gets built. Founders with an AI prototype come to us to get it into production (Build). Businesses without a dev team come to streamline without taking on the engineering burden (Streamline). Businesses that already have engineers use us to gain speed and visibility, through our platform, our forward-deployed engineers (FDEs), or both (Scale).",
   },
   {
     id: 2,

@@ -62,35 +62,35 @@ const BUILD_STEPS: ProcessStep[] = [
 
 const MODERNIZE_STEPS: ProcessStep[] = [
   {
-    id: "modernize-audit",
+    id: "streamline-audit",
     title: "Audit Your Current Setup",
     description:
       "We assess your existing systems, data and processes to find what's slowing you down and where modernizing pays off most.",
     videos: videos("Ask Across All Your Data"),
   },
   {
-    id: "modernize-plan",
+    id: "streamline-plan",
     title: "Prioritize and Plan",
     description:
       "We rank improvements by business impact and effort, then agree on a phased roadmap with clear scope and timing.",
     videos: videos("Kick Off a Project", "Request a Feature"),
   },
   {
-    id: "modernize-build",
+    id: "streamline-build",
     title: "Build and Integrate",
     description:
       "We build the new systems and connect them to the tools you already use, releasing in small, reviewable increments.",
     videos: videos("Change a Requirement", "Know What Ships When"),
   },
   {
-    id: "modernize-migrate",
+    id: "streamline-migrate",
     title: "Migrate and Train",
     description:
       "We move your data and workflows over safely, document everything, and train your team to use the new systems.",
     videos: videos("Platform Documentation", "Review and Sign Off"),
   },
   {
-    id: "modernize-run",
+    id: "streamline-run",
     title: "Run and Improve",
     description:
       "We monitor performance, answer questions about your systems, and keep improving them as your business changes.",
@@ -154,7 +154,7 @@ const SCALE_STEPS: ProcessStep[] = [
 
 export const PROCESS_BY_PATH: Record<EngagementPath, ProcessStep[]> = {
   Build: BUILD_STEPS,
-  Modernize: MODERNIZE_STEPS,
+  Streamline: MODERNIZE_STEPS,
   Scale: SCALE_STEPS,
 };
 

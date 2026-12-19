@@ -4,40 +4,39 @@ import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/su
 import { useEffect, useMemo, useRef, useState } from "react";
 import { debounce } from "@tanstack/pacer";
 
-type AIResponse = {
-  audience: boolean;
-  problem: boolean;
-  idea: boolean;
-  stage: boolean;
-};
-
-type Props = {
+type Props<T extends Record<string, boolean>> = {
   value: string;
   onChange: (value: string) => void;
   endpoint: string;
-  onAnalysis: (data: AIResponse) => void;
+  emptyAnalysis: T;
+  onAnalysis: (data: T) => void;
   placeholder?: string;
   minLength?: number;
   wait?: number;
   readOnly?: boolean;
   className?: string;
+  rows?: number;
 };
 
-export function AIAnalyzedTextarea({
+export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   value,
   onChange,
   endpoint,
+  emptyAnalysis,
   onAnalysis,
   placeholder = "Describe your idea...",
-  minLength = 20,
+  minLength = 50,
   wait = 500,
   readOnly = false,
   className = "",
-}: Readonly<Props>) {
+  rows,
+}: Readonly<Props<T>>) {
   const [loading, setLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const onAnalysisRef = useRef(onAnalysis);
+  const emptyAnalysisRef = useRef(emptyAnalysis);
   onAnalysisRef.current = onAnalysis;
+  emptyAnalysisRef.current = emptyAnalysis;
 
   // Detect typing (true while user is actively typing)
   useEffect(() => {
@@ -55,12 +54,7 @@ export function AIAnalyzedTextarea({
       debounce(
         async (text: string) => {
           if (!text.trim() || text.length < minLength) {
-            onAnalysisRef.current({
-              audience: false,
-              problem: false,
-              idea: false,
-              stage: false,
-            });
+            onAnalysisRef.current(emptyAnalysisRef.current);
             return;
           }
 
@@ -81,7 +75,7 @@ export function AIAnalyzedTextarea({
 
             if (!res.ok) throw new Error("AI request failed");
 
-            const data: AIResponse = await res.json();
+            const data: T = await res.json();
             onAnalysisRef.current(data);
           } catch (err) {
             console.error(err);
@@ -99,6 +93,8 @@ export function AIAnalyzedTextarea({
   }, [value, debouncedAnalyze]);
 
   const showSpinner = loading || isTyping;
+  const characterCount = value.length;
+  const meetsMinLength = characterCount >= minLength;
 
   return (
     <div className="relative">
@@ -108,15 +104,21 @@ export function AIAnalyzedTextarea({
         placeholder={placeholder}
         readOnly={readOnly}
         disabled={readOnly}
-        className={`w-full min-h-48 bg-white p-4 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
+        rows={rows}
+        className={`w-full min-h-48 bg-white px-4 pt-4 pb-8 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
       />
 
-      {showSpinner && (
-        <div className="absolute bottom-2 right-3 mb-2">
-          {/* Spinner */}
-          <div className="w-4 h-4 border-2 border-accentOne border-t-transparent rounded-full animate-spin" />
-        </div>
-      )}
+      <div className="pointer-events-none absolute bottom-2 right-3 flex items-center gap-2">
+        {showSpinner ? (
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-accentOne border-t-transparent" />
+        ) : null}
+        <span
+          className={`text-xs tabular-nums ${meetsMinLength ? "text-accentOne" : "text-text/75"}`}
+          aria-live="polite"
+        >
+          {characterCount}/{minLength}
+        </span>
+      </div>
     </div>
   );
 }

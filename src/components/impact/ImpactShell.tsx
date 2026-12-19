@@ -135,7 +135,7 @@ const ImpactShell: React.FC = () => {
               </h2>
 
               {programProjects.length === 0 ? (
-                <p className="text-body text-text/70 text-center py-12">
+                <p className="text-body text-text/75 text-center py-12">
                   No program projects available at this time.
                 </p>
               ) : (

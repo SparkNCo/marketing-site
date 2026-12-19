@@ -119,7 +119,7 @@ export default function ProcessSection({
                   onChange={onSelectPath}
                   className="w-full text-largeBody text-text md:mb-0 md:text-heading1 lg:mb-0 pb-2"
                 />
-                <div className="mb-4 flex w-full items-end font-semibold text-heading2">
+                <div className="mb-4 flex w-full items-end text-heading2">
                   {currentStep?.title}
                 </div>
 

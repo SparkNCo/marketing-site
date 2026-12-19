@@ -5,17 +5,17 @@ import type {
   FormData,
   FormStep,
 } from "./utils/interfaces";
-import { FORM_STEPS, formStepFromPage, pageFromFormStep } from "./utils/formPage";
+import { FORM_PAGE_COUNT, FORM_STEPS, formStepFromPage, pageFromFormStep } from "./utils/formPage";
 import { ContactForm } from "./forms/contact-form";
-import { CompanyDetailsForm } from "./forms/company-details-form";
 import { ProductIdeaForm } from "./forms/product-idea-form";
 import { SuccessMessage } from "./utils/success-message";
 import AnimatedStepper from "./utils/animated-stepper";
 import CalendlyBooking, { type Slot } from "./utils/CalendlyBooking";
 import { useApp } from "../lib/AppProvider";
-import { saveLeadProgress, type LeadFeature, type LeadProgressFields } from "../lib/leadProgress";
+import { saveLeadProgress, type LeadProgressFields } from "../lib/leadProgress";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
 import { trackMetaPixel } from "../lib/metaPixel";
+import type { IntakePath } from "./landing/engagementPath";
 
 type AvailabilityResponse = {
   timezone: string;
@@ -48,21 +48,14 @@ function progressForStep(step: FormStep, data: FormData): LeadProgressFields {
     fields.build_scale = buildScaleForStage(stage);
   }
 
-  if (step === "product" || step === "company") {
+  if (step === "product") {
     const description = filled(data.productIdea);
     if (description) fields.description = description;
-  }
-
-  if (step === "company") {
     fields.budget_min = data.monthlybudget.min;
     fields.budget_max = data.monthlybudget.max;
     fields.estimateTime_min = data.estimateTimeline.min;
     fields.estimateTime_max = data.estimateTimeline.max;
     fields.build_scale = buildScaleForStage(data.stage);
-    if (fields.build_scale === "scale") {
-      const currentState = filled(data.currentState);
-      if (currentState) fields.discovery_state = currentState;
-    }
   }
 
   return fields;
@@ -73,27 +66,24 @@ function leadSaveInput(
   step: FormStep,
   leadId: string,
   fallbackEmail: string,
-  features: LeadFeature[],
 ) {
   const email = filled(data.email) ?? filled(fallbackEmail);
   if (!email) return null;
-  const fields = { ...progressForStep(step, data), email };
-  if (step === "company" && fields.build_scale === "build") {
-    fields.features = features;
-  }
   return {
     email,
     id: leadId || crypto.randomUUID(),
-    fields,
+    fields: { ...progressForStep(step, data), email },
   };
 }
 
 export default function DealForm({
   page,
   onPageChange,
+  path = "build",
 }: {
   page?: number;
   onPageChange?: (page: number) => void;
+  path?: IntakePath;
 }) {
   const [uncontrolledStep, setUncontrolledStep] = useState<FormStep>("contact");
   const controlled = typeof onPageChange === "function";
@@ -119,10 +109,8 @@ export default function DealForm({
     redirect_url: "",
     build_scale: "build",
   });
-  const [features, setFeatures] = useState<LeadFeature[]>([]);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const buildScale = buildScaleForStage(formData.stage);
   const setCurrentStep = (step: FormStep) => {
     if (saving) return;
     const from = FORM_STEPS.indexOf(currentStep);
@@ -136,7 +124,7 @@ export default function DealForm({
       return;
     }
 
-    const save = leadSaveInput(formData, currentStep, leadId, leadEmail, features);
+    const save = leadSaveInput(formData, currentStep, leadId, leadEmail);
     if (!save) {
       go();
       return;
@@ -146,15 +134,7 @@ export default function DealForm({
     setSaving(true);
     setSaveError(null);
     void saveLeadProgress(save.id, save.email, save.fields)
-      .then((result) => {
-        if (result.features) {
-          setFeatures(
-            result.features.map((feature) => ({
-              ...feature,
-              id: feature.id || crypto.randomUUID(),
-            })),
-          );
-        }
+      .then(() => {
         if (formData.stage) {
           setFormData((prev) => ({ ...prev, build_scale: buildScaleForStage(prev.stage) }));
         }
@@ -242,13 +222,7 @@ export default function DealForm({
     submitMutation.mutate(finalData);
   };
 
-  const stepIndex = [
-    "contact",
-    "product",
-    "company",
-    "calendar",
-    "success",
-  ].indexOf(currentStep);
+  const stepIndex = FORM_STEPS.indexOf(currentStep);
 
   return (
     <main
@@ -258,7 +232,7 @@ export default function DealForm({
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 pt-8">
         <AnimatedStepper
           currentStep={stepIndex}
-          totalSteps={5}
+          totalSteps={FORM_PAGE_COUNT}
           setCurrentStep={setCurrentStep}
         />
         {saveError && (
@@ -297,14 +271,8 @@ export default function DealForm({
                 build_scale: buildScaleForStage(value),
               }))
             }
+            path={path}
             saving={saving}
-          />
-        )}
-
-        {currentStep === "company" && (
-          <CompanyDetailsForm
-            currentStep={currentStep}
-            setCurrentStep={setCurrentStep}
             budgetRange={[
               formData.monthlybudget.min,
               formData.monthlybudget.max,
@@ -325,21 +293,13 @@ export default function DealForm({
                 estimateTimeline: { min: value[0], max: value[1] },
               }))
             }
-            buildScale={buildScale}
-            features={features}
-            setFeatures={setFeatures}
-            currentState={formData.currentState}
-            setCurrentState={(value) =>
-              setFormData((prev) => ({ ...prev, currentState: value }))
-            }
-            saving={saving}
           />
         )}
 
         {currentStep === "calendar" && (
           <CalendlyBooking
             onSubmit={handleCalendarSubmit}
-            onBack={() => setCurrentStep("company")}
+            onBack={() => setCurrentStep("product")}
             submitting={submitMutation.isPending}
             availability={availabilityQuery.data?.days ?? {}}
           />

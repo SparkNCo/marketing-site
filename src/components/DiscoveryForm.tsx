@@ -3,7 +3,15 @@
 import { FeaturesCollection } from "./forms/features-collection";
 import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import type { AIResponse } from "./forms/product-idea-form";
+import {
+  BUILD_TIPS,
+  EMPTY_BUILD_ANALYSIS,
+  EMPTY_SCALE_ANALYSIS,
+  SCALE_TIPS,
+  debounceEndpoint,
+  type BuildAnalysis,
+  type ScaleAnalysis,
+} from "./forms/ideaAnalysis";
 import { continueButtonClass } from "./landing/components/NextFormButton";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
 
@@ -54,19 +62,10 @@ export default function DiscoveryForm({
     discoveryStateProp ?? null,
   );
 
-  const [analysis, setAnalysis] = useState<AIResponse>({
-    audience: false,
-    problem: false,
-    idea: false,
-    stage: false,
-  });
+  const [analysis, setAnalysis] = useState<BuildAnalysis>(EMPTY_BUILD_ANALYSIS);
 
-  const [currentStateAnalysis, setCurrentStateAnalysis] = useState({
-    user: false,
-    capability: false,
-    reason: false,
-    limitations: false,
-  });
+  const [currentStateAnalysis, setCurrentStateAnalysis] =
+    useState<ScaleAnalysis>(EMPTY_SCALE_ANALYSIS);
   const [saving, setSaving] = useState(false);
   const isScale = proposal?.lead?.build_scale === "scale";
 
@@ -146,7 +145,7 @@ export default function DiscoveryForm({
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
           Before we meet
         </h1>
-        <p className="text-body text-text/85">
+        <p className="text-body text-text/75">
           Add as much as you can before our call on{" "}
           <span className="font-semibold text-neutralOne">{callDate}</span>.
         </p>
@@ -158,15 +157,10 @@ export default function DiscoveryForm({
             title="Requirement Overview"
             value={state.description}
             onChange={updateField("description")}
-            endpoint="/debounce?type=idea"
+            endpoint={debounceEndpoint("build")}
             analysis={analysis}
             setAnalysis={setAnalysis}
-            tips={[
-              { key: "audience", text: "Who is your target audience?" },
-              { key: "problem", text: "What problem are you solving?" },
-              { key: "idea", text: "Describe what your product does." },
-              { key: "stage", text: "What stage is your business in?" },
-            ]}
+            tips={BUILD_TIPS}
             placeholder="Describe the main requirements..."
             readOnly={readOnly}
           />
@@ -208,15 +202,10 @@ export default function DiscoveryForm({
                 title="Current system"
                 value={state.currentState}
                 onChange={updateField("currentState")}
-                endpoint="/debounce?type=current-state"
+                endpoint={debounceEndpoint("scale")}
                 analysis={currentStateAnalysis}
                 setAnalysis={setCurrentStateAnalysis}
-                tips={[
-                  { key: "user", text: "Who will use the system?" },
-                  { key: "capability", text: "What capabilities exist?" },
-                  { key: "reason", text: "Why are you looking to scale now?" },
-                  { key: "limitations", text: "What are the current limitations?" },
-                ]}
+                tips={SCALE_TIPS}
                 placeholder="Current resources, tools..."
                 readOnly={readOnly}
               />

@@ -15,10 +15,16 @@ type Props<T> = {
   endpoint: string;
   analysis: T;
   setAnalysis: (val: T) => void;
-  tips: Tip<T>[];
+  tips: ReadonlyArray<Tip<T>>;
   placeholder: string;
   readOnly?: boolean;
 };
+
+function allFalse<T extends Record<string, boolean>>(analysis: T): T {
+  return Object.fromEntries(
+    Object.keys(analysis).map((key) => [key, false]),
+  ) as T;
+}
 
 export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
   title,
@@ -44,11 +50,12 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
         value={value}
         onChange={onChange}
         endpoint={endpoint}
+        emptyAnalysis={allFalse(analysis)}
         onAnalysis={(data) => setAnalysis(data as unknown as T)}
         placeholder={placeholder}
         wait={2000}
         readOnly={readOnly}
-        className="min-h-28 resize-y text-smalltext text-text placeholder:text-text/50"
+        className="min-h-28 resize-y text-smalltext text-text placeholder:text-text/75"
       />
 
       <div
@@ -67,8 +74,8 @@ export function AnalyzedTextareaSection<T extends Record<string, boolean>>({
           const isDone = analysis[tip.key];
           return (
             <li key={tip.key as string} className="flex items-start gap-2 text-smalltext">
-              <Check className={`mt-0.5 size-4 ${isDone ? "text-neutralOne" : "text-text/40"}`} />
-              <span className={isDone ? "text-text" : "text-text/60"}>{tip.text}</span>
+              <Check className={`mt-0.5 size-4 ${isDone ? "text-accentOne" : "text-text/75"}`} />
+              <span className={isDone ? "text-text" : "text-text/75"}>{tip.text}</span>
             </li>
           );
         })}

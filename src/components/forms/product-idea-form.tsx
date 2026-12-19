@@ -1,25 +1,73 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import type { FormStep } from "../utils/interfaces";
 import { AIAnalyzedTextarea } from "./AIAnalyzedTextarea";
 import { NextButton } from "../landing/components/NextFormButton";
+import { Slider } from "../ui/slider2";
 import { QuestionField } from "../technical-review/QuestionField";
 import type { AnswerValue, Question } from "../technical-review/types";
+import type { IntakePath } from "../landing/engagementPath";
+import {
+  EMPTY_ANALYSIS_BY_PATH,
+  TIPS_BY_PATH,
+  debounceEndpoint,
+  type IdeaAnalysis,
+} from "./ideaAnalysis";
 
-const STAGE_QUESTION: Question = {
-  id: "stage",
-  text: "Has work started on your product yet?",
-  type: "single",
-  required: true,
-  options: [
-    { value: "idea", label: "Just an idea — haven't started building" },
-    { value: "building", label: "Building — work has started, not yet in users' hands" },
-    { value: "mvp", label: "MVP — live with early users or customers" },
-    { value: "scaling", label: "Scaling — growing usage, team or customers" },
+const STAGE_OPTIONS: Record<
+  IntakePath,
+  ReadonlyArray<{ value: string; title: string; label: string }>
+> = {
+  build: [
+    { value: "idea", title: "Just an idea", label: "Haven't started building" },
+    { value: "building", title: "Building", label: "Work has started, not yet in users' hands" },
+    { value: "mvp", title: "MVP", label: "Live with early users or customers" },
+  ],
+  streamline: [
+    { value: "idea", title: "Brainstorming", label: "Finding opportunities to automate" },
+    { value: "building", title: "Exploring", label: "Looking for the right delivery partner" },
+    { value: "scaling", title: "Maintaining", label: "Fix and enhance existing systems" },
+  ],
+  scale: [
+    { value: "idea", title: "Brainstorming", label: "Finding opportunities to automate" },
+    { value: "building", title: "Exploring", label: "Looking for the right delivery partner" },
+    { value: "scaling", title: "Maintaining", label: "Fix and enhance existing systems" },
   ],
 };
+
+const TEXTAREA_LABELS: Record<IntakePath, string> = {
+  build: "Tell us what you're working on",
+  streamline: "How can we help scale your business?",
+  scale: "How can we scale your delivery?",
+};
+
+const PAGE_TITLES: Record<IntakePath, string> = {
+  build: "Describe your idea",
+  streamline: "What needs automation?",
+  scale: "Where's the friction?",
+};
+
+const STAGE_QUESTIONS: Record<IntakePath, string> = {
+  build: "Has work started on your product yet?",
+  streamline: "What stage are you in of your discovery",
+  scale: "Has work started on your product yet?",
+};
+
+function stageQuestionForPath(path: IntakePath): Question {
+  return {
+    id: "stage",
+    text: STAGE_QUESTIONS[path],
+    type: "single",
+    required: true,
+    options: STAGE_OPTIONS[path].map((option) => ({
+      value: option.value,
+      title: option.title,
+      label: option.label,
+    })),
+  };
+}
 
 type ProductIdeaFormProps = Readonly<{
   setCurrentStep: (step: FormStep) => void;
@@ -27,15 +75,13 @@ type ProductIdeaFormProps = Readonly<{
   setProductIdea: (value: string) => void;
   stage: string;
   setStage: (value: string) => void;
+  path?: IntakePath;
   saving?: boolean;
+  budgetRange: readonly [number, number];
+  setBudgetRange: (value: readonly [number, number]) => void;
+  timelineRange: readonly [number, number];
+  setTimelineRange: (value: readonly [number, number]) => void;
 }>;
-
-export type AIResponse = {
-  audience: boolean;
-  problem: boolean;
-  idea: boolean;
-  stage: boolean;
-};
 
 export function ProductIdeaForm({
   setCurrentStep,
@@ -43,19 +89,34 @@ export function ProductIdeaForm({
   setProductIdea,
   stage,
   setStage,
+  path = "build",
   saving = false,
+  budgetRange,
+  setBudgetRange,
+  timelineRange,
+  setTimelineRange,
 }: ProductIdeaFormProps) {
-  const [analysis, setAnalysis] = useState<AIResponse>({
-    audience: false,
-    problem: false,
-    idea: false,
-    stage: false,
-  });
+  const emptyAnalysis = EMPTY_ANALYSIS_BY_PATH[path];
+  const [analysis, setAnalysis] = useState<IdeaAnalysis>(emptyAnalysis);
   const [showMissing, setShowMissing] = useState(false);
+  const stageQuestion = useMemo(() => stageQuestionForPath(path), [path]);
+  const visibleStageValues = useMemo(
+    () => new Set(stageQuestion.options?.map((option) => option.value) ?? []),
+    [stageQuestion],
+  );
 
+  useEffect(() => {
+    if (stage && !visibleStageValues.has(stage)) setStage("");
+  }, [stage, setStage, visibleStageValues]);
+
+  useEffect(() => {
+    setAnalysis(EMPTY_ANALYSIS_BY_PATH[path]);
+  }, [path]);
+
+  const tips = TIPS_BY_PATH[path];
   const passedCount = Object.values(analysis).filter(Boolean).length;
-  const progress = Math.round((passedCount / 4) * 100);
-  const canProceed = passedCount >= 2 && stage.length > 0;
+  const progress = Math.round((passedCount / tips.length) * 100);
+  const canProceed = passedCount >= 2 && stage.length > 0 && visibleStageValues.has(stage);
 
   const handleNext = () => {
     if (!stage) {
@@ -64,16 +125,9 @@ export function ProductIdeaForm({
       return;
     }
     if (canProceed) {
-      setCurrentStep("company");
+      setCurrentStep("calendar");
     }
   };
-
-  const tips = [
-    { key: "audience", text: "Who is your target audience?" },
-    { key: "problem", text: "What problem are you solving?" },
-    { key: "idea", text: "Describe what your product does." },
-    { key: "stage", text: "What stage is your business in?" },
-  ];
 
   return (
     <form
@@ -86,32 +140,36 @@ export function ProductIdeaForm({
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-[0.2em]">Your product</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
-          Describe your product idea
+          {PAGE_TITLES[path]}
         </h1>
-        <p className="text-body text-text/85">
+        <p className="text-body text-text/75">
           Tell us about your vision, and we&apos;ll bring it to life.
         </p>
       </header>
 
       <QuestionField
-        question={STAGE_QUESTION}
+        question={stageQuestion}
         answers={{ stage }}
         onChange={(_id: string, value: AnswerValue) => {
           setShowMissing(false);
           setStage(typeof value === "string" ? value : "");
         }}
         missing={showMissing && !stage}
+        columns={3}
       />
 
       <div className="space-y-4">
+        <p className="text-body font-semibold text-text">{TEXTAREA_LABELS[path]}</p>
         <AIAnalyzedTextarea
           value={productIdea}
           onChange={setProductIdea}
-          endpoint="/debounce?type=idea"
+          endpoint={debounceEndpoint(path)}
+          emptyAnalysis={emptyAnalysis}
           onAnalysis={setAnalysis}
-          placeholder="Describe your software product idea..."
+          placeholder=""
           wait={500}
-          className="min-h-28 resize-y text-smalltext text-text placeholder:text-text/50"
+          rows={4}
+          className="!min-h-24 resize-y text-smalltext text-text placeholder:text-text/75"
         />
         <div
           className="h-1.5 w-full bg-text/10"
@@ -125,15 +183,59 @@ export function ProductIdeaForm({
         </div>
         <ul className="space-y-2">
           {tips.map((tip) => {
-            const isDone = analysis[tip.key as keyof AIResponse];
+            const isDone = Boolean(analysis[tip.key as string]);
             return (
               <li key={tip.key} className="flex items-start gap-2 text-smalltext">
-                <Check className={`mt-0.5 size-4 ${isDone ? "text-neutralOne" : "text-text/40"}`} />
-                <span className={isDone ? "text-text" : "text-text/60"}>{tip.text}</span>
+                <Check className={`mt-0.5 size-4 ${isDone ? "text-accentOne" : "text-text/75"}`} />
+                <span className={isDone ? "text-text" : "text-text/75"}>{tip.text}</span>
               </li>
             );
           })}
         </ul>
+      </div>
+
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+        <fieldset className="space-y-3">
+          <legend className="text-body font-semibold text-text">Projected Monthly Budget</legend>
+          <Slider
+            sharp
+            min={200}
+            max={20000}
+            step={200}
+            value={budgetRange}
+            onValueChange={(value) => setBudgetRange(value as [number, number])}
+          />
+          <div className="flex items-center justify-between text-smalltext">
+            <span className="font-bold text-text">${budgetRange[0].toLocaleString()}</span>
+            <span className="text-text/75">to</span>
+            <span className="font-bold text-text">
+              ${budgetRange[1].toLocaleString()}
+              {budgetRange[1] >= 20000 ? "+" : ""}
+            </span>
+          </div>
+        </fieldset>
+
+        <fieldset className="space-y-3">
+          <legend className="text-body font-semibold text-text">Estimated Project Timeline</legend>
+          <Slider
+            sharp
+            min={1}
+            max={24}
+            step={1}
+            value={timelineRange}
+            onValueChange={(value) => setTimelineRange(value as [number, number])}
+          />
+          <div className="flex items-center justify-between text-smalltext">
+            <span className="font-bold text-text">
+              {timelineRange[0]} month{timelineRange[0] > 1 ? "s" : ""}
+            </span>
+            <span className="text-text/75">to</span>
+            <span className="font-bold text-text">
+              {timelineRange[1]} month{timelineRange[1] > 1 ? "s" : ""}
+              {timelineRange[1] >= 24 ? "+" : ""}
+            </span>
+          </div>
+        </fieldset>
       </div>
 
       <NextButton

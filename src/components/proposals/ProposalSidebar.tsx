@@ -26,7 +26,7 @@ export default function ProposalSidebar({
         "
       >
         <div className="shrink-0 border-b border-text/10 px-4 py-3 lg:px-5">
-          <h2 className="text-smalltext font-title font-semibold uppercase tracking-wider text-text/80">
+          <h2 className="text-smalltext font-title font-semibold uppercase tracking-wider text-text/75">
             Contents
           </h2>
         </div>
@@ -43,7 +43,7 @@ export default function ProposalSidebar({
                 type="button"
                 onClick={() => onSelect(key)}
                 className="
-                  w-full px-2 py-2 text-left text-smalltext text-text/80
+                  w-full px-2 py-2 text-left text-smalltext text-text/75
                   transition-colors hover:bg-text/5 hover:text-neutralOne
                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentOne
                 "

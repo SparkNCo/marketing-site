@@ -16,7 +16,7 @@ const FastTrackSection: React.FC<HeroSectionProps> = ({ setMode }) => {
       </h1>
 
       <p className="mt-4 mb-10 w-full max-w-[650px] px-4 text-center text-body font-normal leading-snug text-base">
-        Modernize your software development process and ignite your business
+        Streamline your software development process and ignite your business
         potential.
       </p>
 

@@ -10,7 +10,7 @@ export default function StringRenderer({ data, setData, isEditing }: any) {
   }
 
   return (
-    <p className="text-body leading-relaxed text-text/85">
+    <p className="text-body leading-relaxed text-text/75">
       {data}
     </p>
   );

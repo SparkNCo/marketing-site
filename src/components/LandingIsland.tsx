@@ -11,7 +11,6 @@ import Footer from "./Footer";
 import SquaresGridLayout from "./layouts/GridLayout";
 import { useResponsiveCellSize } from "./utils/useResponsiveCellSize";
 import DonutChatSection from "./landing/DonutChatSection";
-import type { EngagementPath } from "./landing/engagementPath";
 
 /** Flip between the centered hero and the original side-by-side hero. */
 export const HERO_VERSION = "current" as "v1" | "current";
@@ -31,6 +30,8 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   goToFormSlide,
   goToFormFade,
   goToFormCover,
+  selectedPath = null,
+  onSelectPath,
 }) => {
   const [isMobile, setIsMobile] = useState(false);
   /** Process section uses the stacked mobile layout through tablet (< lg). */
@@ -39,9 +40,8 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([
     "Integrated SDLC",
   ]);
-  const [engagementPath, setEngagementPath] = useState<EngagementPath | null>(
-    null,
-  );
+  const engagementPath = selectedPath;
+  const setEngagementPath = onSelectPath ?? (() => {});
 
   useEffect(() => {
     const checkScreen = () => {

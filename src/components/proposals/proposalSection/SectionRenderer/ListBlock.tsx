@@ -114,7 +114,7 @@ export default function ListBlock({
               ) : (
                 <>
                   <h4 className="font-semibold">{item.title}</h4>
-                  <p className="text-smalltext text-text/70">
+                  <p className="text-smalltext text-text/75">
                     {item.content}
                   </p>
                 </>

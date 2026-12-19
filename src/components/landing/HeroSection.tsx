@@ -10,14 +10,14 @@ const PATHS = [
       "Take your idea or AI prototype to production, so it works in the real world, with real users.",
   },
   {
-    title: "Modernize",
+    title: "Streamline",
     description:
-      "Deploy systems that take your business to the next level, without the engineering burden.",
+      "Automate workflows and systems that elevate your business, without the engineering burden.",
   },
   {
     title: "Scale",
     description:
-      "Multiply your team's speed and visibility with structured AI delivery and forward-deployed engineers.",
+      "Multiply your team's efficiency with structured AI delivery and forward-deployed engineers.",
   },
 ] as const;
 
@@ -55,10 +55,10 @@ const HeroSection: React.FC<
   };
 
   return (
-    <main className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8">
+    <main style={{minHeight: "calc(100vh - 150px)"}} className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8">
       <section
         data-header="light"
-        className="relative mt-[25px] flex w-full max-w-[640px] flex-col items-center pb-8 text-center"
+        className="relative mt-[25px] flex w-full max-w-[640px] flex-col items-center pb-8 text-center justify-center"
       >
         <div className="flex w-full flex-col items-center">
           <h1 className="mb-2 max-w-[520px] text-center font-display text-largeBody font-extrabold leading-tight tracking-tight text-base md:text-heading1">

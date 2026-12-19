@@ -1,14 +1,7 @@
 "use client";
 
 import type { FormStep } from "./interfaces";
-
-const STEP_ORDER: FormStep[] = [
-  "contact",
-  "product",
-  "company",
-  "calendar",
-  "success",
-];
+import { FORM_STEPS } from "./formPage";
 
 type AnimatedStepperProps = Readonly<{
   currentStep: number;
@@ -19,7 +12,7 @@ type AnimatedStepperProps = Readonly<{
 function stepClass(isActive: boolean, isCompleted: boolean) {
   if (isActive) return "border-accentOne bg-accentOne text-base";
   if (isCompleted) return "border-accentOne text-accentOne";
-  return "border-text/30 text-text/50";
+  return "border-text/75 text-text/75";
 }
 
 export default function AnimatedStepper(props: AnimatedStepperProps) {
@@ -30,16 +23,16 @@ export default function AnimatedStepper(props: AnimatedStepperProps) {
         const isActive = stepNumber === props.currentStep + 1;
         const isCompleted = stepNumber < props.currentStep + 1;
         const isDisabled =
-          STEP_ORDER[props.currentStep] === "success" || index >= props.currentStep;
+          FORM_STEPS[props.currentStep] === "success" || index >= props.currentStep;
 
         return (
           <div key={stepNumber} className="flex items-center">
             <button
               type="button"
               onClick={() => {
-                if (STEP_ORDER[props.currentStep] === "success") return;
+                if (FORM_STEPS[props.currentStep] === "success") return;
                 if (index >= props.currentStep) return;
-                props.setCurrentStep(STEP_ORDER[index]);
+                props.setCurrentStep(FORM_STEPS[index]);
               }}
               disabled={isDisabled}
               aria-current={isActive ? "step" : undefined}

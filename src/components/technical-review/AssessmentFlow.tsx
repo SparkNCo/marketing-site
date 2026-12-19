@@ -44,7 +44,7 @@ const buttonClass =
   "px-6 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-40";
 const nextButtonClass =
   "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
-const linkClass = "text-sm text-text/60 underline hover:text-neutralOne";
+const linkClass = "text-sm text-text/75 underline";
 
 const str = (v: AnswerValue | undefined) => (typeof v === "string" ? v.trim() : "");
 const TECH_STAGES = new Set(["building", "mvp", "scaling"]);
@@ -656,7 +656,7 @@ function StartOverDialog({
       <AlertDialogContent className="rounded-none border-text/20 bg-base p-6 text-text font-body sm:p-8">
         <AlertDialogHeader className="gap-3">
           <AlertDialogTitle className="text-heading2 font-bold text-text">Start a new assessment?</AlertDialogTitle>
-          <AlertDialogDescription className="text-smalltext text-text/80">
+          <AlertDialogDescription className="text-smalltext text-text/75">
             Your current answers will be cleared and you'll start again from the first step.
             {signedIn && " You'll stay signed in."}
           </AlertDialogDescription>
@@ -733,7 +733,7 @@ function IntakePage({
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-[0.2em] text-text">A quick introduction</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">{title}</h1>
-        {copy && <p className="text-body text-text/85">{copy}</p>}
+        {copy && <p className="text-body text-text/75">{copy}</p>}
       </header>
 
       {/* Locked while saving, so what's sent is what's on screen. */}
@@ -980,7 +980,7 @@ function IntakeWizard({
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-[0.2em] text-text">{stepMeta.kicker}</p>
         <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">{stepMeta.title}</h1>
-        <p className="text-body text-text/85">{stepMeta.body}</p>
+        <p className="text-body text-text/75">{stepMeta.body}</p>
       </header>
 
       <fieldset

@@ -65,7 +65,7 @@ export default function CtaProposal({
           <h2 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Ready to build
           </h2>
-          <p className="text-body text-text/85">
+          <p className="text-body text-text/75">
             Launch your product with Spark & Co&apos;s fully managed software delivery.
           </p>
         </header>

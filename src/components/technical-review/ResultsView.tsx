@@ -101,17 +101,17 @@ function FindingCard({ finding }: Readonly<{ finding: Finding }>) {
   return (
     <article className="space-y-3 border border-text/15 p-5">
       <h3 className="text-body font-bold text-text">{finding.title}</h3>
-      <p className="text-smalltext text-text/85">
+      <p className="text-smalltext text-text/75">
         {finding.explanation} {finding.whyItMatters}
       </p>
       <div className="space-y-2">
-        <p className="text-sm text-text/60">Fix prompt — paste into Cursor, Lovable or Claude:</p>
-        <pre className="whitespace-pre-wrap bg-text/5 p-3 text-sm text-text/90">{finding.fixPrompt}</pre>
+        <p className="text-sm text-text/75">Fix prompt — paste into Cursor, Lovable or Claude:</p>
+        <pre className="whitespace-pre-wrap bg-text/5 p-3 text-sm text-text/75">{finding.fixPrompt}</pre>
         <button type="button" className="text-sm font-semibold text-neutralOne hover:underline" onClick={copy}>
           {copied ? "Copied" : "Copy prompt"}
         </button>
       </div>
-      <p className="text-sm text-text/60">{finding.engineerNote}</p>
+      <p className="text-sm text-text/75">{finding.engineerNote}</p>
     </article>
   );
 }
@@ -128,7 +128,7 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
       <p className="text-body text-text md:text-heading2">{results.invite}</p>
       <div className="space-y-2">
         <h3 className="text-body font-bold text-neutralOne">{primary.title}</h3>
-        <p className="text-smalltext text-text/85">{primary.description}</p>
+        <p className="text-smalltext text-text/75">{primary.description}</p>
         <button type="button" className={primaryButtonClass} onClick={() => book(primary)}>
           Book a time
         </button>
@@ -137,7 +137,7 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
         <div className="space-y-2 border-t border-text/10 pt-4">
           {secondary.map((offer) => (
             <div key={offer.id} className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-smalltext text-text/85">
+              <p className="text-smalltext text-text/75">
                 <span className="font-semibold text-text">{offer.title}</span> — {offer.description}
               </p>
               <button type="button" className={buttonClass} onClick={() => book(offer)}>
@@ -160,12 +160,12 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
   return (
     <>
       <header className="space-y-2">
-        <p className="text-smalltext uppercase tracking-[0.2em] text-text/60">{STAGE_COPY[results.stage]}</p>
+        <p className="text-smalltext uppercase tracking-[0.2em] text-text/75">{STAGE_COPY[results.stage]}</p>
         <p className="text-[64px] font-bold leading-none text-neutralOne md:text-[88px]">
           {result.overall}
-          <span className="text-heading2 text-text/50">/100</span>
+          <span className="text-heading2 text-accentTwo">/100</span>
         </p>
-        <p className="text-smalltext text-text/60">Measured against what matters at your stage, not against bigger products.</p>
+        <p className="text-smalltext text-text/75">Measured against what matters at your stage, not against bigger products.</p>
       </header>
 
       {result.flags.length > 0 && (
@@ -211,7 +211,7 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
       )}
 
       <Section title={`Coming up: ${results.nextStage.title}`}>
-        <ul className="list-disc space-y-1 pl-5 text-smalltext text-text/85">
+        <ul className="list-disc space-y-1 pl-5 text-smalltext text-text/75">
           {results.nextStage.items.map((i) => (
             <li key={i}>{i}</li>
           ))}
@@ -220,7 +220,7 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
 
       {results.overflow.length > 0 && (
         <Section title="Also worth checking">
-          <ul className="list-disc space-y-1 pl-5 text-smalltext text-text/85">
+          <ul className="list-disc space-y-1 pl-5 text-smalltext text-text/75">
             {results.overflow.map((o) => (
               <li key={o.id}>{o.text}</li>
             ))}
@@ -231,7 +231,7 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
       {aiModules.length > 0 && (
         <Section title="Why we asked some extra questions">
           {aiModules.map((m) => (
-            <p key={m.id} className="text-smalltext text-text/85">
+            <p key={m.id} className="text-smalltext text-text/75">
               <strong className="text-text">{m.label}:</strong> {m.reason}
             </p>
           ))}
@@ -239,7 +239,7 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
       )}
 
       {result.complianceAsked && (
-        <p className="text-sm text-text/50">
+        <p className="text-sm text-accentTwo">
           The compliance questions are a checklist, not legal advice. Check with a lawyer what applies to you.
         </p>
       )}
@@ -265,7 +265,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
               &ldquo;{profile.product}&rdquo;
             </blockquote>
           )}
-          {profile.audience && <p className="text-smalltext text-text/70">For {profile.audience}</p>}
+          {profile.audience && <p className="text-smalltext text-text/75">For {profile.audience}</p>}
           {profile.tags.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label="Scope">
               {profile.tags.map((t) => (
@@ -280,7 +280,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
         <dl className="divide-y divide-text/10">
           {profile.rows.map((r) => (
             <div key={r.id} className="grid grid-cols-1 gap-1 px-6 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6 md:px-8">
-              <dt className="flex items-center gap-3 text-sm text-text/70">
+              <dt className="flex items-center gap-3 text-sm text-text/75">
                 <span
                   className={`size-2.5 shrink-0 rounded-full ${TONE[r.tone]?.dot ?? ""}`}
                   title={TONE[r.tone]?.label || undefined}
@@ -298,7 +298,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
           ))}
         </dl>
       </div>
-      <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-text/50">
+      <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-accentTwo">
         <span className="flex items-center gap-2">
           <span className="size-2.5 rounded-full bg-emerald-400" aria-hidden="true" /> Looks good
         </span>
@@ -318,7 +318,7 @@ function IdeaView({ results }: Readonly<{ results: IdeaResults }>) {
         {results.gaps.map((g) => (
           <article key={g.title} className="space-y-2 border border-text/15 p-5">
             <h3 className="text-body font-bold text-text">{g.title}</h3>
-            <p className="text-smalltext text-text/85">{g.explanation}</p>
+            <p className="text-smalltext text-text/75">{g.explanation}</p>
             <p className="text-smalltext text-text">
               <span className="font-semibold text-neutralOne">Next step:</span> {g.nextStep}
             </p>
@@ -375,7 +375,7 @@ function AgentsMd({ content }: Readonly<{ content: string }>) {
   }
   return (
     <Section title="Your AGENTS.md">
-      <p className="text-smalltext text-text/85">
+      <p className="text-smalltext text-text/75">
         Save this as <code className="bg-text/10 px-1.5 py-0.5">AGENTS.md</code> in the root of your repository. Cursor, Claude
         Code, Codex, Copilot and other AI coding agents read it, so they follow these rules and know about the gaps above.
       </p>
@@ -387,7 +387,7 @@ function AgentsMd({ content }: Readonly<{ content: string }>) {
           Download
         </button>
       </div>
-      <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap bg-text/5 p-4 text-sm text-text/90">{content}</pre>
+      <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap bg-text/5 p-4 text-sm text-text/75">{content}</pre>
     </Section>
   );
 }

@@ -11,7 +11,7 @@ export const LoginRequire = () => {
           <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">
             Login required
           </h1>
-          <p className="text-body text-text/85">
+          <p className="text-body text-text/75">
             Sign in or create an account to view and edit this proposal.
           </p>
         </header>
