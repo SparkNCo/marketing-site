@@ -732,7 +732,7 @@ function IntakePage({
     >
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-[0.2em] text-text">A quick introduction</p>
-        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">{title}</h1>
+        <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">{title}</h1>
         {copy && <p className="text-body text-text/75">{copy}</p>}
       </header>
 
@@ -979,7 +979,7 @@ function IntakeWizard({
 
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-[0.2em] text-text">{stepMeta.kicker}</p>
-        <h1 className="text-heading1 font-bold leading-tight text-text md:text-[48px]">{stepMeta.title}</h1>
+        <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">{stepMeta.title}</h1>
         <p className="text-body text-text/75">{stepMeta.body}</p>
       </header>
 
