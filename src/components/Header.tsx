@@ -62,7 +62,7 @@ export default function Header({
 
         {/* Title */}
         <h1
-          className={`text-body sm:text-heading2 font-display font-extrabold z-10 tracking-tight ${
+          className={`text-body sm:text-heading2 font-logo z-10 tracking-tight ${
             mode === "dark" ? "text-base" : "text-text"
           }`}
         >

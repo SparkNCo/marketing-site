@@ -11,7 +11,7 @@ const FastTrackSection: React.FC<HeroSectionProps> = ({ setMode }) => {
       ref={sectionRef}
       className="flex flex-col items-center justify-center bg-transparent text-center py-24 h-[900px] md:min-h-[1100px]"
     >
-      <h1 className="font-bold tracking-tight text-base leading-tight text-largeBody md:text-heading1 ">
+      <h1 className="tracking-tight text-base leading-tight text-largeBody md:text-heading1 ">
         Fast Track Your Success
       </h1>
 

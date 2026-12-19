@@ -101,9 +101,9 @@ function FAQSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-largeBody md:text-heading1 text-text text-center font-title">
+          <h1 className="text-largeBody md:text-heading1 text-center tracking-tight text-text leading-tight">
             Frequently Asked Questions
-          </h2>
+          </h1>
           <p className="mt-4 mb-10 w-full max-w-[650px] mx-auto text-center text-body font-normal leading-snug text-text">
             Everything you need to know about working with us, from ownership
             and security to delivery and pricing.

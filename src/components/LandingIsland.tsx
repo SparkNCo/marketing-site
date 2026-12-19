@@ -32,6 +32,7 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   goToFormCover,
   selectedPath = null,
   onSelectPath,
+  bannerHeight = 0,
 }) => {
   const [isMobile, setIsMobile] = useState(false);
   /** Process section uses the stacked mobile layout through tablet (< lg). */
@@ -59,7 +60,12 @@ const LandingIsland: React.FC<LandingIslandProps> = ({
   return (
     <div className="bg-transparent ">
       <div id="landing-hero" className={HERO_VERSION === "current" ? "bg-text" : undefined}>
-        <div className="relative top-0 left-0 w-full h-[120px] bg-text z-20" />
+        <div
+          className="relative top-0 left-0 w-full bg-text z-20"
+          style={{
+            height: Math.max(120, bannerHeight > 0 ? bannerHeight + 104 : 120),
+          }}
+        />
         {HERO_VERSION === "v1" ? (
           <HeroSectionV1
             setMode={

@@ -6,16 +6,19 @@ import type { EngagementPath } from "./engagementPath";
 const PATHS = [
   {
     title: "Build",
+    headline: "your idea deserves",
     description:
       "Take your idea or AI prototype to production, so it works in the real world, with real users.",
   },
   {
     title: "Streamline",
+    headline: "unlocks your growth",
     description:
       "Automate workflows and systems that elevate your business, without the engineering burden.",
   },
   {
     title: "Scale",
+    headline: "your users can trust",
     description:
       "Multiply your team's efficiency with structured AI delivery and forward-deployed engineers.",
   },
@@ -55,20 +58,31 @@ const HeroSection: React.FC<
   };
 
   return (
-    <main style={{minHeight: "calc(100vh - 150px)"}} className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8">
+    <main
+      style={{ minHeight: "calc(100vh - 120px)" }}
+      className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8"
+    >
       <section
         data-header="light"
-        className="relative mt-[25px] flex w-full max-w-[640px] flex-col items-center pb-8 text-center justify-center"
+        className="relative flex w-full max-w-[500px] flex-col items-center pb-16 text-center justify-center"
       >
         <div className="flex w-full flex-col items-center">
-          <h1 className="mb-2 max-w-[520px] text-center font-display text-largeBody font-extrabold leading-tight tracking-tight text-base md:text-heading1">
-            Ship quality software, quickly
-          </h1>
-          <p className="mb-8 max-w-[500px] text-center text-body leading-snug text-base md:text-heading2">
-            AI-powered speed, proven engineering principles.
+          <p className="mb-5 text-body leading-snug text-base ">
+            Proven engineering principles{" "}
+            <span className="text-accentOne ml-1 text-largeBody align-middle">
+              {" "}
+              /{" "}
+            </span>
+            AI-powered delivery
           </p>
+          <h1 className="text-left w-full font-display leading-tight tracking-tight text-neutralOne text-heading1">
+            The kind of software that...<br/>{" "}
+          </h1>
+          <h1 aria-live="polite" className="mb-8 text-right w-full font-display leading-tight tracking-tight text-neutralOne text-heading1">
+            {activePath.headline}
+          </h1>
           <p className="mb-4 w-full max-w-[500px] text-body text-left leading-snug text-base">
-            What can we help you with today?
+            What can we help you with?
           </p>
           {/* <div className="mb-10 flex items-center justify-center gap-5">
             {[
@@ -89,7 +103,7 @@ const HeroSection: React.FC<
               </div>
             ))}
           </div> */}
-          <div className="mb-6 flex w-full max-w-[500px] flex-col gap-3 pb-10">
+          <div className="mb-6 flex w-full max-w-[500px] flex-col gap-3">
             <div className="flex w-full gap-3">
               {PATHS.map((path, index) => {
                 const selected = index === activeIndex;

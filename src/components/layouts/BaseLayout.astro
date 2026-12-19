@@ -3,6 +3,7 @@ import MetaPixel from "../MetaPixel.astro";
 import Theme from "./Theme.astro";
 /* BaseLayout.astro */
 import { ClientRouter } from "astro:transitions";
+import "../../styles/global.css";
 
 interface Props {
   title: string;
@@ -19,6 +20,10 @@ const { title } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,100..900&display=swap"
       rel="stylesheet"
     />
 
@@ -62,85 +67,8 @@ const { title } = Astro.props;
         }
       }
 
-      /* ---------- Theme ---------- */
-
-      :root {
-        --font-display: "Space Grotesk";
-        --font-title: "Nunito Sans";
-        --font-body: "Nunito Sans";
-
-        .hide-scrollbar {
-          scrollbar-width: none; /* Firefox */
-        }
-
-        .hide-scrollbar::-webkit-scrollbar {
-          display: none; /* Chrome/Safari */
-        }
-      }
-
-      body {
-        margin: 0;
-        background: var(--base);
-        font-family: var(--font-body);
-        font-weight: 400;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6,
-      .text-heading1,
-      .text-heading2 {
-        font-family: var(--font-title);
-        font-weight: 800;
-      }
-
-      .font-medium,
-      .font-semibold,
-      .font-bold {
-        font-weight: 600;
-      }
-
-      .font-light,
-      .font-normal {
-        font-weight: 400;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6,
-      .text-heading1,
-      .text-heading2,
-      h1.font-bold,
-      h2.font-bold,
-      h3.font-bold,
-      h4.font-bold,
-      h5.font-bold,
-      h6.font-bold,
-      .text-heading1.font-bold,
-      .text-heading2.font-bold,
-      .text-heading1.font-semibold,
-      .text-heading2.font-semibold {
-        font-weight: 800;
-      }
-
-      .font-title {
-        font-family: var(--font-title);
-        color: var(--base);
-      }
-
-      .font-display {
-        font-family: var(--font-display);
-        font-weight: 800;
-      }
-
+      .font-title,
       .font-body {
-        font-family: var(--font-body);
         color: var(--base);
       }
     </style>

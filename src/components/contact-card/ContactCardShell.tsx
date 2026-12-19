@@ -125,7 +125,7 @@ export default function ContactCardShell() {
             src="/icon2.svg"
             className="w-[107px] h-[87px] mx-auto"
           />
-          <h1 className="text-center text-heading1 font-semibold leading-none mt-3">
+          <h1 className="text-center text-heading1 font-logo leading-none mt-3">
             spark/co
           </h1>
           <div className="mt-6 mx-auto max-w-[200px] h-9 bg-text text-base flex items-center gap-3 px-3">

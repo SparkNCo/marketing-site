@@ -64,6 +64,7 @@ export interface LandingIslandProps {
   goToFormCover?: () => void;
   selectedPath?: EngagementPath | null;
   onSelectPath?: (path: EngagementPath) => void;
+  bannerHeight?: number;
 }
 
 export interface HeroSectionProps {
