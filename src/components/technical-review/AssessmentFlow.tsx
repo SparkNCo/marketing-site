@@ -731,7 +731,7 @@ function IntakePage({
       }}
     >
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-text">A quick introduction</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-accentThree font-bold">A quick introduction</p>
         <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">{title}</h1>
         {copy && <p className="text-body text-text/75">{copy}</p>}
       </header>
@@ -978,7 +978,7 @@ function IntakeWizard({
       </p>
 
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.2em] text-text">{stepMeta.kicker}</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-accentThree font-bold">{stepMeta.kicker}</p>
         <h1 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">{stepMeta.title}</h1>
         <p className="text-body text-text/75">{stepMeta.body}</p>
       </header>
@@ -996,6 +996,7 @@ function IntakeWizard({
             onChange={onWizardChange}
             missing={missing.has(q.id)}
             hideRequiredMark
+            previewCount={step === 1 ? 6 : undefined}
           />
         ))}
       </fieldset>

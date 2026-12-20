@@ -26,6 +26,7 @@ export default function CookieBanner({
   const app = useContext(AppContext);
   const [localConsent, setLocalConsent] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
+  const [atBottom, setAtBottom] = useState(false);
 
   const controlled = Boolean(onCookieConsentChange);
 
@@ -47,6 +48,27 @@ export default function CookieBanner({
     }, 1000);
 
     return () => clearTimeout(timer);
+  }, [cookieConsent]);
+
+  useEffect(() => {
+    if (cookieConsent) return;
+
+    const updateAtBottom = () => {
+      const scrolledToBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      setAtBottom((current) =>
+        current === scrolledToBottom ? current : scrolledToBottom,
+      );
+    };
+
+    updateAtBottom();
+    window.addEventListener("scroll", updateAtBottom, { passive: true });
+    window.addEventListener("resize", updateAtBottom);
+    return () => {
+      window.removeEventListener("scroll", updateAtBottom);
+      window.removeEventListener("resize", updateAtBottom);
+    };
   }, [cookieConsent]);
 
   const accept = () => {
@@ -77,8 +99,14 @@ export default function CookieBanner({
   };
 
   return (
-    <div className={`cookie-banner ${visible ? "show" : ""}`}>
-      <p>We use analytics cookies to improve your experience.</p>
+    <div
+      className={`cookie-banner ${visible ? "show" : ""} ${atBottom ? "inverted" : ""}`}
+    >
+      <p>
+        We use cookies to improve your experience and analyze site traffic.
+        Choose whether to allow optional cookies or view our{" "}
+        <a href="/privacy-policy">Privacy Policy</a> to learn more.
+      </p>
 
       <div className="actions">
         <button type="button" className="reject" onClick={reject}>

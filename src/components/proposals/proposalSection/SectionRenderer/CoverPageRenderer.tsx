@@ -14,7 +14,7 @@ export default function CoverPageRenderer({ data, setData, isEditing }: any) {
         {entries.map(([key, value]: any) => {
           return (
             <div key={key} className="flex flex-col gap-2 bg-base p-6">
-              <div className="text-sm uppercase tracking-[0.2em] text-text">
+              <div className="text-sm uppercase tracking-[0.2em] text-accentThree font-bold">
                 {key}
               </div>
 

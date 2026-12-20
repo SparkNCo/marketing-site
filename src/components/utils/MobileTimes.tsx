@@ -29,7 +29,7 @@ export const MobileTimes = ({
             className={`border-2 px-3 py-3 text-smalltext font-body transition-colors ${
               selectedSlot?.start === slot.start
                 ? "border-accentOne bg-accentOne font-semibold text-base"
-                : "border-text/30 text-text hover:border-accentOne hover:text-neutralOne"
+                : "border-accentThree/70 text-text hover:border-accentOne hover:text-neutralOne"
             }`}
           >
             {new Date(slot.start).toLocaleTimeString([], {

@@ -99,7 +99,7 @@ export default function CalendlyBooking({
       "border-2 px-4 py-3 text-smalltext font-body transition-colors",
       selected
         ? "border-accentOne bg-accentOne font-semibold text-base"
-        : "border-text/30 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
+        : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
     ].join(" ");
 
   return (

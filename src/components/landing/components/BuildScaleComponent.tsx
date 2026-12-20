@@ -46,7 +46,7 @@ const Card = ({
       ${
         isSelected
           ? "border-accentOne bg-accentOne text-base"
-          : "border-text/30 bg-transparent text-text hover:border-accentOne hover:text-neutralOne"
+          : "border-accentThree/70 bg-transparent text-text hover:border-accentOne hover:text-neutralOne"
       }
     `}
     whileTap={{ scale: 0.97 }}

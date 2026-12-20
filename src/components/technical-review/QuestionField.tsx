@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { AnswerValue, Answers, Question } from "./types";
 import { questionText } from "./conditions";
 
@@ -13,7 +14,7 @@ function choiceClass(selected: boolean) {
     "flex flex-col justify-start px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
     selected
       ? "border-accentOne bg-accentOne text-base font-semibold"
-      : "border-text/30 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
+      : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
   ].join(" ");
 }
 
@@ -28,6 +29,8 @@ type Props = {
   // The intake steps say what's needed in the question itself.
   hideRequiredMark?: boolean;
   columns?: 2 | 3;
+  // Show this many options first, with Load more for the rest.
+  previewCount?: number;
 }
 
 export function QuestionField({
@@ -39,9 +42,11 @@ export function QuestionField({
   missing = false,
   hideRequiredMark = false,
   columns = 2,
+  previewCount,
 }: Readonly<Props>) {
   const value = answers[q.id];
   const labelId = `${q.id}-label`;
+  const [optionsExpanded, setOptionsExpanded] = useState(false);
 
   const toggle = (option: string) => {
     const current = Array.isArray(value) ? value : [];
@@ -134,7 +139,7 @@ export function QuestionField({
 
       {q.type === "multi" && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-labelledby={labelId}>
-          {q.options?.map((o) => {
+          {visibleMultiOptions(q.options, value, previewCount, optionsExpanded).map((o) => {
             const selected = Array.isArray(value) && value.includes(o.value);
             return (
               <button
@@ -149,9 +154,56 @@ export function QuestionField({
               </button>
             );
           })}
-          <p className="text-sm text-accentTwo sm:col-span-2">Pick all that apply.</p>
+          <div className="flex items-center justify-between gap-3 sm:col-span-2">
+            <p className="text-sm text-accentTwo">Pick all that apply.</p>
+            {canLoadMoreOptions(q.options, value, previewCount, optionsExpanded) && (
+              <button
+                type="button"
+                className="bg-accentThree px-3 py-1.5 text-sm text-neutralOne"
+                onClick={() => setOptionsExpanded(true)}
+              >
+                Load more
+              </button>
+            )}
+          </div>
         </div>
       )}
     </fieldset>
   );
+}
+
+function selectedValues(value: AnswerValue | undefined) {
+  return Array.isArray(value) ? value : [];
+}
+
+function hasHiddenSelection(
+  options: Question["options"],
+  value: AnswerValue | undefined,
+  previewCount: number | undefined,
+) {
+  if (previewCount == null || !options) return false;
+  const selected = selectedValues(value);
+  return options.slice(previewCount).some((option) => selected.includes(option.value));
+}
+
+function canLoadMoreOptions(
+  options: Question["options"],
+  value: AnswerValue | undefined,
+  previewCount: number | undefined,
+  expanded: boolean,
+) {
+  if (previewCount == null || !options || expanded) return false;
+  if (options.length <= previewCount) return false;
+  return !hasHiddenSelection(options, value, previewCount);
+}
+
+function visibleMultiOptions(
+  options: Question["options"],
+  value: AnswerValue | undefined,
+  previewCount: number | undefined,
+  expanded: boolean,
+) {
+  if (!options) return [];
+  if (!canLoadMoreOptions(options, value, previewCount, expanded)) return options;
+  return options.slice(0, previewCount);
 }

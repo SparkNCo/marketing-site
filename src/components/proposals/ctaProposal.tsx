@@ -61,7 +61,7 @@ export default function CtaProposal({
     <div className="mt-10">
       <section className="space-y-6 border-2 border-accentOne/60 p-6 md:p-8">
         <header className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.2em] text-text">Next step</p>
+          <p className="text-sm uppercase tracking-[0.2em] text-accentThree font-bold">Next step</p>
           <h2 className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">
             Ready to build
           </h2>

@@ -162,7 +162,7 @@ export function ChecklistHome({
           <h2 id="contents-heading" className="text-heading2 font-bold text-text">
             Table of contents
           </h2>
-          <span className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-text/75">
+          <span className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-accentThree font-bold/75">
             {updating && <Spinner className="size-3.5 text-neutralOne" />}
             {updating ? "Updating your checklist…" : `${pad(sections.length)} topics`}
           </span>
@@ -259,7 +259,7 @@ export function SectionView({
       </button>
 
       <header className="space-y-3">
-        <p className="flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-text/75">
+        <p className="flex items-center gap-3 text-sm uppercase tracking-[0.2em] text-accentThree font-bold/75">
           Assessment <span className="h-px w-8 bg-text/30" aria-hidden="true" /> {pad(index + 1)} / {pad(count)}
         </p>
         <h1 id="section-title" className="text-heading1 font-display font-bold leading-tight tracking-tight text-text">

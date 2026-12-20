@@ -33,7 +33,7 @@ export function SignatureModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-base/60 backdrop-blur-sm">
-      <div className="w-full max-w-xl space-y-6 border-2 border-text/30 bg-base p-6 text-text">
+      <div className="w-full max-w-xl space-y-6 border-2 border-accentThree/70 bg-base p-6 text-text">
         <div className="flex items-center justify-between">
           <h2 className="text-heading2 font-bold text-text">Sign the proposal</h2>
           <button type="button" onClick={onClose} aria-label="Close">
