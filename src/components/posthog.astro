@@ -52,33 +52,58 @@ const POSTHOG_KEY = import.meta.env.POSTHOG_KEY;
             (e.__SV = 1));
         })(document, window.posthog || []);
 
+        // SPA-764: nothing stored before the visitor accepts (memory
+        // persistence: no cookie, no localStorage) and no session recording,
+        // as the cookie policy says. Consent.astro comes first.
+        var accepted = window.sparkConsent && window.sparkConsent.get() === "accepted";
         posthog.init(POSTHOG_KEY, {
           api_host: "https://us.i.posthog.com",
           cookieless_mode: "on_reject",
           opt_out_capturing_by_default: true,
+          persistence: accepted ? "localStorage+cookie" : "memory",
+          disable_session_recording: !accepted,
           heatmaps: true,
         });
       </script>
 
       <script is:inline>
-        function applyPosthogConsent() {
-          if (!window.posthog) {
-            setTimeout(applyPosthogConsent, 50);
-            return;
+        (function () {
+          // A pageview for the page they accepted on: before, it wasn't captured.
+          var countPageview = false;
+
+          // Waits for PostHog's library (set_config isn't in the stub); gives
+          // up after 10 s, e.g. when a blocker stops it.
+          function apply(consent, tries) {
+            tries = tries || 0;
+            if (!window.posthog || !window.posthog.set_config) {
+              if (tries < 200) {
+                setTimeout(function () {
+                  apply(consent, tries + 1);
+                }, 50);
+              }
+              return;
+            }
+            if (consent === "accepted") {
+              window.posthog.set_config({ persistence: "localStorage+cookie", disable_session_recording: false });
+              window.posthog.opt_in_capturing();
+              if (countPageview) window.posthog.capture("$pageview");
+            } else if (consent === "rejected") {
+              window.posthog.opt_out_capturing();
+              window.posthog.set_config({ persistence: "memory", disable_session_recording: true });
+            }
           }
 
-          const consent = localStorage.getItem("cookie_consent");
-
-          if (consent === "accepted") {
-            window.posthog.opt_in_capturing();
+          var consent = window.sparkConsent;
+          if (!consent) return;
+          apply(consent.get());
+          if (!window.__sparkPosthogListening) {
+            window.__sparkPosthogListening = true;
+            consent.onChange(function (value) {
+              countPageview = value === "accepted";
+              apply(value);
+            });
           }
-
-          if (consent === "rejected") {
-            window.posthog.opt_out_capturing();
-          }
-        }
-
-        applyPosthogConsent();
+        })();
       </script>
     </>
   )

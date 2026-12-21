@@ -2,31 +2,52 @@
 // Meta Pixel base code, in every layout's <head> so PageView fires on every
 // page. Assessment campaign pixel (Leads objective). /assessment fires Lead
 // when the initial form is done (see technical-review/AssessmentFlow.tsx).
+//
+// SPA-764: only once the visitor accepts cookies (Consent.astro, which must
+// come first): loaded on the spot when they click Accept, never before. No
+// <noscript> image: without JavaScript there's no way to accept, so it would
+// track without consent.
 const PIXEL_ID = "1223904389851488";
 ---
 
-<!-- Meta Pixel Code -->
 <script is:inline define:vars={{ PIXEL_ID }}>
-  !(function (f, b, e, v, n, t, s) {
-    if (f.fbq) return;
-    n = f.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    };
-    if (!f._fbq) f._fbq = n;
-    n.push = n;
-    n.loaded = !0;
-    n.version = "2.0";
-    n.queue = [];
-    t = b.createElement(e);
-    t.async = !0;
-    t.src = v;
-    s = b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t, s);
-  })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-  fbq("init", PIXEL_ID);
-  fbq("track", "PageView");
+  (function () {
+    function loadPixel() {
+      if (window.fbq) {
+        // Rejected and then accepted again on the same page.
+        window.fbq("consent", "grant");
+        return;
+      }
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", PIXEL_ID);
+      fbq("track", "PageView");
+    }
+
+    var consent = window.sparkConsent;
+    if (!consent) return;
+    if (consent.get() === "accepted") loadPixel();
+    if (!window.__sparkPixelListening) {
+      window.__sparkPixelListening = true;
+      consent.onChange(function (value) {
+        if (value === "accepted") loadPixel();
+        // Accepted earlier on this page: Meta stops sending and storing.
+        else if (window.fbq) window.fbq("consent", "revoke");
+      });
+    }
+  })();
 </script>
-<noscript>
-  <img height="1" width="1" style="display:none" src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`} alt="" />
-</noscript>
-<!-- End Meta Pixel Code -->

@@ -17,13 +17,6 @@ const CHATBASE_CONFIG = {
   domain: "www.chatbase.co",
 };
 
-const MOBILE_BREAKPOINT = 768;
-
-function isMobile(): boolean {
-  if (typeof globalThis.window === "undefined") return false;
-  return globalThis.window.innerWidth < MOBILE_BREAKPOINT;
-}
-
 type ChatbaseWidgetProps = Readonly<{
   cookieConsent: string | null;
 }>;
@@ -37,7 +30,9 @@ export default function ChatbaseWidget({ cookieConsent }: ChatbaseWidgetProps) {
       return;
     }
 
-    if (isMobile() && !cookieConsent) {
+    // SPA-764: the chat sets cookies, so it waits for Accept (it used to
+    // wait only on mobile).
+    if (cookieConsent !== "accepted") {
       return;
     }
 
