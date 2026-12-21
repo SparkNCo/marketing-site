@@ -11,6 +11,10 @@ type SliderProps = Omit<
 > & {
   value?: readonly number[];
   defaultValue?: readonly number[];
+  // Accessible name per thumb, e.g. ["Minimum budget", "Maximum budget"].
+  thumbLabels?: readonly string[];
+  // Spoken value with units, e.g. (v) => `$${v} per month`.
+  formatValue?: (value: number) => string;
 };
 
 function Slider({
@@ -20,6 +24,8 @@ function Slider({
   min = 0,
   max = 100,
   sharp = false,
+  thumbLabels,
+  formatValue,
   ...props
 }: SliderProps & { sharp?: boolean }) {
   const _values = React.useMemo<number[]>(() => {
@@ -68,9 +74,11 @@ function Slider({
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
+          aria-label={thumbLabels?.[index]}
+          aria-valuetext={formatValue ? formatValue(_values[index]) : undefined}
           className={
             sharp
-              ? "block size-4 shrink-0 border-2 border-accentOne bg-accentOne focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              ? "block size-4 shrink-0 border-2 border-accentOne bg-accentOne focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accentThree/60 disabled:pointer-events-none disabled:opacity-50"
               : "block size-5 shrink-0 rounded-full border-2 border-accentOne bg-text shadow-sm transition-[color,box-shadow] hover:ring-4 hover:ring-accentThree/40 focus-visible:ring-4 focus-visible:ring-accentThree/60 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
           }
         />

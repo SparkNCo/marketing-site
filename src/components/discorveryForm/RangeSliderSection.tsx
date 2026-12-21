@@ -33,6 +33,8 @@ export function RangeSliderSection({
         max={max}
         step={step}
         value={value}
+        thumbLabels={[`Minimum ${title.toLowerCase()}`, `Maximum ${title.toLowerCase()}`]}
+        formatValue={format}
         onValueChange={(v) => onChange([v[0], v[1]])}
         disabled={readOnly}
       />
