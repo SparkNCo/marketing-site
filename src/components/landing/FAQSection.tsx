@@ -3,6 +3,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
+import "../../lib/reducedMotion";
 
 type FAQItem = {
   id: number;

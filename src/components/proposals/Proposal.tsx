@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
+import "../../lib/reducedMotion";
 import type { ProposalIslandProps } from "../utils/interfaces";
 import { useApp } from "../../lib/AppProvider";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../../lib/supabaseFunctionsUrl";

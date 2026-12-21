@@ -127,6 +127,44 @@ h2,
   animation: scroll-left 90s linear infinite;
 }
 
+/* SPA-764 (WCAG 2.2.2): the case-study marquee stops while hovered or focused. */
+.marquee:hover > .animate-scroll-right,
+.marquee:hover > .animate-scroll-left,
+.marquee:focus-within > .animate-scroll-right,
+.marquee:focus-within > .animate-scroll-left {
+  animation-play-state: paused;
+}
+
+/* SPA-764: visitors who ask for reduced motion get no looping or sliding
+   animation (marquee, pixel squares, loaders, cursor blink). The case-study
+   marquee becomes one row they can scroll themselves; everyone else sees no
+   change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee {
+    overflow-x: auto !important;
+  }
+
+  .marquee-copy {
+    display: none;
+  }
+
+  .animate-scroll-right,
+  .animate-scroll-left {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 @keyframes loading-dot {
   0% {
     transform: translateX(120%) scale(0.9);

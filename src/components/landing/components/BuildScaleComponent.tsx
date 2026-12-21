@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import "../../../lib/reducedMotion";
 
 const spring = {
   type: "spring",

@@ -6,6 +6,7 @@ import ImpactBanner from "../components/landing/ImpactBanner";
 import LandingIsland, { HERO_VERSION } from "../components/LandingIsland";
 import { AppProvider } from "../lib/AppProvider";
 import { AnimatePresence, motion } from "framer-motion";
+import "../lib/reducedMotion";
 import IndexShell from "./IndexShell";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../lib/tanStack";
