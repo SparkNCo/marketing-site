@@ -98,17 +98,22 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
       {/* Top row */}
       <div className="relative mb-12 overflow-hidden [transform:translateZ(0)] isolate">
         <div className="animate-scroll-right gap-8">
-          {duplicatedStudies.map((study, index) => (
-            <CardComponent
-              key={`top-${study.id}-${index < caseStudies.length ? "a" : "b"}`}
-              study={study}
-            />
-          ))}
+          {duplicatedStudies.map((study, index) =>
+            index < caseStudies.length ? (
+              <CardComponent key={`top-${study.id}-a`} study={study} />
+            ) : (
+              // SPA-764: the second copy only makes the loop seamless; screen
+              // readers and Tab skip it so each testimonial is met once.
+              <div key={`top-${study.id}-b`} className="contents" aria-hidden="true" inert>
+                <CardComponent study={study} />
+              </div>
+            ),
+          )}
         </div>
       </div>
 
-      {/* Bottom row */}
-      <div className="relative overflow-hidden [transform:translateZ(0)] isolate">
+      {/* Bottom row: the same testimonials again, decorative only (SPA-764). */}
+      <div className="relative overflow-hidden [transform:translateZ(0)] isolate" aria-hidden="true" inert>
         <div className="animate-scroll-left gap-8">
           {duplicatedStudies.map((study, index) => (
             <CardComponent
