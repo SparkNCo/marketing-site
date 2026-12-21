@@ -63,7 +63,7 @@ export function SignatureModal({
           <button
             type="button"
             onClick={handleConfirm}
-            className="bg-accentOne px-6 py-3 text-smalltext font-bold text-base hover:opacity-90"
+            className="bg-accentThree px-6 py-3 text-smalltext font-bold text-neutralOne hover:opacity-90"
           >
             Confirm signature
           </button>

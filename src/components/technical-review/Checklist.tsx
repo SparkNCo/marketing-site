@@ -19,7 +19,7 @@ export type ChecklistSection = {
 };
 
 const primaryButtonClass =
-  "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-6 py-3 bg-accentThree text-smalltext font-bold text-neutralOne hover:opacity-90 transition-opacity disabled:opacity-50";
 const backButtonClass =
   "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:text-neutralOne transition-colors";
 
@@ -182,7 +182,7 @@ export function ChecklistHome({
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-body font-semibold text-text group-hover:text-accentOne">{s.title}</span>
                       {newKeys.has(s.key) && (
-                        <span className="bg-accentOne px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-base">
+                        <span className="bg-accentThree px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-neutralOne">
                           {newKeys.get(s.key)}
                         </span>
                       )}
@@ -194,7 +194,7 @@ export function ChecklistHome({
                   </span>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-sm font-semibold ${
-                      p.done ? "bg-accentOne text-base" : "border border-text/20 text-text/75"
+                      p.done ? "bg-accentThree text-neutralOne" : "border border-text/20 text-text/75"
                     }`}
                   >
                     {p.done && <CheckIcon />}

@@ -18,7 +18,7 @@ type Mode = "email" | "code" | "password" | "done";
 const inputClass =
   "w-full bg-white px-3 py-2.5 text-smalltext text-text placeholder:text-text/75 focus:outline-none focus:ring-2 focus:ring-accentOne";
 const primaryClass =
-  "inline-flex w-full items-center justify-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-base hover:opacity-90 disabled:opacity-50";
+  "inline-flex w-full items-center justify-center gap-2 bg-accentThree px-4 py-3 text-smalltext font-bold text-neutralOne hover:opacity-90 disabled:opacity-50";
 const linkClass = "text-sm text-text/75 underline disabled:opacity-50";
 const MIN_PASSWORD = 8;
 

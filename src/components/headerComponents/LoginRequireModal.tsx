@@ -75,7 +75,7 @@ export default function LoginRequiredModal() {
           <button
             onClick={handleLogin}
             disabled={loading}
-            className="w-full rounded-full bg-accentOne text-base py-3 text-lg font-semibold hover:opacity-90 transition disabled:opacity-60"
+            className="w-full rounded-full bg-accentThree text-neutralOne py-3 text-lg font-semibold hover:opacity-90 transition disabled:opacity-60"
           >
             {loading ? "Signing in…" : "Sign in"}
           </button>

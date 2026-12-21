@@ -20,9 +20,9 @@ export const DraftPlate = ({
   options,
   value,
   onChange,
-  bgColor = "bg-accentOne",
-  knobColor = "bg-accentOne",
-  textColor = "text-base",
+  bgColor = "bg-accentThree",
+  knobColor = "bg-accentThree",
+  textColor = "text-neutralOne",
   rounded = "",
 }: DraftPlateProps) => {
   const [optionA, optionB] = options;

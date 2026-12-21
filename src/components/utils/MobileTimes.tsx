@@ -28,7 +28,7 @@ export const MobileTimes = ({
             onClick={() => setSelectedSlot(slot)}
             className={`border-2 px-3 py-3 text-smalltext font-body transition-colors ${
               selectedSlot?.start === slot.start
-                ? "border-accentOne bg-accentOne font-semibold text-base"
+                ? "border-accentThree bg-accentThree font-semibold text-neutralOne"
                 : "border-accentThree/70 text-text hover:border-accentOne hover:text-neutralOne"
             }`}
           >

@@ -4,7 +4,7 @@ export const backButtonClass =
   "border-2 border-text px-6 py-3 text-smalltext font-semibold text-text transition-colors hover:border-accentOne hover:text-neutralOne";
 
 export const continueButtonClass =
-  "inline-flex items-center gap-2 bg-accentOne px-6 py-3 text-smalltext font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50";
+  "inline-flex items-center gap-2 bg-accentThree px-6 py-3 text-smalltext font-bold text-neutralOne transition-opacity hover:opacity-90 disabled:opacity-50";
 
 type NextButtonProps = {
   onClick: () => void;

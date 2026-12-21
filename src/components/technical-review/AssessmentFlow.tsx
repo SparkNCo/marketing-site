@@ -43,7 +43,7 @@ const BOOKING_URL = "https://cal.com/kabir-malkani-glnivq/consult";
 const buttonClass =
   "px-6 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-40";
 const nextButtonClass =
-  "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-6 py-3 bg-accentThree text-smalltext font-bold text-neutralOne hover:opacity-90 transition-opacity disabled:opacity-50";
 const linkClass = "text-sm text-text/75 underline";
 
 const str = (v: AnswerValue | undefined) => (typeof v === "string" ? v.trim() : "");

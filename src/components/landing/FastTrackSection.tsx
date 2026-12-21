@@ -23,7 +23,7 @@ const FastTrackSection: React.FC<HeroSectionProps> = ({ setMode }) => {
       <EmailCapture
         containerClassName="max-w-xl w-full items-center"
         inputWrapperClassName="w-[260px] sm:w-[320px] md:w-[378px]"
-        buttonClassName="w-[130px] h-[60px] self-center text-text bg-base"
+        buttonClassName="w-[130px] h-[60px] self-center text-text bg-accentOne"
         onValidSubmit={() => setMode?.("form")}
       />
     </main>

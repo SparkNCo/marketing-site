@@ -22,7 +22,7 @@ export default function ProposalButton({
 
   const styles =
     variant === "primary"
-      ? "bg-accentOne text-base hover:opacity-90"
+      ? "bg-accentThree text-neutralOne hover:opacity-90"
       : "bg-text text-base hover:opacity-90";
 
   return (

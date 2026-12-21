@@ -729,7 +729,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
             "relative overflow-hidden px-8 py-3 font-semibold transition-all",
             isComplete
               ? "bg-text text-text hover:bg-text/80"
-              : "bg-accentOne text-base hover:brightness-110",
+              : "bg-accentThree text-neutralOne hover:brightness-110",
           )}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -765,7 +765,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
         <EmailCapture
           containerClassName="w-full max-w-xl items-center lg:items-start"
           inputWrapperClassName="w-[260px] max-w-full sm:w-[320px] md:w-[378px]"
-          buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-base bg-text "
+          buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-text bg-accentOne"
           onValidSubmit={() => setMode?.("form")}
         />
       </div>

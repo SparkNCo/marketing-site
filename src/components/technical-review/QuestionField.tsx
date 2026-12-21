@@ -13,8 +13,8 @@ function choiceClass(selected: boolean) {
   return [
     "flex flex-col justify-start px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
     selected
-      ? "border-accentOne bg-accentOne text-base font-semibold"
-      : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
+      ? "border-accentThree bg-accentThree text-neutralOne font-semibold"
+      : "border-accentThree/70 text-text hover:border-accentThree hover:bg-accentThree hover:text-neutralOne hover:font-semibold",
   ].join(" ");
 }
 

@@ -250,7 +250,7 @@ const HeroSection: React.FC<
               <button
                 type="button"
                 onClick={() => setMode?.("form")}
-                className="w-full bg-accentOne px-4 py-3 text-center font-title text-body text-base transition-opacity hover:opacity-90 md:hidden"
+                className="w-full bg-accentOne px-4 py-3 text-center font-title text-body text-text transition-opacity hover:opacity-90 md:hidden"
               >
                 Let's Go
               </button>
@@ -258,7 +258,7 @@ const HeroSection: React.FC<
                 type="button"
                 aria-label="Continue"
                 onClick={() => setMode?.("form")}
-                className="hidden shrink-0 bg-accentOne p-2 text-base transition-opacity hover:opacity-90 md:inline-flex"
+                className="hidden shrink-0 bg-accentOne p-2 text-text transition-opacity hover:opacity-90 md:inline-flex"
               >
                 <ArrowRight className="size-6" aria-hidden="true" />
               </button>

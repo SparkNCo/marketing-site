@@ -17,7 +17,7 @@ const STATUS: Record<string, { label: string; className: string }> = {
 const buttonClass =
   "px-5 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-50";
 const primaryButtonClass =
-  "px-5 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-5 py-3 bg-accentThree text-smalltext font-bold text-neutralOne hover:opacity-90 transition-opacity disabled:opacity-50";
 
 function Section({ title, children }: Readonly<{ title: string; children: React.ReactNode }>) {
   return (

@@ -52,7 +52,7 @@ export function CalendarBookingItems({
                 className={cn(
                   "p-3 rounded-xl border-2 transition-all cursor-pointer flex flex-col items-center justify-center font-medium",
                   selectedDate === date
-                    ? "bg-accentOne text-base border-accentOne"
+                    ? "bg-accentThree text-neutralOne border-accentThree"
                     : "border-4 "
                 )}
               >
@@ -94,7 +94,7 @@ export function CalendarBookingItems({
                   className={cn(
                     "p-3 rounded-xl border-2 transition-all cursor-pointer flex items-center justify-center font-medium",
                     selectedTime === slot.time
-                      ? "bg-accentOne text-base border-accentOne"
+                      ? "bg-accentThree text-neutralOne border-accentThree"
                       : "border-4"
                   )}
                 >

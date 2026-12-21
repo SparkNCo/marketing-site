@@ -45,7 +45,7 @@ const Card = ({
       w-full cursor-pointer overflow-hidden border-2 p-6 text-left transition-colors
       ${
         isSelected
-          ? "border-accentOne bg-accentOne text-base"
+          ? "border-accentThree bg-accentThree text-neutralOne"
           : "border-accentThree/70 bg-transparent text-text hover:border-accentOne hover:text-neutralOne"
       }
     `}
