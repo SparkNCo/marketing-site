@@ -14,7 +14,7 @@ type PostFooterProps = {
 export default function PostFooter({
   height = "h-28",
   bgColor = "bg-white",
-  imgSrc = "/icon2.svg",
+  imgSrc = "/buildwithsparkSvg2.svg",
   arrowColor = "text-white",
   hideComponets = false,
   className = "",

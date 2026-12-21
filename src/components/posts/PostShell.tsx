@@ -69,7 +69,7 @@ function PostContent({ squaresConfig, blog, layoutType }: Readonly<PostShellProp
       <PostFooter
         height="h-[180px]"
         bgColor={isCentered ? "bg-base" : "bg-text"}
-        imgSrc={isCentered ? "/icon2.svg" : "/icon.svg"}
+        imgSrc={isCentered ? "/buildwithsparkSvg2.svg" : "/buildwithsparkSvg1.svg"}
         arrowColor={isCentered ? "text-text" : "text-base"}
       />
     </div>
