@@ -96,7 +96,7 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
       </div>
 
       {/* Top row */}
-      <div className="relative mb-12 overflow-hidden [transform:translateZ(0)] isolate">
+      <div className="marquee relative mb-12 overflow-hidden [transform:translateZ(0)] isolate">
         <div className="animate-scroll-right gap-8">
           {duplicatedStudies.map((study, index) =>
             index < caseStudies.length ? (
@@ -113,7 +113,7 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
       </div>
 
       {/* Bottom row: the same testimonials again, decorative only (SPA-764). */}
-      <div className="relative overflow-hidden [transform:translateZ(0)] isolate" aria-hidden="true" inert>
+      <div className="marquee marquee-copy relative overflow-hidden [transform:translateZ(0)] isolate" aria-hidden="true" inert>
         <div className="animate-scroll-left gap-8">
           {duplicatedStudies.map((study, index) => (
             <CardComponent

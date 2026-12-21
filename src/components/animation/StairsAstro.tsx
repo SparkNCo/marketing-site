@@ -1,5 +1,6 @@
 // src/components/Stairs.tsx
 import { motion, AnimatePresence } from "framer-motion";
+import "../../lib/reducedMotion";
 import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 

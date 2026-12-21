@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import "../../../lib/reducedMotion";
 
 export const FeaturesOptions = ({
   mode = "mvp",

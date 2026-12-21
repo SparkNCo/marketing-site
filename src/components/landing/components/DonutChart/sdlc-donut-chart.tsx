@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import "../../../../lib/reducedMotion";
 import EmailCapture from "../../../ui/EmailTemplate/EmailInput";
 import { cn } from "./utils";
 
