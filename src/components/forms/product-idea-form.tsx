@@ -157,10 +157,20 @@ export function ProductIdeaForm({
         missing={showMissing && !stage}
         columns={3}
       />
+      {showMissing && !stage && (
+        <p role="alert" className="-mt-6 text-smalltext text-red-400">
+          Choose a stage to continue.
+        </p>
+      )}
 
       <div className="space-y-4">
-        <p className="text-body font-semibold text-text">{TEXTAREA_LABELS[path]}</p>
+        <label htmlFor="product-idea" className="block text-body font-semibold text-text">
+          {TEXTAREA_LABELS[path]}
+        </label>
         <AIAnalyzedTextarea
+          id="product-idea"
+          required
+          describedBy="product-idea-tips"
           value={productIdea}
           onChange={setProductIdea}
           endpoint={debounceEndpoint(path)}
@@ -181,7 +191,7 @@ export function ProductIdeaForm({
         >
           <div className="h-full bg-accentOne transition-all duration-300" style={{ width: `${progress}%` }} />
         </div>
-        <ul className="space-y-2">
+        <ul id="product-idea-tips" className="space-y-2">
           {tips.map((tip) => {
             const isDone = Boolean(analysis[tip.key as string]);
             return (

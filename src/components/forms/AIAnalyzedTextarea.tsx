@@ -16,6 +16,9 @@ type Props<T extends Record<string, boolean>> = {
   readOnly?: boolean;
   className?: string;
   rows?: number;
+  id?: string;
+  required?: boolean;
+  describedBy?: string;
 };
 
 export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
@@ -30,6 +33,9 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   readOnly = false,
   className = "",
   rows,
+  id,
+  required = false,
+  describedBy,
 }: Readonly<Props<T>>) {
   const [loading, setLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -99,6 +105,9 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   return (
     <div className="relative">
       <textarea
+        id={id}
+        aria-required={required || undefined}
+        aria-describedby={describedBy}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}

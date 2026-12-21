@@ -26,6 +26,8 @@ type Props = {
   placeholder?: string | null;
   // Required and still unanswered after they pressed Next.
   missing?: boolean;
+  // Answered but not valid (e.g. a malformed email).
+  invalid?: boolean;
   // The intake steps say what's needed in the question itself.
   hideRequiredMark?: boolean;
   columns?: 2 | 3;
@@ -40,6 +42,7 @@ export function QuestionField({
   hint,
   placeholder,
   missing = false,
+  invalid = false,
   hideRequiredMark = false,
   columns = 2,
   previewCount,
@@ -47,6 +50,10 @@ export function QuestionField({
   const value = answers[q.id];
   const labelId = `${q.id}-label`;
   const [optionsExpanded, setOptionsExpanded] = useState(false);
+  const fieldAria = {
+    "aria-required": q.required || undefined,
+    "aria-invalid": missing || invalid || undefined,
+  };
 
   const toggle = (option: string) => {
     const current = Array.isArray(value) ? value : [];
@@ -63,7 +70,7 @@ export function QuestionField({
       id={`q-${q.id}`}
       className={`space-y-3 scroll-mt-32 ${missing ? "border-l-2 border-red-400 pl-4" : ""}`}
       aria-labelledby={labelId}
-      aria-invalid={missing || undefined}
+      aria-invalid={missing || invalid || undefined}
     >
       <legend id={labelId} className="text-body font-semibold text-text">
         {/* The technical subtitle sits just above the question. Inside the
@@ -90,6 +97,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? ""}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
+          {...fieldAria}
         />
       )}
 
@@ -100,6 +108,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? "One per line"}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
+          {...fieldAria}
         />
       )}
 
@@ -107,6 +116,7 @@ export function QuestionField({
         <div
           role="radiogroup"
           aria-labelledby={labelId}
+          {...fieldAria}
           className={
             q.type === "check"
               ? "flex flex-wrap gap-3"
