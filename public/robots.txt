@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Private or one-off pages
+Disallow: /api/
+Disallow: /proposal
+Disallow: /reset-password
+Disallow: /contact-card
+Disallow: /features
+Disallow: /unsubscribe
+
+Sitemap: https://buildwithspark.co/sitemap.xml
