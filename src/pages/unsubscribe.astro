@@ -1,0 +1,11 @@
+---
+import StairsLayout from "../components/layouts/StairsLayout.astro";
+import UnsubscribePage from "../components/unsubscribe/UnsubscribePage";
+
+// SPA-783: /unsubscribe?token=… from the nurture emails.
+const token = Astro.url.searchParams.get("token") ?? "";
+---
+
+<StairsLayout title="Unsubscribe | Spark & Co">
+  <UnsubscribePage token={token} client:load />
+</StairsLayout>
