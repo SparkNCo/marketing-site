@@ -217,6 +217,7 @@ export default function DealForm({
       },
       scheduling_url: data.scheduling_url,
       redirect_url: redirectUrl,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     };
 
     trackMetaPixel("Schedule");

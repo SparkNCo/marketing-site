@@ -31,6 +31,9 @@ export interface FormData {
   scheduling_url: string;
   redirect_url: string;
   build_scale: "build" | "scale";
+  // SPA-411: the lead's time zone, from the browser (for the booking and
+  // the reminder emails).
+  timeZone?: string;
 }
 
 export type FeaturesFormProps = Readonly<{
