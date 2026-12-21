@@ -21,10 +21,12 @@ export const MobileTimes = ({
   return (
     <div className="flex flex-col gap-4 md:hidden">
       {/* GRID 2 rows */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3" role="group" aria-labelledby="booking-time-heading">
         {visibleSlots.map((slot) => (
           <button
             key={slot.start}
+            type="button"
+            aria-pressed={selectedSlot?.start === slot.start}
             onClick={() => setSelectedSlot(slot)}
             className={`border-2 px-3 py-3 text-smalltext font-body transition-colors ${
               selectedSlot?.start === slot.start
@@ -54,9 +56,10 @@ export const MobileTimes = ({
           size="icon"
           className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
           disabled={!canGoPrev}
+          aria-label="Earlier times"
           onClick={() => setTimeOffset((prev) => Math.max(0, prev - 6))}
         >
-          &lt;
+          <span aria-hidden="true">&lt;</span>
         </Button>
 
         <Button
@@ -64,11 +67,12 @@ export const MobileTimes = ({
           size="icon"
           className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
           disabled={!canGoNext}
+          aria-label="Later times"
           onClick={() =>
             setTimeOffset((prev) => (prev + 6 < slots.length ? prev + 6 : prev))
           }
         >
-          &gt;
+          <span aria-hidden="true">&gt;</span>
         </Button>
       </div>
     </div>

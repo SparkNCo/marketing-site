@@ -212,6 +212,8 @@ export function ProductIdeaForm({
             min={200}
             max={20000}
             step={200}
+            thumbLabels={["Minimum monthly budget", "Maximum monthly budget"]}
+            formatValue={(v) => `$${v.toLocaleString()}${v >= 20000 ? " or more" : ""} per month`}
             value={budgetRange}
             onValueChange={(value) => setBudgetRange(value as [number, number])}
           />
@@ -232,6 +234,8 @@ export function ProductIdeaForm({
             min={1}
             max={24}
             step={1}
+            thumbLabels={["Shortest timeline", "Longest timeline"]}
+            formatValue={(v) => `${v} month${v > 1 ? "s" : ""}${v >= 24 ? " or more" : ""}`}
             value={timelineRange}
             onValueChange={(value) => setTimelineRange(value as [number, number])}
           />
