@@ -11,6 +11,9 @@ export type Slot = {
   end: string;
   available: boolean;
 };
+// The site is in English: keep day and month names in English whatever the browser language.
+const DATE_LOCALE = "en-US";
+
 type AvailabilityDayMap = Record<string, Slot[]>;
 
 type CalendlyBookingProps = Readonly<{
@@ -59,7 +62,7 @@ export default function CalendlyBooking({
 
   // Month(s) the visible days fall in, e.g. "December 2026" or "December 2026 – January 2027".
   const monthLabel = (days: Date[]) => {
-    const fmt = (d: Date) => d.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    const fmt = (d: Date) => d.toLocaleDateString(DATE_LOCALE, { month: "long", year: "numeric" });
     const first = fmt(days[0]);
     const last = fmt(days[days.length - 1]);
     return first === last ? first : `${first} – ${last}`;
@@ -67,12 +70,12 @@ export default function CalendlyBooking({
 
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const timeZoneName =
-    new Intl.DateTimeFormat(undefined, { timeZoneName: "short" })
+    new Intl.DateTimeFormat(DATE_LOCALE, { timeZoneName: "short" })
       .formatToParts(new Date())
       .find((part) => part.type === "timeZoneName")?.value ?? "";
 
   const dayName = (day: Date) => {
-    const full = day.toLocaleDateString(undefined, {
+    const full = day.toLocaleDateString(DATE_LOCALE, {
       weekday: "long",
       month: "long",
       day: "numeric",
@@ -98,7 +101,7 @@ export default function CalendlyBooking({
         className={choiceClass(selected)}
       >
         <div className="font-semibold" aria-hidden="true">
-          {day.toLocaleDateString(undefined, { weekday: "short" })}
+          {day.toLocaleDateString(DATE_LOCALE, { weekday: "short" })}
         </div>
         <div className="text-body" aria-hidden="true">{day.getDate()}</div>
       </button>
