@@ -295,7 +295,7 @@ export default function ProposalPage({
                   <DraftPlate
                     value={localProposal.stage}
                     onChange={setStage}
-                    bgColor="bg-accentOne"
+                    bgColor="bg-accentThree"
                     rounded="rounded-none"
                     options={[
                       {
