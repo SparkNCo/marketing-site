@@ -233,6 +233,7 @@ export default function LandingShell({
           </AnimatePresence>
           <Header headerMode={mode} offsetTop={bannerHeight} />
 
+          <main id="main-content" tabIndex={-1} className="outline-none">
           <AnimatePresence mode="wait" custom={transitionType}>
             {mode === "index" && (
               <motion.div
@@ -291,6 +292,7 @@ export default function LandingShell({
               </motion.div>
             )}
           </AnimatePresence>
+          </main>
 
           <AnimatePresence>
             {coverVisible && (

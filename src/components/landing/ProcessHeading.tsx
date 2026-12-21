@@ -21,7 +21,7 @@ export default function ProcessHeading({
   className?: string;
 }>) {
   return (
-    <h1 className={`text-largeBody md:text-heading1 text-center tracking-tight text-text leading-tight flex flex-wrap items-center mt-8gap-x-[0.35em] ${className ?? ""}`}>      
+    <h2 className={`font-display text-largeBody md:text-heading1 text-center tracking-tight text-text leading-tight flex flex-wrap items-center mt-8gap-x-[0.35em] ${className ?? ""}`}>      
       <Select
         value={value}
         onValueChange={(next) => {
@@ -50,6 +50,6 @@ export default function ProcessHeading({
         </SelectContent>
       </Select>
       <span className="ml-2">with Spark & Co.</span>
-    </h1>
+    </h2>
   );
 }
