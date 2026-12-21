@@ -116,9 +116,9 @@ function FeaturesSection({
   return (
     <div className="mx-auto w-full max-w-[950px]  px-4 sm:px-4 md:px-8 lg:px-12 relative mb-4 lg:mt-16 ">
       {" "}
-      <h1 className=" text-largeBody md:text-heading1 text-center tracking-tight text-text leading-tight mt-28 lg:mt-4">
+      <h2 className="font-display  text-largeBody md:text-heading1 text-center tracking-tight text-text leading-tight mt-28 lg:mt-4">
         Operating Principles
-      </h1>
+      </h2>
       <p className="mt-4 mb-10 w-full max-w-[650px] mx-auto text-center text-body font-normal leading-snug text-text">
         Good software starts with strong foundations. Ours are built on industry
         standards and best practices, and the articles below show how we apply

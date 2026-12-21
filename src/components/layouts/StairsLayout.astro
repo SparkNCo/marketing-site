@@ -1,5 +1,6 @@
 ---
 import Consent from "../Consent.astro";
+import SkipLink from "../SkipLink.astro";
 import MetaPixel from "../MetaPixel.astro";
 import Theme from "./Theme.astro";
 import Stairs from "../animation/StairsAstro";
@@ -43,6 +44,7 @@ const hideChat =
   </head>
 
   <body class="bg-base">
+    <SkipLink />
     <Stairs location="{location}" client:load>
       <slot />
       <ConsentChatbaseIsland client:load hideChat={hideChat} />

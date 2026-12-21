@@ -1,5 +1,6 @@
 ---
 import Consent from "../Consent.astro";
+import SkipLink from "../SkipLink.astro";
 import MetaPixel from "../MetaPixel.astro";
 import Theme from "./Theme.astro";
 /* BaseLayout.astro */
@@ -77,6 +78,7 @@ const { title } = Astro.props;
   </head>
 
   <body>
+    <SkipLink />
     <slot />
   </body>
 </html>

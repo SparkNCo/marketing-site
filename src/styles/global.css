@@ -371,3 +371,24 @@ h2,
     flex: 1;
   }
 }
+
+/* SPA-764: skip link, off screen until it gets keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--text);
+  color: var(--neutralOne);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--accentOne);
+  outline-offset: 2px;
+}

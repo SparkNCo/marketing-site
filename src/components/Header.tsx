@@ -43,7 +43,8 @@ export default function Header({
       `}
       style={{ top: `calc(1.5rem + ${offsetTop}px)` }}
     >
-      <div
+      <nav
+        aria-label="Main"
         className={`relative  px-6 py-2
         flex items-center justify-between
         shadow-lg backdrop-blur-md transition-colors duration-300
@@ -61,13 +62,13 @@ export default function Header({
         </div>
 
         {/* Title */}
-        <h1
+        <p
           className={`text-body sm:text-heading2 font-logo z-10 tracking-tight ${
             mode === "dark" ? "text-base" : "text-text"
           }`}
         >
           spark/co
-        </h1>
+        </p>
 
         {/* Auth */}
         {user ? (
@@ -93,7 +94,7 @@ export default function Header({
         ) : (
           <LoginPopover mode={mode} />
         )}
-      </div>
+      </nav>
     </header>
   );
 }

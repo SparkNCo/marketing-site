@@ -177,7 +177,7 @@ const HeroSection: React.FC<
   };
 
   return (
-    <main
+    <section
       style={{ minHeight: "calc(100vh - 120px)" }}
       className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8"
     >
@@ -194,15 +194,11 @@ const HeroSection: React.FC<
             </span>
             AI-powered delivery
           </p>
-          <h1 className="text-left w-full font-display leading-tight tracking-tight text-neutralOne text-heading1">
-            The kind of software that...<br/>{" "}
-          </h1>
-          <h1
-            aria-live="polite"
-            aria-atomic="true"
-            className="mb-8 text-right w-full font-display leading-tight tracking-tight text-neutralOne text-heading1"
-          >
-            <TypewriterHeadline text={activePath.headline} />
+          <h1 className="mb-8 w-full font-display leading-tight tracking-tight text-neutralOne text-heading1">
+            <span className="block text-left">The kind of software that...</span>{" "}
+            <span aria-live="polite" aria-atomic="true" className="block text-right">
+              <TypewriterHeadline text={activePath.headline} />
+            </span>
           </h1>
           <p className="mb-4 w-full text-body text-left leading-snug text-base">
             What can we help you with?
@@ -266,7 +262,7 @@ const HeroSection: React.FC<
           </div>
         </div>
       </section>
-    </main>
+    </section>
   );
 };
 

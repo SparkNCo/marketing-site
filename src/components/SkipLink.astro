@@ -1,0 +1,26 @@
+---
+// SPA-764: first stop for keyboard users, so they can jump past the header.
+// Hidden until focused (styles in global.css). Pages without #main-content
+// fall back to their first <main>, then their first <h1>.
+---
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<script is:inline>
+  (function () {
+    var link = document.querySelector(".skip-link");
+    if (!link || link.__sparkSkip) return;
+    link.__sparkSkip = true;
+    link.addEventListener("click", function (event) {
+      var target =
+        document.getElementById("main-content") ||
+        document.querySelector("main") ||
+        document.querySelector("h1");
+      if (!target) return;
+      event.preventDefault();
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus();
+      target.scrollIntoView({ block: "start" });
+    });
+  })();
+</script>

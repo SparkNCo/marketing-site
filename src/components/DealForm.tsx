@@ -225,7 +225,7 @@ export default function DealForm({
   const stepIndex = FORM_STEPS.indexOf(currentStep);
 
   return (
-    <main
+    <div
       data-header="light"
       className="min-h-[88vh] bg-base px-6 pb-24 pt-28 font-body text-text"
     >
@@ -309,6 +309,6 @@ export default function DealForm({
           <SuccessMessage />
         )}
       </div>
-    </main>
+    </div>
   );
 }

@@ -756,9 +756,9 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
           "lg:max-w-none lg:w-2/5 lg:items-start lg:px-0 lg:pr-8 lg:text-left",
         )}
       >
-        <h1 className="text-largeBody md:text-heading1 text-center mt-12 md:mt-0 tracking-tight text-text leading-tight">
+        <h2 className="font-display text-largeBody md:text-heading1 text-center mt-12 md:mt-0 tracking-tight text-text leading-tight">
           Ready for launch?
-        </h1>
+        </h2>
         <p className="text-body md:text-heading2 text-text mb-4">
           Prototypes and MVPs have never been easier, but are you ready for real users? Hover over the steps in the SDLC to see what you might be missing.
         </p>

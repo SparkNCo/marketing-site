@@ -7,13 +7,13 @@ const FastTrackSection: React.FC<HeroSectionProps> = ({ setMode }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   return (
-    <main
+    <section
       ref={sectionRef}
       className="flex flex-col items-center justify-center bg-transparent text-center py-24 h-[900px] md:min-h-[1100px]"
     >
-      <h1 className="tracking-tight text-base leading-tight text-largeBody md:text-heading1 ">
+      <h2 className="font-display tracking-tight text-base leading-tight text-largeBody md:text-heading1 ">
         Fast Track Your Success
-      </h1>
+      </h2>
 
       <p className="mt-4 mb-10 w-full max-w-[650px] px-4 text-center text-body font-normal leading-snug text-base">
         Streamline your software development process and ignite your business
@@ -26,7 +26,7 @@ const FastTrackSection: React.FC<HeroSectionProps> = ({ setMode }) => {
         buttonClassName="w-[130px] h-[60px] self-center text-text bg-accentOne"
         onValidSubmit={() => setMode?.("form")}
       />
-    </main>
+    </section>
   );
 };
 
