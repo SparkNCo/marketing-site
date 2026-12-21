@@ -2,7 +2,7 @@ export default function FooterSqareSection() {
   return (
     <div className="relative text-text h-[275px] md:h-[300px] lg:h-[475px] w-full">
       <img
-        src={"/icon2.svg"}
+        src={"/buildwithsparkSvg2.svg"}
         alt="spark/co"
         className="
           w-40 h-40 object-contain

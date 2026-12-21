@@ -122,7 +122,7 @@ export default function ContactCardShell() {
         <section className="bg-base text-text pt-10 pb-8 px-6">
           <img
             alt="Spark logo"
-            src="/icon2.svg"
+            src="/buildwithsparkSvg2.svg"
             className="w-[107px] h-[87px] mx-auto"
           />
           <h1 className="text-center text-heading1 font-logo leading-none mt-3">

@@ -18,7 +18,7 @@ export default function AssessmentPage() {
             className="inline-flex items-center gap-1"
           >
             <img
-              src="/icon2.svg"
+              src="/buildwithsparkSvg2.svg"
               alt=""
               className="h-12 w-12 object-contain"
             />

@@ -53,7 +53,7 @@ export default function Header({
         <div className="w-12 h-12 flex items-center justify-center z-10">
           <a href="/">
             <img
-              src={mode === "dark" ? "/icon.svg" : "/icon2.svg"}
+              src={mode === "dark" ? "/buildwithsparkSvg1.svg" : "/buildwithsparkSvg2.svg"}
               alt="spark/co"
               className="w-full h-full object-contain"
             />

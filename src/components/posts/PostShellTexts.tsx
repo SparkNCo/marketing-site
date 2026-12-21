@@ -91,7 +91,7 @@ function PostContent({
           <PostFooter
             height="h-[180px]"
             bgColor={isCentered ? "bg-base" : "bg-text"}
-            imgSrc={isCentered ? "/icon2.svg" : "/icon.svg"}
+            imgSrc={isCentered ? "/buildwithsparkSvg2.svg" : "/buildwithsparkSvg1.svg"}
             arrowColor={isCentered ? "black" : "white"}
             className=" w-[1000px] px-[40px]"
           />

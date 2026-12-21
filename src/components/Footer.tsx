@@ -64,7 +64,7 @@ export default function Footer({
           aria-label="spark/co home"
         >
           <img
-            src="/icon.svg"
+            src="/buildwithsparkSvg1.svg"
             alt="spark/co"
             className="h-10 w-auto object-contain"
           />
