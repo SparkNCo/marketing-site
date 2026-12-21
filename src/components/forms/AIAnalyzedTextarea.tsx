@@ -102,6 +102,9 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   return (
     <div className="relative">
       <textarea
+        id={id}
+        aria-required={required || undefined}
+        aria-describedby={describedBy}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}

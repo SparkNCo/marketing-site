@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import PrimaryButton from "../primary-button";
 import { useApp } from "../../../lib/AppProvider";
 import { trackMetaPixel } from "../../../lib/metaPixel";
@@ -32,6 +32,8 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
   const [email, setEmail] = useState(leadEmail || "");
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
+  const inputId = useId();
+  const errorId = `${inputId}-error`;
 
   const isValidEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -76,8 +78,16 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
           ${inputWrapperClassName}
         `}
       >
+        <label htmlFor={inputId} className="sr-only">
+          Email address
+        </label>
         <input
+          id={inputId}
           type="email"
+          autoComplete="email"
+          aria-required="true"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           placeholder="Enter your email"
           value={email}
           onChange={(e) => {
@@ -93,6 +103,8 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
       </div>
 
       <p
+        id={errorId}
+        role="alert"
         className={`
           text-red-500 text-smalltext mt-2 min-h-[20px]
           transition-opacity duration-200
