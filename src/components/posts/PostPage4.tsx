@@ -38,7 +38,7 @@ export function PostPage4() {
           Find out how you can leverage the latest in tech for your business at buildwithspark.co{" "}
         </p>{" "}
         <img
-          src={"/icon2.svg"}
+          src={"/buildwithsparkSvg2.svg"}
           alt="footer-icon"
           className="w-24 h-24 object-contain mx-auto mt-12"
         />{" "}

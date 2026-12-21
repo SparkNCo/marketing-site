@@ -58,7 +58,7 @@ export default function ResetPasswordPage() {
     <div className="flex h-screen w-full items-center justify-center bg-base">
       <div className="w-full max-w-sm rounded-lg bg-text border border-border p-8 shadow-xl space-y-6">
         <img
-          src="/icon.svg"
+          src="/buildwithsparkSvg1.svg"
           alt="spark/co"
           className="w-20 h-20 object-contain mx-auto"
         />
