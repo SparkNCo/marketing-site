@@ -118,6 +118,7 @@ export function ContactForm({
             answers={answers}
             onChange={setAnswer}
             missing={missing.has(question.id)}
+            invalid={question.id === "intro_email" && validation === "Please enter a valid email."}
             phStep="contact"
             phPrefix="landing"
           />

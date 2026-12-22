@@ -98,7 +98,7 @@ export function QuestionField({
   // SPA-764: required / missing on the control itself.
   const fieldAria = {
     "aria-required": q.required || undefined,
-    "aria-invalid": missing || undefined,
+    "aria-invalid": missing || invalid || undefined,
   };
   const phId = `${phPrefix}-${q.id}`;
   const text = questionText(q, answers);
