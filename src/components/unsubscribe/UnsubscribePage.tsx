@@ -49,7 +49,7 @@ export default function UnsubscribePage({ token }: Readonly<{ token: string }>) 
               type="button"
               onClick={unsubscribe}
               disabled={state === "sending"}
-              className="w-full rounded bg-accentOne px-4 py-2 text-sm font-semibold text-base transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="w-full rounded bg-accentThree px-4 py-2 text-sm font-semibold text-neutralOne transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {state === "sending" ? "Unsubscribing…" : "Unsubscribe"}
             </button>
