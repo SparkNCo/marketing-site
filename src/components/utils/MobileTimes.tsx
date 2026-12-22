@@ -56,7 +56,7 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
           disabled={!canGoPrev}
           aria-label="Earlier times"
           onClick={() => setTimeOffset((prev) => Math.max(0, prev - 6))}
@@ -68,7 +68,7 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
           disabled={!canGoNext}
           aria-label="Later times"
           onClick={() =>
