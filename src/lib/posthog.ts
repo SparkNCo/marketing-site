@@ -21,13 +21,16 @@ export function phAttrs(id: string, action: string, step: string) {
 }
 
 /**
- * On an input: the same, plus what's typed in it, unless the field is
- * personal data (`field`: its question or form field name).
+ * On an input, textarea or select: the same, plus data-ph-capture-value,
+ * which makes PostHog send what's typed in it ($input_value on the change
+ * event, posthog-js PR #5269). It's a marker: only its presence counts, and
+ * the value goes out as typed, so personal data fields never get it
+ * (`field`: the question or form field name).
  */
-export function phInputAttrs(id: string, label: string, step: string, field: string, value: string) {
+export function phInputAttrs(id: string, label: string, step: string, field: string) {
   return {
     ...phAttrs(id, label, step),
-    ...(PERSONAL.has(field) ? {} : { "data-ph-capture-value": value }),
+    ...(PERSONAL.has(field) ? {} : { "data-ph-capture-value": "" }),
   };
 }
 

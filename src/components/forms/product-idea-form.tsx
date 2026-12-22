@@ -172,7 +172,7 @@ export function ProductIdeaForm({
           placeholder=""
           wait={500}
           rows={4}
-          phProps={phInputAttrs("landing-product-description", TEXTAREA_LABELS[path], "product", "product_idea", productIdea)}
+          phProps={phInputAttrs("landing-product-description", TEXTAREA_LABELS[path], "product", "product_idea")}
           className="!min-h-24 resize-y text-smalltext text-text placeholder:text-text/75"
         />
         <div
@@ -209,7 +209,7 @@ export function ProductIdeaForm({
             value={budgetRange}
             onValueChange={(value) => setBudgetRange(value as [number, number])}
             {...phAttrs("landing-product-budget", "Projected Monthly Budget", "product")}
-            data-ph-capture-value={`${budgetRange[0]}-${budgetRange[1]}`}
+            data-ph-capture-attribute-value={`${budgetRange[0]}-${budgetRange[1]}`}
           />
           <div className="flex items-center justify-between text-smalltext">
             <span className="font-bold text-text">${budgetRange[0].toLocaleString()}</span>
@@ -231,7 +231,7 @@ export function ProductIdeaForm({
             value={timelineRange}
             onValueChange={(value) => setTimelineRange(value as [number, number])}
             {...phAttrs("landing-product-timeline", "Estimated Project Timeline", "product")}
-            data-ph-capture-value={`${timelineRange[0]}-${timelineRange[1]}`}
+            data-ph-capture-attribute-value={`${timelineRange[0]}-${timelineRange[1]}`}
           />
           <div className="flex items-center justify-between text-smalltext">
             <span className="font-bold text-text">

@@ -143,7 +143,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? ""}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
-          {...phInputAttrs(phId, text, phStep, q.id, typeof value === "string" ? value : "")}
+          {...phInputAttrs(phId, text, phStep, q.id)}
         />
       )}
 
@@ -154,7 +154,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? "One per line"}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
-          {...phInputAttrs(phId, text, phStep, q.id, typeof value === "string" ? value : "")}
+          {...phInputAttrs(phId, text, phStep, q.id)}
         />
       )}
 
