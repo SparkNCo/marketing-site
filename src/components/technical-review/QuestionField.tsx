@@ -16,20 +16,20 @@ function withOption(current: string[], option: string, questionId: string) {
 }
 
 const inputClass =
-  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:italic placeholder:text-text/60";
+  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/75";
 
 // Hover is limited to real pointers. On touch, :hover sticks after a tap, and
 // these hover styles are the same fill as a selected option, so a deselected
 // choice keeps looking selected until something else is tapped. Weight stays
 // put so the button doesn't resize under the finger and drop the tap.
 const choiceHover =
-  "[@media(hover:hover)_and_(pointer:fine)]:hover:border-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:text-text";
+  "[@media(hover:hover)_and_(pointer:fine)]:hover:border-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:text-base";
 
 function choiceClass(selected: boolean, row = false) {
   return [
     "flex px-4 py-3 border-2 text-left text-smalltext font-body touch-manipulation select-none",
     row ? "flex-row items-center justify-between gap-3" : "flex-col justify-start",
-    selected ? "border-accentOne bg-accentOne text-text font-semibold" : `border-accentThree/70 text-text ${choiceHover}`,
+    selected ? "border-accentOne bg-accentOne text-base font-semibold" : `border-accentThree/70 text-text ${choiceHover}`,
   ].join(" ");
 }
 
