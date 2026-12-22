@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { AnswerValue, Answers, Question } from "./types";
 import { questionText } from "./conditions";
 
@@ -6,16 +6,53 @@ import { questionText } from "./conditions";
 const EXCLUSIVE = new Set(["none", "dont_know", "not_sure"]);
 const EXCLUSIVE_BY_QUESTION: Record<string, string[]> = { scope_users: ["internal"] };
 
+function withOption(current: string[], option: string, questionId: string) {
+  // "None of the above" style answers can't sit alongside the others.
+  const exclusive = EXCLUSIVE.has(option) || EXCLUSIVE_BY_QUESTION[questionId]?.includes(option);
+  if (exclusive) return [option];
+  const blocked = EXCLUSIVE_BY_QUESTION[questionId];
+  return [...current.filter((v) => !EXCLUSIVE.has(v) && !blocked?.includes(v)), option];
+}
+
 const inputClass =
   "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/75";
 
-function choiceClass(selected: boolean) {
+// Hover is limited to real pointers. On touch, :hover sticks after a tap, and
+// these hover styles are the same fill as a selected option, so a deselected
+// choice keeps looking selected until something else is tapped. Weight stays
+// put so the button doesn't resize under the finger and drop the tap.
+const choiceHover =
+  "[@media(hover:hover)_and_(pointer:fine)]:hover:border-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:text-base";
+
+function choiceClass(selected: boolean, row = false) {
   return [
-    "flex flex-col justify-start px-4 py-3 border-2 text-left text-smalltext font-body transition-colors",
-    selected
-      ? "border-accentOne bg-accentOne text-base font-semibold"
-      : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
+    "flex px-4 py-3 border-2 text-left text-smalltext font-body touch-manipulation select-none",
+    row ? "flex-row items-center justify-between gap-3" : "flex-col justify-start",
+    selected ? "border-accentOne bg-accentOne text-base font-semibold" : `border-accentThree/70 text-text ${choiceHover}`,
   ].join(" ");
+}
+
+function OptionLabel({ label }: { label: string }) {
+  const splitAt = label.search(/[;:]/);
+  if (splitAt === -1) return label;
+  const lead = label.slice(0, splitAt).trim();
+  const rest = label.slice(splitAt + 1).trim();
+  if (!lead || !rest) return label;
+  return (
+    <>
+      <span className="block font-semibold">{lead}</span>
+      <span className="mt-1 block font-normal">{rest}</span>
+    </>
+  );
+}
+
+function ChoiceArrow() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
 }
 
 type Props = {
@@ -31,6 +68,8 @@ type Props = {
   columns?: 2 | 3;
   // Show this many options first, with Load more for the rest.
   previewCount?: number;
+  // Choosing an option moves to the next step. Each choice shows a trailing arrow.
+  advances?: boolean;
 }
 
 export function QuestionField({
@@ -43,19 +82,22 @@ export function QuestionField({
   hideRequiredMark = false,
   columns = 2,
   previewCount,
+  advances = false,
 }: Readonly<Props>) {
   const value = answers[q.id];
   const labelId = `${q.id}-label`;
   const [optionsExpanded, setOptionsExpanded] = useState(false);
+  // Latest selection, updated in the tap handler. Reading props here drops
+  // taps that land before the next render, which is what made repeated taps
+  // on one option fight each other.
+  const selectedRef = useRef<string[]>(Array.isArray(value) ? value : []);
+  selectedRef.current = Array.isArray(value) ? value : [];
 
   const toggle = (option: string) => {
-    const current = Array.isArray(value) ? value : [];
-    if (current.includes(option)) return onChange(q.id, current.filter((v) => v !== option));
-    const exclusive = EXCLUSIVE.has(option) || EXCLUSIVE_BY_QUESTION[q.id]?.includes(option);
-    const kept = exclusive
-      ? []
-      : current.filter((v) => !EXCLUSIVE.has(v) && !EXCLUSIVE_BY_QUESTION[q.id]?.includes(v));
-    onChange(q.id, [...kept, option]);
+    const current = selectedRef.current;
+    const next = current.includes(option) ? current.filter((v) => v !== option) : withOption(current, option, q.id);
+    selectedRef.current = next;
+    onChange(q.id, next);
   };
 
   return (
@@ -121,17 +163,20 @@ export function QuestionField({
               type="button"
               role="radio"
               aria-checked={value === o.value}
-              className={`${choiceClass(value === o.value)} ${q.type === "check" ? "min-w-24 text-center" : ""}`}
+              className={`${choiceClass(value === o.value, advances)} ${q.type === "check" ? "min-w-24 text-center" : ""}`}
               onClick={() => onChange(q.id, o.value)}
             >
-              {o.title ? (
-                <>
-                  <span className="block font-semibold">{o.title}</span>
-                  <span className="mt-1 block font-normal">{o.label}</span>
-                </>
-              ) : (
-                o.label
-              )}
+              <span className={advances ? "min-w-0" : undefined}>
+                {o.title ? (
+                  <>
+                    <span className="block font-semibold">{o.title}</span>
+                    <span className="mt-1 block font-normal">{o.label}</span>
+                  </>
+                ) : (
+                  <OptionLabel label={o.label} />
+                )}
+              </span>
+              {advances && <ChoiceArrow />}
             </button>
           ))}
         </div>
@@ -150,7 +195,7 @@ export function QuestionField({
                 className={choiceClass(selected)}
                 onClick={() => toggle(o.value)}
               >
-                {o.label}
+                <OptionLabel label={o.label} />
               </button>
             );
           })}
