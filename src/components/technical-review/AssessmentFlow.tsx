@@ -10,6 +10,7 @@ import { ResultsView } from "./ResultsView";
 import { INTRO_PAGE } from "./intro";
 import { clearAssessment, emptyAssessment, loadAssessment, saveAssessment, type SavedAssessment } from "./storage";
 import { Spinner } from "../ui/spinner";
+import { phAttrs, useStepViewed } from "../../lib/posthog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -510,6 +511,17 @@ export function AssessmentFlow() {
     resumedFor.current = null;
   }
 
+  // SPA-782: "assessment_step_viewed" for the checklist, each module and the
+  // results. The four first-visit steps send it from IntakeWizard (1–4).
+  const sectionIndex = view.kind === "section" ? sections.findIndex((s) => s.key === view.key) : -1;
+  let viewStep: [number, string] | null = null;
+  if (hydrated && state.intakeDone) {
+    if (view.kind === "home") viewStep = [4, "checklist"];
+    else if (view.kind === "section" && sectionIndex !== -1) viewStep = [5 + sectionIndex, `module:${view.key}`];
+    else if (view.kind === "results" && results) viewStep = [5 + sections.length, "results"];
+  }
+  useStepViewed("assessment", viewStep?.[0] ?? 0, viewStep?.[1] ?? null);
+
   // ── Render ───────────────────────────────────────────────────────────────
   const spinner = (
     <div className="flex justify-center h-screen items-center mt-[-100px]">
@@ -537,7 +549,12 @@ export function AssessmentFlow() {
   if (view.kind === "results" && results && state.reviewId) {
     body = (
       <div className="space-y-6">
-        <button type="button" className={linkClass} onClick={() => setView({ kind: "home" })}>
+        <button
+          type="button"
+          className={linkClass}
+          onClick={() => setView({ kind: "home" })}
+          {...phAttrs("assessment-results-back", "Back to the checklist", "results")}
+        >
           ← Back to the checklist
         </button>
         <ResultsView results={results} reviewId={state.reviewId} email={str(state.answers.intro_email)} />
@@ -612,10 +629,16 @@ export function AssessmentFlow() {
                 setEditingDetails(true);
                 setView({ kind: "intake" });
               }}
+              {...phAttrs("assessment-edit-details", "Edit your details", "checklist")}
             >
               Edit your details
             </button>
-            <button type="button" className={linkClass} onClick={() => setConfirmReset(true)}>
+            <button
+              type="button"
+              className={linkClass}
+              onClick={() => setConfirmReset(true)}
+              {...phAttrs("assessment-start-over", "Start a new assessment", "checklist")}
+            >
               Start a new assessment
             </button>
           </p>
@@ -675,10 +698,17 @@ function StartOverDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="gap-3 pt-2">
-          <AlertDialogCancel className={`${buttonClass} h-auto rounded-none bg-transparent shadow-none hover:bg-transparent`}>
+          <AlertDialogCancel
+            className={`${buttonClass} h-auto rounded-none bg-transparent shadow-none hover:bg-transparent`}
+            {...phAttrs("assessment-start-over-cancel", "Keep my answers", "checklist")}
+          >
             Keep my answers
           </AlertDialogCancel>
-          <AlertDialogAction className={`${nextButtonClass} h-auto rounded-none hover:bg-accentOne`} onClick={onConfirm}>
+          <AlertDialogAction
+            className={`${nextButtonClass} h-auto rounded-none hover:bg-accentOne`}
+            onClick={onConfirm}
+            {...phAttrs("assessment-start-over-confirm", "Start over", "checklist")}
+          >
             Start over
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -765,6 +795,7 @@ function IntakePage({
               onChange={onChange}
               missing={missing.has(q.id)}
               hideRequiredMark
+              phStep="edit_details"
             />
           ))}
       </fieldset>
@@ -777,11 +808,22 @@ function IntakePage({
 
       <div className="flex flex-wrap items-center gap-4">
         {onBack && (
-          <button type="button" className={buttonClass} onClick={onBack} disabled={!!busy}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={onBack}
+            disabled={!!busy}
+            {...phAttrs("assessment-edit-details-back", "Back", "edit_details")}
+          >
             Back
           </button>
         )}
-        <button type="submit" className={`${nextButtonClass} inline-flex items-center gap-2`} disabled={!!busy}>
+        <button
+          type="submit"
+          className={`${nextButtonClass} inline-flex items-center gap-2`}
+          disabled={!!busy}
+          {...phAttrs("assessment-edit-details-continue", "Continue to your checklist", "edit_details")}
+        >
           {busy && <Spinner className="size-4" />}
           {busy ?? "Continue to your checklist"}
         </button>
@@ -794,26 +836,30 @@ function IntakePage({
 // why this step is being asked is in that same line. Stage moves on as soon
 // as it's chosen. Concerns, company, and role wait for Continue. The lead
 // is created only from the last button.
-const WIZARD_STEPS: { ids: string[]; kicker: string; title: string; body: string }[] = [
+const WIZARD_STEPS: { name: string; ids: string[]; kicker: string; title: string; body: string }[] = [
   {
+    name: "stage",
     ids: ["stage"],
     kicker: "Free code review & report",
     title: "From vibe coded to production ready",
     body: "Find the gaps between a product that demos well and one your business can rely on.",
   },
   {
+    name: "concerns",
     ids: ["concerns"],
     kicker: "Prevalent risks",
     title: "Where should we start?",
     body: "Pick what weighs most on your mind. We'll start there, but the assessment still covers everything.",
   },
   {
+    name: "company_role",
     ids: ["intro_company", "intro_role"],
     kicker: "Who you are",
     title: "A report written for you",
     body: "Whether you own the software, the product, or the whole company, the report has to make sense for you.",
   },
   {
+    name: "contact",
     ids: ["intro_name", "intro_email"],
     kicker: "Your personalized report",
     title: "Where should we send your report?",
@@ -919,6 +965,9 @@ function IntakeWizard({
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  // SPA-782: steps 1–4 of the assessment.
+  useStepViewed("assessment", step, stepMeta.name);
+
   useEffect(() => {
     const id = step === 2 ? "intro_company" : step === 3 ? "intro_name" : null;
     if (!id) return;
@@ -1014,6 +1063,7 @@ function IntakeWizard({
             hideRequiredMark
             advances={q.id === "stage"}
             previewCount={step === 1 ? 6 : undefined}
+            phStep={stepMeta.name}
           />
         ))}
       </fieldset>
@@ -1026,17 +1076,33 @@ function IntakeWizard({
 
       <div className="flex flex-wrap items-center gap-4">
         {step > 0 && (
-          <button type="button" className={linkClass} onClick={() => go(step - 1)} disabled={!!busy}>
+          <button
+            type="button"
+            className={linkClass}
+            onClick={() => go(step - 1)}
+            disabled={!!busy}
+            {...phAttrs(`assessment-${stepMeta.name}-back`, "Back", stepMeta.name)}
+          >
             Back
           </button>
         )}
         {(step === 1 || step === 2) && (
-          <button type="submit" className={`${nextButtonClass} ml-auto`} disabled={!!busy}>
+          <button
+            type="submit"
+            className={`${nextButtonClass} ml-auto`}
+            disabled={!!busy}
+            {...phAttrs(`assessment-${stepMeta.name}-continue`, "Continue", stepMeta.name)}
+          >
             Continue
           </button>
         )}
         {step === 3 && (
-          <button type="submit" className={`${nextButtonClass} ml-auto inline-flex items-center gap-2`} disabled={!!busy}>
+          <button
+            type="submit"
+            className={`${nextButtonClass} ml-auto inline-flex items-center gap-2`}
+            disabled={!!busy}
+            {...phAttrs("assessment-contact-submit", "Access your Assessment", stepMeta.name)}
+          >
             {busy && <Spinner className="size-4" />}
             {busy ?? "Access your Assessment"}
           </button>

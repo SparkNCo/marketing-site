@@ -1,0 +1,51 @@
+// SPA-782: PostHog attributes on what people click in the homepage intake and
+// /assessment, and an event each time one of their steps is shown.
+// PostHog itself is the snippet in components/posthog.astro (window.posthog);
+// autocapture sends the data-ph-capture-attribute-* values with each click.
+import { useEffect } from "react";
+
+type PostHog = { capture?: (event: string, properties?: Record<string, unknown>) => void };
+
+export type PhFlow = "landing" | "assessment";
+
+// Typed values that are personal data: never sent to PostHog.
+const PERSONAL = new Set(["intro_email", "intro_name", "intro_company", "name", "email", "company", "phone", "first_name", "last_name"]);
+
+/** On anything clickable: a unique id, its text and the step it's in. */
+export function phAttrs(id: string, action: string, step: string) {
+  return {
+    id,
+    "data-ph-capture-attribute-action": action,
+    "data-ph-capture-attribute-step": step,
+  };
+}
+
+/**
+ * On an input: the same, plus what's typed in it, unless the field is
+ * personal data (`field`: its question or form field name).
+ */
+export function phInputAttrs(id: string, label: string, step: string, field: string, value: string) {
+  return {
+    ...phAttrs(id, label, step),
+    ...(PERSONAL.has(field) ? {} : { "data-ph-capture-value": value }),
+  };
+}
+
+/** "assessment_step_viewed" each time a step is shown. */
+export function useStepViewed(flow: PhFlow, stepIndex: number, stepName: string | null) {
+  useEffect(() => {
+    if (stepName == null) return;
+    (globalThis as { posthog?: PostHog }).posthog?.capture?.("assessment_step_viewed", {
+      step: stepIndex + 1,
+      step_name: stepName,
+      flow,
+    });
+  }, [flow, stepIndex, stepName]);
+}
+
+/** A stable id fragment from an option value or label. */
+export const phSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "./api";
+import { phAttrs, phSlug } from "../../lib/posthog";
 import type { Finding, IdeaResults, OfferInfo, Results, TechnicalResults } from "./types";
 
 const STAGE_COPY: Record<TechnicalResults["stage"], string> = {
@@ -66,6 +67,7 @@ function ConfirmEmail({ reviewId, initialEmail }: Readonly<{ reviewId: string; i
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-label="Email for your report"
+          {...phAttrs("assessment-results-email", "Email for your report", "results")}
         />
       ) : (
         <p className="text-body text-text">
@@ -73,11 +75,22 @@ function ConfirmEmail({ reviewId, initialEmail }: Readonly<{ reviewId: string; i
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={primaryButtonClass} onClick={confirm} disabled={state === "sending" || !email.trim()}>
+        <button
+          type="button"
+          className={primaryButtonClass}
+          onClick={confirm}
+          disabled={state === "sending" || !email.trim()}
+          {...phAttrs("assessment-results-confirm-email", editing ? "Send to this email" : "Confirm", "results")}
+        >
           {state === "sending" ? "Sending…" : editing ? "Send to this email" : "Confirm"}
         </button>
         {!editing && (
-          <button type="button" className={buttonClass} onClick={() => setEditing(true)}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={() => setEditing(true)}
+            {...phAttrs("assessment-results-edit-email", "Edit email", "results")}
+          >
             Edit email
           </button>
         )}
@@ -107,7 +120,12 @@ function FindingCard({ finding }: Readonly<{ finding: Finding }>) {
       <div className="space-y-2">
         <p className="text-sm text-text/75">Fix prompt — paste into Cursor, Lovable or Claude:</p>
         <pre className="whitespace-pre-wrap bg-text/5 p-3 text-sm text-text/75">{finding.fixPrompt}</pre>
-        <button type="button" className="text-sm font-semibold text-neutralOne hover:underline" onClick={copy}>
+        <button
+          type="button"
+          className="text-sm font-semibold text-neutralOne hover:underline"
+          onClick={copy}
+          {...phAttrs(`assessment-results-copy-prompt-${phSlug(finding.id)}`, "Copy prompt", "results")}
+        >
           {copied ? "Copied" : "Copy prompt"}
         </button>
       </div>
@@ -129,7 +147,12 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
       <div className="space-y-2">
         <h3 className="text-body font-bold text-neutralOne">{primary.title}</h3>
         <p className="text-smalltext text-text/75">{primary.description}</p>
-        <button type="button" className={primaryButtonClass} onClick={() => book(primary)}>
+        <button
+          type="button"
+          className={primaryButtonClass}
+          onClick={() => book(primary)}
+          {...phAttrs(`assessment-results-book-${phSlug(primary.id)}`, "Book a time", "results")}
+        >
           Book a time
         </button>
       </div>
@@ -140,7 +163,12 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
               <p className="text-smalltext text-text/75">
                 <span className="font-semibold text-text">{offer.title}</span> — {offer.description}
               </p>
-              <button type="button" className={buttonClass} onClick={() => book(offer)}>
+              <button
+                type="button"
+                className={buttonClass}
+                onClick={() => book(offer)}
+                {...phAttrs(`assessment-results-book-${phSlug(offer.id)}`, "Book", "results")}
+              >
                 Book
               </button>
             </div>
@@ -345,7 +373,12 @@ function BookConsultTop({ results, reviewId }: Readonly<{ results: Results; revi
   return (
     <section className="flex flex-col gap-4 border border-accentOne/40 bg-accentOne/5 p-5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-body text-text">{text}</p>
-      <button type="button" className={`${primaryButtonClass} shrink-0`} onClick={book}>
+      <button
+        type="button"
+        className={`${primaryButtonClass} shrink-0`}
+        onClick={book}
+        {...phAttrs("assessment-results-free-consult", "Book a free consult", "results")}
+      >
         Book a free consult
       </button>
     </section>
@@ -380,10 +413,20 @@ function AgentsMd({ content }: Readonly<{ content: string }>) {
         Code, Codex, Copilot and other AI coding agents read it, so they follow these rules and know about the gaps above.
       </p>
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={primaryButtonClass} onClick={copy}>
+        <button
+          type="button"
+          className={primaryButtonClass}
+          onClick={copy}
+          {...phAttrs("assessment-results-copy-agents-md", "Copy AGENTS.md", "results")}
+        >
           {copied ? "Copied" : "Copy AGENTS.md"}
         </button>
-        <button type="button" className={buttonClass} onClick={download}>
+        <button
+          type="button"
+          className={buttonClass}
+          onClick={download}
+          {...phAttrs("assessment-results-download-agents-md", "Download AGENTS.md", "results")}
+        >
           Download
         </button>
       </div>

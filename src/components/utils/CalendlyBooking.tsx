@@ -5,6 +5,13 @@ import { Button } from "../ui/button";
 import type { CalendarSubmitData } from "./interfaces";
 import { MobileTimes } from "./MobileTimes";
 import { NextButton } from "../landing/components/NextFormButton";
+import { phAttrs, phSlug } from "../../lib/posthog";
+
+const hhmm = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+// SPA-782: the text of a time slot button, for PostHog.
+export const slotText = (slot: { start: string; end: string }) => `${hhmm(slot.start)} - ${hhmm(slot.end)}`;
+// SPA-782: the text of a day button, for PostHog.
+const dayText = (day: Date) => `${day.toLocaleDateString(undefined, { weekday: "short" })} ${day.getDate()}`;
 
 export type Slot = {
   start: string;
@@ -128,6 +135,7 @@ export default function CalendlyBooking({
               setDayOffset(newOffset);
               fetchAvailabilityRange(newOffset);
             }}
+            {...phAttrs("landing-calendar-days-prev", "Previous days", "calendar")}
           >
             &lt;
           </Button>
@@ -140,6 +148,7 @@ export default function CalendlyBooking({
                 <button
                   key={key}
                   onClick={() => setSelectedDate(key)}
+                  {...phAttrs(`landing-calendar-day-${key}`, dayText(day), "calendar")}
                   className={choiceClass(selectedDate === key)}
                 >
                   <div className="font-semibold">
@@ -163,6 +172,7 @@ export default function CalendlyBooking({
               setDayOffset(newOffset);
               fetchAvailabilityRange(newOffset);
             }}
+            {...phAttrs("landing-calendar-days-next", "Next days", "calendar")}
           >
             &gt;
           </Button>
@@ -178,6 +188,7 @@ export default function CalendlyBooking({
                 <button
                   key={key}
                   onClick={() => setSelectedDate(key)}
+                  {...phAttrs(`landing-calendar-day-${key}-mobile`, dayText(day), "calendar")}
                   className={choiceClass(selectedDate === key)}
                 >
                   <div className="font-semibold">
@@ -202,6 +213,7 @@ export default function CalendlyBooking({
                 setDayOffset(newOffset);
                 fetchAvailabilityRange(newOffset);
               }}
+              {...phAttrs("landing-calendar-days-prev-mobile", "Previous days", "calendar")}
             >
               &lt;
             </Button>
@@ -216,6 +228,7 @@ export default function CalendlyBooking({
                 setDayOffset(newOffset);
                 fetchAvailabilityRange(newOffset);
               }}
+              {...phAttrs("landing-calendar-days-next-mobile", "Next days", "calendar")}
             >
               &gt;
             </Button>
@@ -236,6 +249,7 @@ export default function CalendlyBooking({
                     key={slot.start}
                     onClick={() => setSelectedSlot(slot)}
                     className={choiceClass(selectedSlot?.start === slot.start)}
+                    {...phAttrs(`landing-calendar-time-${phSlug(slot.start)}`, slotText(slot), "calendar")}
                   >
                     {new Date(slot.start).toLocaleTimeString([], {
                       hour: "2-digit",
@@ -289,6 +303,8 @@ export default function CalendlyBooking({
         disabled={!canSubmit}
         loading={submitting}
         text="Confirm Meeting"
+        phStep="calendar"
+        phId="landing-calendar"
       />
       {error && <p className="text-red-500">{error}</p>}
     </div>

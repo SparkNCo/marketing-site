@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { AnswerValue, Answers, Question } from "./types";
 import { questionText } from "./conditions";
+import { phAttrs, phInputAttrs, phSlug } from "../../lib/posthog";
 
 // Options that mean "none of the above": picking one clears the others.
 const EXCLUSIVE = new Set(["none", "dont_know", "not_sure"]);
@@ -70,6 +71,10 @@ type Props = {
   previewCount?: number;
   // Choosing an option moves to the next step. Each choice shows a trailing arrow.
   advances?: boolean;
+  // SPA-782: the step this field is in, and the start of its ids
+  // ("landing" when the homepage intake reuses it), for PostHog.
+  phStep?: string;
+  phPrefix?: string;
 }
 
 export function QuestionField({
@@ -83,8 +88,14 @@ export function QuestionField({
   columns = 2,
   previewCount,
   advances = false,
+  phStep = "assessment",
+  phPrefix = "assessment",
 }: Readonly<Props>) {
   const value = answers[q.id];
+  const phId = `${phPrefix}-${q.id}`;
+  const text = questionText(q, answers);
+  const option = (o: { value: string; label: string; title?: string }) =>
+    phAttrs(`${phId}-${phSlug(o.value)}`, o.title ?? o.label, phStep);
   const labelId = `${q.id}-label`;
   const [optionsExpanded, setOptionsExpanded] = useState(false);
   // Latest selection, updated in the tap handler. Reading props here drops
@@ -111,7 +122,7 @@ export function QuestionField({
         {/* The technical subtitle sits just above the question. Inside the
             legend, since a fieldset's legend has to come first. */}
         {q.subtitle && <span className="mb-1 block text-sm font-normal italic text-text/75">{q.subtitle}</span>}
-        {questionText(q, answers)}
+        {text}
         {/* {q.required && !hideRequiredMark && (
           <span aria-hidden="true" className="ml-1 text-neutralOne">
             *
@@ -132,6 +143,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? ""}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
+          {...phInputAttrs(phId, text, phStep, q.id, typeof value === "string" ? value : "")}
         />
       )}
 
@@ -142,6 +154,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? "One per line"}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
+          {...phInputAttrs(phId, text, phStep, q.id, typeof value === "string" ? value : "")}
         />
       )}
 
@@ -165,6 +178,7 @@ export function QuestionField({
               aria-checked={value === o.value}
               className={`${choiceClass(value === o.value, advances)} ${q.type === "check" ? "min-w-24 text-center" : ""}`}
               onClick={() => onChange(q.id, o.value)}
+              {...option(o)}
             >
               <span className={advances ? "min-w-0" : undefined}>
                 {o.title ? (
@@ -194,6 +208,7 @@ export function QuestionField({
                 aria-checked={selected}
                 className={choiceClass(selected)}
                 onClick={() => toggle(o.value)}
+                {...option(o)}
               >
                 <OptionLabel label={o.label} />
               </button>
@@ -206,6 +221,7 @@ export function QuestionField({
                 type="button"
                 className="bg-accentThree px-3 py-1.5 text-sm text-neutralOne"
                 onClick={() => setOptionsExpanded(true)}
+                {...phAttrs(`${phId}-load-more`, "Load more", phStep)}
               >
                 Load more
               </button>

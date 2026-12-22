@@ -16,6 +16,8 @@ type Props<T extends Record<string, boolean>> = {
   readOnly?: boolean;
   className?: string;
   rows?: number;
+  // SPA-782: PostHog attributes for the textarea (lib/posthog).
+  phProps?: Record<string, string>;
 };
 
 export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
@@ -30,6 +32,7 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   readOnly = false,
   className = "",
   rows,
+  phProps,
 }: Readonly<Props<T>>) {
   const [loading, setLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -105,6 +108,7 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
         readOnly={readOnly}
         disabled={readOnly}
         rows={rows}
+        {...phProps}
         className={`w-full min-h-48 bg-white px-4 pt-4 pb-8 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
       />
 

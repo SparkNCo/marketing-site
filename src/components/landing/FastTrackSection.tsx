@@ -25,6 +25,7 @@ const FastTrackSection: React.FC<HeroSectionProps> = ({ setMode }) => {
         inputWrapperClassName="w-[260px] sm:w-[320px] md:w-[378px]"
         buttonClassName="w-[130px] h-[60px] self-center text-text bg-base"
         onValidSubmit={() => setMode?.("form")}
+        phId="landing-fast-track-email"
       />
     </main>
   );

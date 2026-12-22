@@ -1,5 +1,6 @@
 import { isAnswered, isShown } from "./conditions";
 import { QuestionField } from "./QuestionField";
+import { phAttrs } from "../../lib/posthog";
 import { Spinner } from "../ui/spinner";
 import type { AnswerValue, Answers, IdeaEnrichment, Question } from "./types";
 
@@ -129,7 +130,12 @@ export function ChecklistHome({
             From there, you can book 30 minutes with us to walk you through your report and review your codebase.
           </p>
           {nextSection ? (
-            <button type="button" className={primaryButtonClass} onClick={() => onOpen(nextSection.key)}>
+            <button
+              type="button"
+              className={primaryButtonClass}
+              onClick={() => onOpen(nextSection.key)}
+              {...phAttrs("assessment-checklist-start", "Ready to get started?", "checklist")}
+            >
                Ready to get started?
             </button>
           ) : null}
@@ -145,7 +151,13 @@ export function ChecklistHome({
               See your score, what to fix first, and an AGENTS.md file for your repository.
             </p>
           </div>
-          <button type="button" className={`${primaryButtonClass} inline-flex shrink-0 items-center gap-2`} onClick={onResults} disabled={loadingResults}>
+          <button
+            type="button"
+            className={`${primaryButtonClass} inline-flex shrink-0 items-center gap-2`}
+            onClick={onResults}
+            disabled={loadingResults}
+            {...phAttrs("assessment-checklist-results", "See my results", "checklist")}
+          >
             {loadingResults && <Spinner className="size-4" />}
             {loadingResults ? "Building your report…" : "See my results"}
           </button>
@@ -175,6 +187,7 @@ export function ChecklistHome({
                 <button
                   type="button"
                   onClick={() => onOpen(s.key)}
+                  {...phAttrs(`assessment-checklist-open-${s.key}`, s.title, "checklist")}
                   className="group flex w-full items-center gap-4 border border-text/15 bg-neutralOne px-5 py-4 text-left transition-colors hover:border-accentOne"
                 >
                   <span className="text-smalltext font-semibold text-accentTwo">{pad(i + 1)}</span>
@@ -217,7 +230,13 @@ export function ChecklistHome({
             Book a 30 minute call with a specialist who can review both your code and your business, and help guide you to your next step
           </p>
         </div>
-        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${primaryButtonClass} shrink-0 text-center`}>
+        <a
+          href={bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${primaryButtonClass} shrink-0 text-center`}
+          {...phAttrs("assessment-checklist-book-consult", "Book a consult", "checklist")}
+        >
           Book a consult
         </a>
       </aside>
@@ -251,10 +270,16 @@ export function SectionView({
 }: Readonly<SectionProps>) {
   const p = sectionProgress(section, answers);
   const shown = section.questions.filter((q) => isShown(q, answers));
+  const phStep = `module:${section.key}`;
 
   return (
     <section className="space-y-8" aria-labelledby="section-title">
-      <button type="button" className={backButtonClass} onClick={onBack}>
+      <button
+        type="button"
+        className={backButtonClass}
+        onClick={onBack}
+        {...phAttrs(`assessment-${section.key}-all-topics`, "All topics", phStep)}
+      >
         <Chevron left /> All topics
       </button>
 
@@ -288,19 +313,30 @@ export function SectionView({
               onChange={onChange}
               hint={enrichment?.questions[q.id]?.hint}
               placeholder={enrichment?.questions[q.id]?.placeholder}
+              phStep={phStep}
             />
           </li>
         ))}
       </ol>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-text/10 pt-6">
-        <button type="button" className={backButtonClass} onClick={onBack}>
+        <button
+          type="button"
+          className={backButtonClass}
+          onClick={onBack}
+          {...phAttrs(`assessment-${section.key}-back`, "Back to all topics", phStep)}
+        >
           <Chevron left /> Back to all topics
         </button>
         <div className="flex items-center gap-4">
           <span className="text-sm text-accentTwo">Progress saves automatically</span>
           {p.done && (
-            <button type="button" className={primaryButtonClass} onClick={onNext ?? onFinish}>
+            <button
+              type="button"
+              className={primaryButtonClass}
+              onClick={onNext ?? onFinish}
+              {...phAttrs(`assessment-${section.key}-${onNext ? "next" : "finish"}`, onNext ? "Next topic" : "Finish", phStep)}
+            >
               {onNext ? "Next topic" : "Finish"}
             </button>
           )}

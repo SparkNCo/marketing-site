@@ -15,6 +15,7 @@ import { useApp } from "../lib/AppProvider";
 import { saveLeadProgress, type LeadProgressFields } from "../lib/leadProgress";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
 import { trackMetaPixel } from "../lib/metaPixel";
+import { useStepViewed } from "../lib/posthog";
 import type { IntakePath } from "./landing/engagementPath";
 
 type AvailabilityResponse = {
@@ -223,6 +224,8 @@ export default function DealForm({
   };
 
   const stepIndex = FORM_STEPS.indexOf(currentStep);
+  // SPA-782: each step of the homepage intake.
+  useStepViewed("landing", stepIndex, currentStep);
 
   return (
     <main

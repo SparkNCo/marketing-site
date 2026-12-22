@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import type { HeroSectionProps } from "../utils/interfaces";
 import type { EngagementPath } from "./engagementPath";
+import { phAttrs, phSlug } from "../../lib/posthog";
 
 const PATHS = [
   {
@@ -236,6 +237,7 @@ const HeroSection: React.FC<
                     type="button"
                     aria-pressed={selected}
                     onClick={() => selectPath(index)}
+                    {...phAttrs(`landing-hero-path-${phSlug(path.title)}`, path.title, "home")}
                     className={`flex-1 border-2 border-base px-3 py-4 text-center text-base transition-colors ${selected ? "bg-base text-text" : "bg-transparent text-base hover:bg-base hover:text-text"}`}
                   >
                     <span className="font-title text-body">{path.title}</span>
@@ -250,6 +252,7 @@ const HeroSection: React.FC<
               <button
                 type="button"
                 onClick={() => setMode?.("form")}
+                {...phAttrs("landing-hero-start-mobile", "Let's Go", "home")}
                 className="w-full bg-accentOne px-4 py-3 text-center font-title text-body text-base transition-opacity hover:opacity-90 md:hidden"
               >
                 Let's Go
@@ -258,6 +261,7 @@ const HeroSection: React.FC<
                 type="button"
                 aria-label="Continue"
                 onClick={() => setMode?.("form")}
+                {...phAttrs("landing-hero-start", "Continue", "home")}
                 className="hidden shrink-0 bg-accentOne p-2 text-base transition-opacity hover:opacity-90 md:inline-flex"
               >
                 <ArrowRight className="size-6" aria-hidden="true" />

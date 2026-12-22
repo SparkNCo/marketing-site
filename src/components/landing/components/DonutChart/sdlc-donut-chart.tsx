@@ -767,6 +767,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
           inputWrapperClassName="w-[260px] max-w-full sm:w-[320px] md:w-[378px]"
           buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-base bg-text "
           onValidSubmit={() => setMode?.("form")}
+          phId="landing-sdlc-email"
         />
       </div>
     </div>

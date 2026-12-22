@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SignInDialog } from "./SignInDialog";
+import { phAttrs } from "../../lib/posthog";
 import type { Score } from "./types";
 
 // Top of /assessment: the running score (right) and, once signed in, which
@@ -25,6 +26,7 @@ export function SignInToSave({ defaultEmail }: Readonly<{ defaultEmail: string }
         type="button"
         className="border-2 border-text px-4 py-2 mt-8 md:mt-0 text-sm font-semibold text-text transition-colors hover:border-accentOne"
         onClick={() => setOpen(true)}
+        {...phAttrs("assessment-sign-in", "Sign in to save progress", "checklist")}
       >
         Sign in to save progress
       </button>
@@ -40,7 +42,12 @@ export function AssessmentBar({ score, showScore, sectionsDone, sectionsTotal, s
         <div className="text-sm text-text/75">
           <span>
             Saving to <strong className="text-text">{signedInEmail}</strong> ·{" "}
-            <button type="button" className="underline hover:text-neutralOne" onClick={onSignOut}>
+            <button
+              type="button"
+              className="underline hover:text-neutralOne"
+              onClick={onSignOut}
+              {...phAttrs("assessment-sign-out", "Sign out", "checklist")}
+            >
               Sign out
             </button>
           </span>
