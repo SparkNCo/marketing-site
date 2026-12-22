@@ -23,7 +23,7 @@ export function SignInToSave({ defaultEmail }: Readonly<{ defaultEmail: string }
     <>
       <button
         type="button"
-        className="border-2 border-text px-4 py-2 mt-8 md:mt-0 text-sm font-semibold text-text transition-colors hover:border-accentOne hover:text-neutralOne"
+        className="border-2 border-text px-4 py-2 mt-8 md:mt-0 text-sm font-semibold text-text transition-colors hover:border-accentOne"
         onClick={() => setOpen(true)}
       >
         Sign in to save progress

@@ -209,7 +209,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
 
             {busy === "sending" && (
               <p className="flex items-center gap-2 text-smalltext text-text/75">
-                <Spinner className="size-4 text-neutralOne" /> Sending your passcode…
+                <Spinner className="size-4 text-accentOne" /> Sending your passcode…
               </p>
             )}
 

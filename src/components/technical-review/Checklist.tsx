@@ -21,7 +21,7 @@ export type ChecklistSection = {
 const primaryButtonClass =
   "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
 const backButtonClass =
-  "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:text-neutralOne transition-colors";
+  "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:underline underline-offset-4";
 
 // `shown` is every question on screen, including optional ones. `total` is
 // the required ones (or all of them, when none are required): that's what
@@ -163,7 +163,7 @@ export function ChecklistHome({
             Table of contents
           </h2>
           <span className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-accentThree font-bold/75">
-            {updating && <Spinner className="size-3.5 text-neutralOne" />}
+            {updating && <Spinner className="size-3.5 text-accentOne" />}
             {updating ? "Updating your checklist…" : `${pad(sections.length)} topics`}
           </span>
         </div>
