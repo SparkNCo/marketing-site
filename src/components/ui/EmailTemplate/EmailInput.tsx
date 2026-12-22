@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useState } from "react";
 import PrimaryButton from "../primary-button";
 import { useApp } from "../../../lib/AppProvider";
 import { trackMetaPixel } from "../../../lib/metaPixel";
@@ -32,7 +32,8 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
   const [email, setEmail] = useState(leadEmail || "");
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
-  const inputId = useId();
+  // One id for the label (SPA-764) and PostHog (SPA-782).
+  const inputId = `${phId}-email`;
   const errorId = `${inputId}-error`;
 
   const isValidEmail = (email: string) => {
@@ -82,7 +83,6 @@ const EmailCapture: React.FC<EmailCaptureProps> = ({
           Email address
         </label>
         <input
-          id={inputId}
           type="email"
           autoComplete="email"
           aria-required="true"

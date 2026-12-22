@@ -95,6 +95,11 @@ export function QuestionField({
   phPrefix = "assessment",
 }: Readonly<Props>) {
   const value = answers[q.id];
+  // SPA-764: required / missing on the control itself.
+  const fieldAria = {
+    "aria-required": q.required || undefined,
+    "aria-invalid": missing || undefined,
+  };
   const phId = `${phPrefix}-${q.id}`;
   const text = questionText(q, answers);
   const option = (o: { value: string; label: string; title?: string }) =>
@@ -146,6 +151,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? ""}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
+          {...fieldAria}
           {...phInputAttrs(phId, text, phStep, q.id)}
         />
       )}
@@ -157,6 +163,7 @@ export function QuestionField({
           placeholder={placeholder ?? q.placeholder ?? "One per line"}
           onChange={(e) => onChange(q.id, e.target.value)}
           aria-labelledby={labelId}
+          {...fieldAria}
           {...phInputAttrs(phId, text, phStep, q.id)}
         />
       )}

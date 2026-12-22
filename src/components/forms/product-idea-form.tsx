@@ -182,7 +182,7 @@ export function ProductIdeaForm({
           placeholder=""
           wait={500}
           rows={4}
-          phProps={phInputAttrs("landing-product-description", TEXTAREA_LABELS[path], "product", "product_idea")}
+          phProps={phInputAttrs("product-idea", TEXTAREA_LABELS[path], "product", "product_idea")}
           className="!min-h-24 resize-y text-smalltext text-text placeholder:text-text/75"
         />
         <div
