@@ -503,8 +503,8 @@ export function AssessmentFlow() {
   if (loadError) return <p className="text-body text-text">{loadError}</p>;
   if (!qs || !intro || !hydrated) {
     return (
-      <div className="flex justify-center py-24">
-        <Spinner className="size-10 text-neutralOne" />
+      <div className="flex justify-center h-screen items-center mt-[-100px]">
+        <Spinner className="size-10 text-accentThree" />
       </div>
     );
   }
@@ -996,6 +996,7 @@ function IntakeWizard({
             onChange={onWizardChange}
             missing={missing.has(q.id)}
             hideRequiredMark
+            advances={q.id === "stage"}
             previewCount={step === 1 ? 6 : undefined}
           />
         ))}

@@ -1,6 +1,8 @@
 import clsx from "clsx";
 
-export default function Footer({ mode = "index" }: Readonly<{ mode?: string }>) {
+export default function Footer({
+  mode = "index",
+}: Readonly<{ mode?: string }>) {
   return (
     <footer
       className={clsx("w-full bg-text text-base font-semibold", {
@@ -17,7 +19,7 @@ export default function Footer({ mode = "index" }: Readonly<{ mode?: string }>) 
       >
         <div
           className="
-            grid grid-cols-2 gap-y-4 text-center
+            grid grid-cols-2 text-center
             lg:flex lg:flex-row lg:items-center lg:justify-around lg:gap-10 lg:text-left lg:flex-1
           "
         >
@@ -51,9 +53,7 @@ export default function Footer({ mode = "index" }: Readonly<{ mode?: string }>) 
           </div>
         </div>
 
-        <div
-          className="flex flex-col gap-1 text-smalltext text-center w-full lg:hidden"
-        >
+        <div className="flex flex-col gap-1 text-smalltext text-center w-full lg:hidden">
           <span>2026 Spark & Co Technologies Inc.</span>
           <span>Registered in Canada. All rights reserved.</span>
         </div>
