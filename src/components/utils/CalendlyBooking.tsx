@@ -11,7 +11,7 @@ const hhmm = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "2-di
 // SPA-782: the text of a time slot button, for PostHog.
 export const slotText = (slot: { start: string; end: string }) => `${hhmm(slot.start)} - ${hhmm(slot.end)}`;
 // SPA-782: the text of a day button, for PostHog.
-const dayText = (day: Date) => `${day.toLocaleDateString(undefined, { weekday: "short" })} ${day.getDate()}`;
+const dayText = (day: Date) => `${day.toLocaleDateString("en-US", { weekday: "short" })} ${day.getDate()}`;
 
 export type Slot = {
   start: string;
@@ -95,7 +95,7 @@ export default function CalendlyBooking({
   const timeLabel = (slot: Slot) =>
     `${new Date(slot.start).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })} - ${new Date(slot.end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })}`;
 
-  const dayButton = (day: Date) => {
+  const dayButton = (day: Date, phSuffix = "") => {
     const key = toDayKey(day);
     const selected = selectedDate === key;
     return (
@@ -105,6 +105,7 @@ export default function CalendlyBooking({
         aria-pressed={selected}
         aria-label={dayName(day)}
         onClick={() => setSelectedDate(key)}
+        {...phAttrs(`landing-calendar-day-${key}${phSuffix}`, dayText(day), "calendar")}
         className={choiceClass(selected)}
       >
         <div className="font-semibold" aria-hidden="true">
@@ -198,26 +199,8 @@ export default function CalendlyBooking({
             <span aria-hidden="true">&lt;</span>
           </Button>
 
-          <div className="grid grid-cols-5 gap-3 flex-1">
-            {nextDays.slice(0, 5).map((day) => {
-              const key = toDayKey(day);
-
-              return (
-                <button
-                  key={key}
-                  onClick={() => setSelectedDate(key)}
-                  {...phAttrs(`landing-calendar-day-${key}`, dayText(day), "calendar")}
-                  className={choiceClass(selectedDate === key)}
-                >
-                  <div className="font-semibold">
-                    {day.toLocaleDateString(undefined, {
-                      weekday: "short",
-                    })}
-                  </div>
-                  <div className="text-body">{day.getDate()}</div>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-5 gap-3 flex-1" role="group" aria-labelledby="booking-day-heading" aria-busy={loadingTimes}>
+            {nextDays.slice(0, 5).map((day) => dayButton(day))}
           </div>
 
           <Button
@@ -239,26 +222,8 @@ export default function CalendlyBooking({
 
         {/* MOBILE (new layout) */}
         <div className="flex flex-col gap-4 md:hidden">
-          <div className="grid grid-cols-3 gap-3">
-            {nextDays.map((day) => {
-              const key = toDayKey(day);
-
-              return (
-                <button
-                  key={key}
-                  onClick={() => setSelectedDate(key)}
-                  {...phAttrs(`landing-calendar-day-${key}-mobile`, dayText(day), "calendar")}
-                  className={choiceClass(selectedDate === key)}
-                >
-                  <div className="font-semibold">
-                    {day.toLocaleDateString(undefined, {
-                      weekday: "short",
-                    })}
-                  </div>
-                  <div className="text-body">{day.getDate()}</div>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-3 gap-3" role="group" aria-labelledby="booking-day-heading" aria-busy={loadingTimes}>
+            {nextDays.map((day) => dayButton(day, "-mobile"))}
           </div>
 
           <div className="flex justify-between">
