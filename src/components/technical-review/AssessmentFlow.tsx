@@ -7,6 +7,7 @@ import { ChecklistHome, SectionView, sectionProgress, type ChecklistSection } fr
 import { isAnswered, isShown, missingRequired, pageError } from "./conditions";
 import { QuestionField } from "./QuestionField";
 import { ResultsView } from "./ResultsView";
+import { INTRO_PAGE } from "./intro";
 import { clearAssessment, emptyAssessment, loadAssessment, saveAssessment, type SavedAssessment } from "./storage";
 import { Spinner } from "../ui/spinner";
 import {
@@ -33,7 +34,9 @@ import type { AnswerValue, Answers, IdeaEnrichment, Plan, Question, Questionnair
 //      finished; only Yes / No / Unsure checks count.
 //   3. All modules done → results, with an AGENTS.md for their repository.
 // Progress is kept in localStorage; signing in also lets them continue on
-// another device. The backend decides the questions and scores.
+// another device. The backend decides the checklist questions and scores;
+// the first page is hardcoded (./intro), so nothing is fetched before the
+// email (SPA-785).
 
 type View = { kind: "intake" } | { kind: "home" } | { kind: "section"; key: string } | { kind: "results" };
 
@@ -195,14 +198,8 @@ export function AssessmentFlow() {
   const update = (patch: Partial<SavedAssessment>) =>
     setState((s) => ({ ...s, ...patch, updatedAt: new Date().toISOString() }));
 
-  // ── Load: questionnaire, this browser's progress, the session ────────────
+  // ── Load: this browser's progress, the session ──────────────────────────
   useEffect(() => {
-    api.questions().then(
-      (q) =>
-        // An older backend has no checklist modules yet (deploy order).
-        q.checklist ? setQs(q) : setLoadError("The assessment is being updated. Please try again in a few minutes."),
-      () => setLoadError("We couldn't load the assessment. Please refresh the page."),
-    );
     const saved = loadAssessment();
     if (saved) {
       setState(saved);
@@ -222,6 +219,20 @@ export function AssessmentFlow() {
     if (hydrated) saveAssessment(state);
   }, [state, hydrated]);
 
+  // The checklist questionnaire, only once the first page is done: the first
+  // page itself is static.
+  const questionsRequested = useRef(false);
+  useEffect(() => {
+    if (!state.intakeDone || questionsRequested.current) return;
+    questionsRequested.current = true;
+    api.questions().then(
+      (q) =>
+        // An older backend has no checklist modules yet (deploy order).
+        q.checklist ? setQs(q) : setLoadError("The assessment is being updated. Please try again in a few minutes."),
+      () => setLoadError("We couldn't load the assessment. Please refresh the page."),
+    );
+  }, [state.intakeDone]);
+
   // Signed in: continue their newest run, unless this browser's is newer.
   // Checked on load and whenever they come back to the tab (they may have
   // continued in another browser meanwhile).
@@ -237,7 +248,7 @@ export function AssessmentFlow() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
   useEffect(() => {
-    if (!session || !hydrated || !qs || resumedFor.current === session.email) return;
+    if (!session || !hydrated || resumedFor.current === session.email) return;
     resumedFor.current = session.email;
     api.resume(session.token).then(
       ({ review, intro }) => {
@@ -264,7 +275,7 @@ export function AssessmentFlow() {
       },
       () => undefined,
     );
-  }, [session, hydrated, qs, resumeTick]);
+  }, [session, hydrated, resumeTick]);
 
   // Signed in before the first page (it can be the first thing they do):
   // their account's email fills the empty email field.
@@ -410,10 +421,10 @@ export function AssessmentFlow() {
   }
 
   // ── First page ───────────────────────────────────────────────────────────
-  const intro = qs?.checklist.intro;
+  const intro = INTRO_PAGE;
 
   async function next() {
-    if (!intro || busy) return;
+    if (busy) return;
     if (pageError(intro.questions, state.answers)) {
       setError(null);
       setShowMissing(true);
@@ -500,14 +511,16 @@ export function AssessmentFlow() {
   }
 
   // ── Render ───────────────────────────────────────────────────────────────
-  if (loadError) return <p className="text-body text-text">{loadError}</p>;
-  if (!qs || !intro || !hydrated) {
-    return (
-      <div className="flex justify-center h-screen items-center mt-[-100px]">
-        <Spinner className="size-10 text-accentThree" />
-      </div>
-    );
-  }
+  const spinner = (
+    <div className="flex justify-center h-screen items-center mt-[-100px]">
+      <Spinner className="size-10 text-accentThree" />
+    </div>
+  );
+  if (!hydrated) return spinner;
+  // Past the first page, the checklist needs the questionnaire.
+  const onIntake = view.kind === "intake" || !state.intakeDone;
+  if (!onIntake && loadError) return <p className="text-body text-text">{loadError}</p>;
+  if (!onIntake && !qs) return spinner;
 
   const bar = (
     <AssessmentBar
@@ -677,7 +690,7 @@ function StartOverDialog({
 type IntakeProps = {
   title: string;
   copy?: string;
-  questions: Questionnaire["checklist"]["intro"]["questions"];
+  questions: Question[];
   answers: Answers;
   onChange: (id: string, value: AnswerValue) => void;
   busy: string | null;
@@ -901,7 +914,10 @@ function IntakeWizard({
   const detailsError = detailsMissing ? pageError(shown, answers) : null;
   const message = validation ?? concernsError ?? detailsError ?? (step === 3 ? error : null);
 
-  const go = (nextStep: number) => setStep(nextStep);
+  const go = (nextStep: number) => {
+    setStep(nextStep);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
 
   useEffect(() => {
     const id = step === 2 ? "intro_company" : step === 3 ? "intro_name" : null;

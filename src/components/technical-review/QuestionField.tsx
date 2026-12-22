@@ -15,7 +15,7 @@ function withOption(current: string[], option: string, questionId: string) {
 }
 
 const inputClass =
-  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:text-text/75";
+  "w-full px-4 py-3 bg-white text-text text-smalltext font-body focus:outline-none focus:ring-2 focus:ring-accentOne placeholder:italic placeholder:text-text/60";
 
 // Hover is limited to real pointers. On touch, :hover sticks after a tap, and
 // these hover styles are the same fill as a selected option, so a deselected
@@ -121,7 +121,7 @@ export function QuestionField({
         {/* {!q.required && <span className="ml-2 text-smalltext font-normal text-text/75">(optional)</span>} */}
         {missing && <span className="ml-2 text-smalltext font-normal text-red-400">Required</span>}
       </legend>
-      {hint && <p className="-mt-1 text-sm text-neutralOne/90">{hint}</p>}
+      {hint && <p className="-mt-1 text-sm italic text-text/75">{hint}</p>}
 
       {(q.type === "email" || q.type === "text") && (
         <input
