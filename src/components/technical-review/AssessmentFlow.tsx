@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../../pages/api/submissions/server";
 import { trackMetaPixel } from "../../lib/metaPixel";
-import { api, type AssessmentStage } from "./api";
+import { ApiError, api, type AssessmentStage } from "./api";
 import { AssessmentBar, SignInToSave } from "./AssessmentBar";
 import { ChecklistHome, SectionView, sectionProgress, type ChecklistSection } from "./Checklist";
 import { isAnswered, isShown, missingRequired, pageError } from "./conditions";
@@ -445,8 +445,17 @@ export function AssessmentFlow() {
       // Existing run (they edited their details): updates it, so the report
       // and the sign-in passcode use this email. Stage is saved here; later
       // answers still go through /progress.
-      if (reviewId) await api.intro(reviewId, introDetails);
-      else reviewId = (await api.start({ ...introDetails, concerns: concernsOf(answers.concerns, introDetails.stage) })).reviewId;
+      if (reviewId) {
+        try {
+          await api.intro(reviewId, introDetails);
+        } catch (err) {
+          // The run saved in this browser is gone from the database. Start a
+          // new one with the same details instead of leaving them stuck.
+          if (!(err instanceof ApiError && err.status === 404)) throw err;
+          reviewId = null;
+        }
+      }
+      if (!reviewId) reviewId = (await api.start({ ...introDetails, concerns: concernsOf(answers.concerns, introDetails.stage) })).reviewId;
       // The lead now has their email. Invite them back.
       // A failed send still lets them into the checklist.
       const linkSent = firstLead
