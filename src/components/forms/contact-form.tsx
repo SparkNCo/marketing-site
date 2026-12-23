@@ -9,7 +9,6 @@ import type { AnswerValue, Question } from "../technical-review/types";
 import { continueButtonClass } from "../landing/components/NextFormButton";
 import { phAttrs } from "../../lib/posthog";
 
-// Same first page as /assessment (checklist intro).
 const INTRO_QUESTIONS: Question[] = [
   {
     id: "intro_email",
