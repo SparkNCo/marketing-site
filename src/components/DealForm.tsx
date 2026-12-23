@@ -225,7 +225,7 @@ export default function DealForm({
   };
 
   const stepIndex = FORM_STEPS.indexOf(currentStep);
-  // SPA-782: each step of the homepage intake.
+  // SPA-782: each step triggers postHog.captures.
   useStepViewed("landing", stepIndex, currentStep);
 
   return (

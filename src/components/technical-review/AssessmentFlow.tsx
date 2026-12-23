@@ -514,8 +514,7 @@ export function AssessmentFlow() {
     resumedFor.current = null;
   }
 
-  // SPA-782: "assessment_step_viewed" for the checklist, each module and the
-  // results. The four first-visit steps send it from IntakeWizard (1–4).
+  // SPA-782: each step triggers postHog.captures.
   const sectionIndex = view.kind === "section" ? sections.findIndex((s) => s.key === view.key) : -1;
   let viewStep: [number, string] | null = null;
   if (hydrated && state.intakeDone) {
@@ -877,6 +876,7 @@ function IntakeWizard({
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  // SPA-782: each step triggers postHog.captures.
   useStepViewed("assessment", step, stepMeta.name);
 
   useEffect(() => {
