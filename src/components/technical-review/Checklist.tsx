@@ -224,8 +224,8 @@ export function ChecklistHome({
       {/* Off-white with black text, so it stands out on the dark page. */}
       <aside className="flex flex-col gap-4 bg-text p-6 text-base sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">code scan and consult</p>
-          <h2 className="text-body font-bold text-base">Want a second set of eyes?</h2>
+          <p className="text-sm uppercase tracking-[0.2em] text-neutralTwo">code scan and consult</p>
+          <h2 className="text-body font-bold text-accentOne">Want a second set of eyes?</h2>
           <p className="text-smalltext text-base/80">
             Book a 30 minute call with a specialist who can review both your code and your business, and help guide you to your next step
           </p>
