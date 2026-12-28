@@ -27,10 +27,10 @@ const INTRO_QUESTIONS: Question[] = [
     type: "single",
     required: true,
     options: [
-      { value: "idea", label: "Just an idea — haven't started building" },
-      { value: "building", label: "Building — work has started, not yet in users' hands" },
-      { value: "mvp", label: "MVP — live with early users or customers" },
-      { value: "scaling", label: "Scaling — growing usage, team or customers" },
+      { value: "idea", label: "Concept: Brainstorming and product-market fit" },
+      { value: "building", label: "Prototype: Initial development and testing" },
+      { value: "mvp", label: "MVP: Iterating on feedback from early users" },
+      { value: "scaling", label: "Product: Growing userbase and requirements" },
     ],
   },
 ];
