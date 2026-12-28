@@ -27,7 +27,7 @@ export default function AssessmentPage() {
             </span>
           </a>
         </div>
-        <main className="flex-1 pb-12 pt-4 md:pb-24">
+        <main id="main-content" tabIndex={-1} className="flex-1 pb-12 pt-4 outline-none md:pb-24">
           <div className="mx-auto max-w-3xl px-6 lg:px-0">
             <AssessmentFlow />
           </div>

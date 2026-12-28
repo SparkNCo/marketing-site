@@ -20,7 +20,7 @@ export type ChecklistSection = {
 };
 
 const primaryButtonClass =
-  "px-6 py-3 bg-accentThree text-smalltext font-bold text-neutralOne hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-6 py-3 bg-accentOne text-smalltext font-bold text-text hover:opacity-90 transition-opacity disabled:opacity-50";
 const backButtonClass =
   "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:underline underline-offset-4";
 
@@ -207,7 +207,7 @@ export function ChecklistHome({
                   </span>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-sm font-semibold ${
-                      p.done ? "bg-accentThree text-neutralOne" : "border border-text/20 text-text/75"
+                      p.done ? "bg-accentOne text-text" : "border border-text/20 text-text/75"
                     }`}
                   >
                     {p.done && <CheckIcon />}

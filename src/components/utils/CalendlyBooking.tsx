@@ -157,8 +157,8 @@ export default function CalendlyBooking({
     [
       "border-2 px-4 py-3 text-smalltext font-body transition-colors",
       selected
-        ? "border-accentThree bg-accentThree font-semibold text-neutralOne"
-        : "border-accentThree/70 text-text hover:border-accentThree hover:bg-accentThree hover:text-neutralOne hover:font-semibold",
+        ? "border-accentOne bg-accentOne font-semibold text-text"
+        : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-text hover:font-semibold",
     ].join(" ");
 
   return (
@@ -188,7 +188,7 @@ export default function CalendlyBooking({
             size="icon"
             disabled={dayOffset <= 1 || loadingTimes}
             aria-label="Previous days"
-            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
+            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
             onClick={() => {
               const newOffset = Math.max(1, dayOffset - 5);
               setDayOffset(newOffset);
@@ -208,7 +208,7 @@ export default function CalendlyBooking({
             size="icon"
             disabled={loadingTimes}
             aria-label="Next days"
-            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
+            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
             onClick={() => {
               const newOffset = dayOffset + 5;
               setDayOffset(newOffset);
@@ -232,7 +232,7 @@ export default function CalendlyBooking({
               size="icon"
               disabled={dayOffset <= 1 || loadingTimes}
               aria-label="Previous days"
-              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
+              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
               onClick={() => {
                 const newOffset = Math.max(1, dayOffset - 6);
                 setDayOffset(newOffset);
@@ -248,7 +248,7 @@ export default function CalendlyBooking({
               size="icon"
               disabled={loadingTimes}
               aria-label="Next days"
-              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
+              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
               onClick={() => {
                 const newOffset = dayOffset + 6;
                 setDayOffset(newOffset);

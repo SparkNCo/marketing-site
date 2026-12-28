@@ -32,8 +32,8 @@ export const MobileTimes = ({
             {...phAttrs(`landing-calendar-time-${phSlug(slot.start)}-mobile`, slotText(slot), "calendar")}
             className={`border-2 px-3 py-3 text-smalltext font-body transition-colors ${
               selectedSlot?.start === slot.start
-                ? "border-accentThree bg-accentThree font-semibold text-neutralOne"
-                : "border-accentThree/70 text-text hover:border-accentOne hover:text-neutralOne"
+                ? "border-accentOne bg-accentOne font-semibold text-text"
+                : "border-accentThree/70 text-text hover:border-accentOne hover:text-text"
             }`}
           >
             {new Date(slot.start).toLocaleTimeString([], {
@@ -56,7 +56,7 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
           disabled={!canGoPrev}
           aria-label="Earlier times"
           onClick={() => setTimeOffset((prev) => Math.max(0, prev - 6))}
@@ -68,7 +68,7 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentThree hover:bg-transparent hover:text-text"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
           disabled={!canGoNext}
           aria-label="Later times"
           onClick={() =>

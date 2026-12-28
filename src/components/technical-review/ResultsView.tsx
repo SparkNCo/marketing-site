@@ -10,15 +10,15 @@ const STAGE_COPY: Record<TechnicalResults["stage"], string> = {
 };
 
 const STATUS: Record<string, { label: string; className: string }> = {
-  good: { label: "Good", className: "text-emerald-400 border-emerald-400/40" },
-  gap: { label: "Gap", className: "text-neutralOne border-accentOne/50" },
-  blind_spot: { label: "Blind spot", className: "text-yellow-300 border-yellow-300/40" },
+  good: { label: "Good", className: "text-emerald-800 border-emerald-800/50" },
+  gap: { label: "Gap", className: "text-text border-accentOne/50" },
+  blind_spot: { label: "Blind spot", className: "text-yellow-800 border-yellow-800/50" },
 };
 
 const buttonClass =
-  "px-5 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-50";
+  "px-5 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-text transition-colors disabled:opacity-50";
 const primaryButtonClass =
-  "px-5 py-3 bg-accentThree text-smalltext font-bold text-neutralOne hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-5 py-3 bg-accentOne text-smalltext font-bold text-text hover:opacity-90 transition-opacity disabled:opacity-50";
 
 function Section({ title, children }: Readonly<{ title: string; children: React.ReactNode }>) {
   return (
@@ -95,7 +95,7 @@ function ConfirmEmail({ reviewId, initialEmail }: Readonly<{ reviewId: string; i
           </button>
         )}
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-800">{error}</p>}
     </div>
   );
 }
@@ -122,7 +122,7 @@ function FindingCard({ finding }: Readonly<{ finding: Finding }>) {
         <pre className="whitespace-pre-wrap bg-text/5 p-3 text-sm text-text/75">{finding.fixPrompt}</pre>
         <button
           type="button"
-          className="text-sm font-semibold text-neutralOne hover:underline"
+          className="text-sm font-semibold text-text hover:underline"
           onClick={copy}
           {...phAttrs(`assessment-results-copy-prompt-${phSlug(finding.id)}`, "Copy prompt", "results")}
         >
@@ -145,7 +145,7 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
     <section className="space-y-5 bg-text/5 p-6 md:p-8">
       <p className="text-body text-text md:text-heading2">{results.invite}</p>
       <div className="space-y-2">
-        <h3 className="text-body font-bold text-neutralOne">{primary.title}</h3>
+        <h3 className="text-body font-bold text-text">{primary.title}</h3>
         <p className="text-smalltext text-text/75">{primary.description}</p>
         <button
           type="button"
@@ -189,7 +189,7 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
     <>
       <header className="space-y-2">
         <p className="text-smalltext uppercase tracking-[0.2em] text-text/75">{STAGE_COPY[results.stage]}</p>
-        <p className="text-[64px] font-bold leading-none text-neutralOne md:text-[88px]">
+        <p className="text-[64px] font-bold leading-none text-text md:text-[88px]">
           {result.overall}
           <span className="text-heading2 text-accentTwo">/100</span>
         </p>
@@ -197,8 +197,8 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
       </header>
 
       {result.flags.length > 0 && (
-        <section className="space-y-3 border-2 border-red-400/60 p-5">
-          <h2 className="text-heading2 font-bold text-red-300">Critical issues</h2>
+        <section className="space-y-3 border-2 border-red-800/60 p-5">
+          <h2 className="text-heading2 font-bold text-red-800">Critical issues</h2>
           <ul className="list-disc space-y-1 pl-5 text-body text-text">
             {result.flags.map((f) => (
               <li key={f.id}>{f.title}</li>
@@ -297,7 +297,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
           {profile.tags.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label="Scope">
               {profile.tags.map((t) => (
-                <li key={t} className="border border-accentOne/50 px-3 py-1 text-sm font-semibold text-neutralOne">
+                <li key={t} className="border border-accentOne/50 px-3 py-1 text-sm font-semibold text-text">
                   {t}
                 </li>
               ))}
@@ -318,7 +318,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
                 {TONE[r.tone]?.label && <span className="sr-only">({TONE[r.tone]?.label})</span>}
               </dt>
               <dd
-                className={`whitespace-pre-line text-smalltext sm:pl-0 pl-5 ${r.tone === "warn" ? "font-semibold text-neutralOne" : "text-text"}`}
+                className={`whitespace-pre-line text-smalltext sm:pl-0 pl-5 ${r.tone === "warn" ? "font-semibold text-text" : "text-text"}`}
               >
                 {r.value}
               </dd>
@@ -348,7 +348,7 @@ function IdeaView({ results }: Readonly<{ results: IdeaResults }>) {
             <h3 className="text-body font-bold text-text">{g.title}</h3>
             <p className="text-smalltext text-text/75">{g.explanation}</p>
             <p className="text-smalltext text-text">
-              <span className="font-semibold text-neutralOne">Next step:</span> {g.nextStep}
+              <span className="font-semibold text-text">Next step:</span> {g.nextStep}
             </p>
           </article>
         ))}

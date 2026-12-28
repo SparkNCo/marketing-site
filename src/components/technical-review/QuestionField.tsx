@@ -23,13 +23,13 @@ const inputClass =
 // choice keeps looking selected until something else is tapped. Weight stays
 // put so the button doesn't resize under the finger and drop the tap.
 const choiceHover =
-  "[@media(hover:hover)_and_(pointer:fine)]:hover:border-accentThree [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accentThree [@media(hover:hover)_and_(pointer:fine)]:hover:text-neutralOne";
+  "[@media(hover:hover)_and_(pointer:fine)]:hover:border-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accentOne [@media(hover:hover)_and_(pointer:fine)]:hover:text-text";
 
 function choiceClass(selected: boolean, row = false) {
   return [
     "flex px-4 py-3 border-2 text-left text-smalltext font-body touch-manipulation select-none",
     row ? "flex-row items-center justify-between gap-3" : "flex-col justify-start",
-    selected ? "border-accentThree bg-accentThree text-neutralOne font-semibold" : `border-accentThree/70 text-text ${choiceHover}`,
+    selected ? "border-accentOne bg-accentOne text-text font-semibold" : `border-accentThree/70 text-text ${choiceHover}`,
   ].join(" ");
 }
 

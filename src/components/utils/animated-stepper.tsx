@@ -11,7 +11,7 @@ type AnimatedStepperProps = Readonly<{
 }>;
 
 function stepClass(isActive: boolean, isCompleted: boolean) {
-  if (isActive) return "border-accentThree bg-accentThree text-neutralOne";
+  if (isActive) return "border-accentOne bg-accentOne text-text";
   if (isCompleted) return "border-accentOne text-accentOne";
   return "border-text/75 text-text/75";
 }

@@ -44,7 +44,7 @@ export function AssessmentBar({ score, showScore, sectionsDone, sectionsTotal, s
             Saving to <strong className="text-text">{signedInEmail}</strong> ·{" "}
             <button
               type="button"
-              className="underline hover:text-neutralOne"
+              className="underline hover:text-text"
               onClick={onSignOut}
               {...phAttrs("assessment-sign-out", "Sign out", "checklist")}
             >
