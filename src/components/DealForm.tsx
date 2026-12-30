@@ -15,6 +15,7 @@ import { useApp } from "../lib/AppProvider";
 import { saveLeadProgress, type LeadProgressFields } from "../lib/leadProgress";
 import { supabaseFunctionsAuthHeaders, supabaseFunctionsUrl } from "../lib/supabaseFunctionsUrl";
 import { trackMetaPixel } from "../lib/metaPixel";
+import { useStepViewed } from "../lib/posthog";
 import type { IntakePath } from "./landing/engagementPath";
 
 type AvailabilityResponse = {
@@ -216,6 +217,7 @@ export default function DealForm({
       },
       scheduling_url: data.scheduling_url,
       redirect_url: redirectUrl,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     };
 
     trackMetaPixel("Schedule");
@@ -223,9 +225,11 @@ export default function DealForm({
   };
 
   const stepIndex = FORM_STEPS.indexOf(currentStep);
+  // SPA-782: each step triggers postHog.captures.
+  useStepViewed("landing", stepIndex, currentStep);
 
   return (
-    <main
+    <div
       data-header="light"
       className="min-h-[88vh] bg-base px-6 pb-24 pt-28 font-body text-text"
     >
@@ -309,6 +313,6 @@ export default function DealForm({
           <SuccessMessage />
         )}
       </div>
-    </main>
+    </div>
   );
 }

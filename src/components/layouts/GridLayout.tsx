@@ -71,7 +71,6 @@ export default function SquaresGridLayout({
     <div
       ref={rootRef}
       key={"SquareLayout"}
-      id={"SquareLayoutID"}
       className={`relative overflow-hidden m-[${margin}] ${className}`}
       style={{
         width,
@@ -101,7 +100,6 @@ export default function SquaresGridLayout({
       <div
         className="pointer-events-none absolute inset-0"
         style={{ zIndex: indexLayout }}
-        id="SquareSectionSquares"
       >
         {squares.map((sq) => {
           const base = {
@@ -126,7 +124,6 @@ export default function SquaresGridLayout({
             return (
               <div
                 key={sq.id}
-                id={sq.id}
                 className="absolute"
                 style={{ ...base, backgroundColor: sq.color }}
               />
@@ -134,7 +131,7 @@ export default function SquaresGridLayout({
           }
 
           return (
-            <div key={sq.id} id={sq.id} className="absolute" style={base}>
+            <div key={sq.id} className="absolute" style={base}>
               <div
                 className="absolute inset-0"
                 style={{ backgroundColor: sq.color }}

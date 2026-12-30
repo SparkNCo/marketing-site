@@ -5,12 +5,22 @@ import { Button } from "../ui/button";
 import type { CalendarSubmitData } from "./interfaces";
 import { MobileTimes } from "./MobileTimes";
 import { NextButton } from "../landing/components/NextFormButton";
+import { phAttrs, phSlug } from "../../lib/posthog";
+
+const hhmm = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+// SPA-782: the text of a time slot button, for PostHog.
+export const slotText = (slot: { start: string; end: string }) => `${hhmm(slot.start)} - ${hhmm(slot.end)}`;
+// SPA-782: the text of a day button, for PostHog.
+const dayText = (day: Date) => `${day.toLocaleDateString("en-US", { weekday: "short" })} ${day.getDate()}`;
 
 export type Slot = {
   start: string;
   end: string;
   available: boolean;
 };
+// The site is in English: keep day and month names in English whatever the browser language.
+const DATE_LOCALE = "en-US";
+
 type AvailabilityDayMap = Record<string, Slot[]>;
 
 type CalendlyBookingProps = Readonly<{
@@ -57,6 +67,55 @@ export default function CalendlyBooking({
 
   const toDayKey = (date: Date) => date.toISOString().split("T")[0];
 
+  // Month(s) the visible days fall in, e.g. "December 2026" or "December 2026 – January 2027".
+  const monthLabel = (days: Date[]) => {
+    const fmt = (d: Date) => d.toLocaleDateString(DATE_LOCALE, { month: "long", year: "numeric" });
+    const first = fmt(days[0]);
+    const last = fmt(days[days.length - 1]);
+    return first === last ? first : `${first} – ${last}`;
+  };
+
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timeZoneName =
+    new Intl.DateTimeFormat(DATE_LOCALE, { timeZoneName: "short" })
+      .formatToParts(new Date())
+      .find((part) => part.type === "timeZoneName")?.value ?? "";
+
+  const dayName = (day: Date) => {
+    const full = day.toLocaleDateString(DATE_LOCALE, {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+    const daySlots = availableSlots?.[toDayKey(day)];
+    return daySlots && daySlots.length === 0 ? `${full}, no times available` : full;
+  };
+
+  const timeLabel = (slot: Slot) =>
+    `${new Date(slot.start).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })} - ${new Date(slot.end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })}`;
+
+  const dayButton = (day: Date, phSuffix = "") => {
+    const key = toDayKey(day);
+    const selected = selectedDate === key;
+    return (
+      <button
+        key={key}
+        type="button"
+        aria-pressed={selected}
+        aria-label={dayName(day)}
+        onClick={() => setSelectedDate(key)}
+        {...phAttrs(`landing-calendar-day-${key}${phSuffix}`, dayText(day), "calendar")}
+        className={choiceClass(selected)}
+      >
+        <div className="font-semibold" aria-hidden="true">
+          {day.toLocaleDateString(DATE_LOCALE, { weekday: "short" })}
+        </div>
+        <div className="text-body" aria-hidden="true">{day.getDate()}</div>
+      </button>
+    );
+  };
+
   const fetchAvailabilityRange = async (offset: number) => {
     try {
       setLoadingTimes(true);
@@ -98,8 +157,8 @@ export default function CalendlyBooking({
     [
       "border-2 px-4 py-3 text-smalltext font-body transition-colors",
       selected
-        ? "border-accentOne bg-accentOne font-semibold text-base"
-        : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-base hover:font-semibold",
+        ? "border-accentOne bg-accentOne font-semibold text-text"
+        : "border-accentThree/70 text-text hover:border-accentOne hover:bg-accentOne hover:text-text hover:font-semibold",
     ].join(" ");
 
   return (
@@ -113,8 +172,14 @@ export default function CalendlyBooking({
       </header>
 
       {/* STEP 1 - SELECT DAY */}
-      <section>
-        <h2 className="mb-4 text-body font-semibold text-text">Select a day</h2>
+      <section aria-labelledby="booking-day-heading">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="booking-day-heading" className="text-body font-semibold text-text">Select a day</h2>
+          <p className="text-smalltext text-text/75" aria-live="polite">
+            <span className="hidden md:inline">{monthLabel(nextDays.slice(0, 5))}</span>
+            <span className="md:hidden">{monthLabel(nextDays)}</span>
+          </p>
+        </div>
 
         {/* DESKTOP (unchanged layout) */}
         <div className="hidden md:flex items-center gap-3">
@@ -122,73 +187,43 @@ export default function CalendlyBooking({
             variant="outline"
             size="icon"
             disabled={dayOffset <= 1 || loadingTimes}
-            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+            aria-label="Previous days"
+            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
             onClick={() => {
               const newOffset = Math.max(1, dayOffset - 5);
               setDayOffset(newOffset);
               fetchAvailabilityRange(newOffset);
             }}
+            {...phAttrs("landing-calendar-days-prev", "Previous days", "calendar")}
           >
-            &lt;
+            <span aria-hidden="true">&lt;</span>
           </Button>
 
-          <div className="grid grid-cols-5 gap-3 flex-1">
-            {nextDays.slice(0, 5).map((day) => {
-              const key = toDayKey(day);
-
-              return (
-                <button
-                  key={key}
-                  onClick={() => setSelectedDate(key)}
-                  className={choiceClass(selectedDate === key)}
-                >
-                  <div className="font-semibold">
-                    {day.toLocaleDateString(undefined, {
-                      weekday: "short",
-                    })}
-                  </div>
-                  <div className="text-body">{day.getDate()}</div>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-5 gap-3 flex-1" role="group" aria-labelledby="booking-day-heading" aria-busy={loadingTimes}>
+            {nextDays.slice(0, 5).map((day) => dayButton(day))}
           </div>
 
           <Button
             variant="outline"
             size="icon"
             disabled={loadingTimes}
-            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+            aria-label="Next days"
+            className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
             onClick={() => {
               const newOffset = dayOffset + 5;
               setDayOffset(newOffset);
               fetchAvailabilityRange(newOffset);
             }}
+            {...phAttrs("landing-calendar-days-next", "Next days", "calendar")}
           >
-            &gt;
+            <span aria-hidden="true">&gt;</span>
           </Button>
         </div>
 
         {/* MOBILE (new layout) */}
         <div className="flex flex-col gap-4 md:hidden">
-          <div className="grid grid-cols-3 gap-3">
-            {nextDays.map((day) => {
-              const key = toDayKey(day);
-
-              return (
-                <button
-                  key={key}
-                  onClick={() => setSelectedDate(key)}
-                  className={choiceClass(selectedDate === key)}
-                >
-                  <div className="font-semibold">
-                    {day.toLocaleDateString(undefined, {
-                      weekday: "short",
-                    })}
-                  </div>
-                  <div className="text-body">{day.getDate()}</div>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-3 gap-3" role="group" aria-labelledby="booking-day-heading" aria-busy={loadingTimes}>
+            {nextDays.map((day) => dayButton(day, "-mobile"))}
           </div>
 
           <div className="flex justify-between">
@@ -196,28 +231,32 @@ export default function CalendlyBooking({
               variant="outline"
               size="icon"
               disabled={dayOffset <= 1 || loadingTimes}
-              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+              aria-label="Previous days"
+              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
               onClick={() => {
                 const newOffset = Math.max(1, dayOffset - 6);
                 setDayOffset(newOffset);
                 fetchAvailabilityRange(newOffset);
               }}
+              {...phAttrs("landing-calendar-days-prev-mobile", "Previous days", "calendar")}
             >
-              &lt;
+              <span aria-hidden="true">&lt;</span>
             </Button>
 
             <Button
               variant="outline"
               size="icon"
               disabled={loadingTimes}
-              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+              aria-label="Next days"
+              className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
               onClick={() => {
                 const newOffset = dayOffset + 6;
                 setDayOffset(newOffset);
                 fetchAvailabilityRange(newOffset);
               }}
+              {...phAttrs("landing-calendar-days-next-mobile", "Next days", "calendar")}
             >
-              &gt;
+              <span aria-hidden="true">&gt;</span>
             </Button>
           </div>
         </div>
@@ -225,29 +264,27 @@ export default function CalendlyBooking({
 
       {/* TIMES */}
       {availableSlots && selectedDate && (
-        <section>
-          <h2 className="mb-4 text-body font-semibold text-text">Available times</h2>
+        <section aria-labelledby="booking-time-heading">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="booking-time-heading" className="text-body font-semibold text-text">Available times</h2>
+            <p className="text-smalltext text-text/75">
+              Times in your time zone: {timeZone.replace(/_/g, " ")}{timeZoneName ? ` (${timeZoneName})` : ""}
+            </p>
+          </div>
 
           {slots.length ? (
             <>
-              <div className="hidden md:grid grid-cols-3 gap-3">
+              <div className="hidden md:grid grid-cols-3 gap-3" role="group" aria-labelledby="booking-time-heading">
                 {slots.map((slot) => (
                   <button
                     key={slot.start}
+                    type="button"
+                    aria-pressed={selectedSlot?.start === slot.start}
                     onClick={() => setSelectedSlot(slot)}
                     className={choiceClass(selectedSlot?.start === slot.start)}
+                    {...phAttrs(`landing-calendar-time-${phSlug(slot.start)}`, slotText(slot), "calendar")}
                   >
-                    {new Date(slot.start).toLocaleTimeString([], {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      hour12: false,
-                    })}{" "}
-                    -{" "}
-                    {new Date(slot.end).toLocaleTimeString([], {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      hour12: false,
-                    })}
+                    {timeLabel(slot)}
                   </button>
                 ))}
               </div>
@@ -289,8 +326,14 @@ export default function CalendlyBooking({
         disabled={!canSubmit}
         loading={submitting}
         text="Confirm Meeting"
+        phStep="calendar"
+        phId="landing-calendar"
       />
-      {error && <p className="text-red-500">{error}</p>}
+      {error && (
+        <p role="alert" className="text-red-500">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

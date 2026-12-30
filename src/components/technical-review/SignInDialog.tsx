@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../pages/api/submissions/server";
 import { ApiError, api } from "./api";
+import { phAttrs } from "../../lib/posthog";
 import { Spinner } from "../ui/spinner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
 
@@ -18,7 +19,7 @@ type Mode = "email" | "code" | "password" | "done";
 const inputClass =
   "w-full bg-white px-3 py-2.5 text-smalltext text-text placeholder:text-text/75 focus:outline-none focus:ring-2 focus:ring-accentOne";
 const primaryClass =
-  "inline-flex w-full items-center justify-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-base hover:opacity-90 disabled:opacity-50";
+  "inline-flex w-full items-center justify-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-text hover:opacity-90 disabled:opacity-50";
 const linkClass = "text-sm text-text/75 underline disabled:opacity-50";
 const MIN_PASSWORD = 8;
 
@@ -137,12 +138,24 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
   const forgotOrSwitch = (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-2">
       {mode === "code" && sentTo && (
-        <button type="button" className={linkClass} disabled={!!busy} onClick={() => void sendCode(sentTo)}>
+        <button
+          type="button"
+          className={linkClass}
+          disabled={!!busy}
+          onClick={() => void sendCode(sentTo)}
+          {...phAttrs("assessment-sign-in-resend", "Send a new code", "sign_in")}
+        >
           Send a new code
         </button>
       )}
       {mode === "code" && (
-        <button type="button" className={linkClass} disabled={!!busy} onClick={() => setMode("email")}>
+        <button
+          type="button"
+          className={linkClass}
+          disabled={!!busy}
+          onClick={() => setMode("email")}
+          {...phAttrs("assessment-sign-in-other-email", "Use a different email", "sign_in")}
+        >
           Use a different email
         </button>
       )}
@@ -156,6 +169,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
             setNotice(null);
             setMode("password");
           }}
+          {...phAttrs("assessment-sign-in-have-password", "Already have a password? Sign in", "sign_in")}
         >
           Already have a password? Sign in
         </button>
@@ -165,6 +179,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
           className={linkClass}
           disabled={!!busy || !email.trim()}
           onClick={() => void sendCode(email.trim())}
+          {...phAttrs("assessment-sign-in-forgot", "Forgot it, or first time? Email me a passcode", "sign_in")}
         >
           Forgot it, or first time? Email me a passcode
         </button>
@@ -183,7 +198,12 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                 Your progress now saves to your account. Sign in with your email and password to continue on any device.
               </DialogDescription>
             </DialogHeader>
-            <button type="button" className={primaryClass} onClick={() => onOpenChange(false)}>
+            <button
+              type="button"
+              className={primaryClass}
+              onClick={() => onOpenChange(false)}
+              {...phAttrs("assessment-sign-in-done", "Back to my assessment", "sign_in")}
+            >
               Back to my assessment
             </button>
           </div>
@@ -209,7 +229,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
 
             {busy === "sending" && (
               <p className="flex items-center gap-2 text-smalltext text-text/75">
-                <Spinner className="size-4 text-neutralOne" /> Sending your passcode…
+                <Spinner className="size-4 text-accentOne" /> Sending your passcode…
               </p>
             )}
 
@@ -230,9 +250,15 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
+                    {...phAttrs("assessment-sign-in-email", "Email", "sign_in")}
                   />
                 </Field>
-                <button type="submit" className={primaryClass} disabled={!email.trim()}>
+                <button
+                  type="submit"
+                  className={primaryClass}
+                  disabled={!email.trim()}
+                  {...phAttrs("assessment-sign-in-send-code", "Email me a passcode", "sign_in")}
+                >
                   Email me a passcode
                 </button>
               </form>
@@ -249,6 +275,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="123456"
+                    {...phAttrs("assessment-sign-in-code", "Temporary passcode", "sign_in")}
                   />
                 </Field>
                 <Field label="New password">
@@ -260,6 +287,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={`At least ${MIN_PASSWORD} characters`}
+                    {...phAttrs("assessment-sign-in-new-password", "New password", "sign_in")}
                   />
                 </Field>
                 <Field label="Confirm password">
@@ -270,9 +298,15 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                     className={inputClass}
                     value={confirm}
                     onChange={(e) => setConfirm(e.target.value)}
+                    {...phAttrs("assessment-sign-in-confirm-password", "Confirm password", "sign_in")}
                   />
                 </Field>
-                <button type="submit" className={primaryClass} disabled={!!busy || !code.trim()}>
+                <button
+                  type="submit"
+                  className={primaryClass}
+                  disabled={!!busy || !code.trim()}
+                  {...phAttrs("assessment-sign-in-save-password", "Save password and sign in", "sign_in")}
+                >
                   {busy === "saving" && <Spinner className="size-4" />}
                   {busy === "saving" ? "Saving…" : "Save password and sign in"}
                 </button>
@@ -289,6 +323,7 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                     className={inputClass}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    {...phAttrs("assessment-sign-in-password-email", "Email", "sign_in")}
                   />
                 </Field>
                 <Field label="Password">
@@ -299,9 +334,15 @@ export function SignInDialog({ open, onOpenChange, defaultEmail }: Readonly<Prop
                     className={inputClass}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    {...phAttrs("assessment-sign-in-password", "Password", "sign_in")}
                   />
                 </Field>
-                <button type="submit" className={primaryClass} disabled={!!busy}>
+                <button
+                  type="submit"
+                  className={primaryClass}
+                  disabled={!!busy}
+                  {...phAttrs("assessment-sign-in-submit", "Sign in", "sign_in")}
+                >
                   {busy === "saving" && <Spinner className="size-4" />}
                   {busy === "saving" ? "Signing in…" : "Sign in"}
                 </button>

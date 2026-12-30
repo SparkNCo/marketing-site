@@ -26,7 +26,7 @@ export default function ProposalDrawer({
       <button
         type="button"
         onClick={handleOpen}
-        className="fixed bottom-6 right-4 z-30 flex items-center gap-2 bg-accentOne px-4 py-3 text-smalltext font-bold text-base transition hover:opacity-90 2xl:hidden"
+        className="fixed bottom-6 right-4 z-30 flex items-center gap-2 bg-accentThree px-4 py-3 text-smalltext font-bold text-neutralOne transition hover:opacity-90 2xl:hidden"
         aria-label="Open table of contents"
       >
         <BookOpen className="h-4 w-4" />

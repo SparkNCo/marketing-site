@@ -1,0 +1,81 @@
+---
+// SPA-764: the visitor's cookie choice, shared by everything that tracks
+// (posthog.astro, MetaPixel.astro, the chat and the cookie banner). First in
+// every layout's <head>, before them.
+//
+//   window.sparkConsent.get()          "accepted" | "rejected" | null
+//   window.sparkConsent.set(value)     saves it and tells the listeners
+//   window.sparkConsent.onChange(fn)   fn(value) on every later choice
+//   window.sparkConsent.clearTracking() deletes the Meta, PostHog and chat
+//                                       cookies and storage
+//
+// Until the visitor accepts, nothing may store anything about them
+// (PIPEDA, CASL, GDPR): the cookie policy says what each tool does.
+---
+
+<script is:inline>
+  (function () {
+    if (window.sparkConsent) return;
+    var KEY = "cookie_consent";
+    var EVENT = "spark-cookie-consent";
+    // Cookies and storage keys of the tools that need consent.
+    var COOKIE = /^(_fbp|_fbc|ph_|chatbase)/;
+    var STORAGE = /^(ph_|_fbp|chatbase)/;
+
+    function read() {
+      try {
+        return localStorage.getItem(KEY);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Each cookie on this host and on the site's parent domain (Meta sets
+    // _fbp on ".buildwithspark.co").
+    function deleteCookie(name) {
+      var host = location.hostname;
+      var parts = host.split(".");
+      var domains = ["", host, "." + host];
+      if (parts.length > 2) domains.push("." + parts.slice(-2).join("."));
+      for (var i = 0; i < domains.length; i++) {
+        document.cookie =
+          name + "=; Max-Age=0; path=/" + (domains[i] ? "; domain=" + domains[i] : "");
+      }
+    }
+
+    function clearTracking() {
+      var cookies = document.cookie ? document.cookie.split(";") : [];
+      for (var i = 0; i < cookies.length; i++) {
+        var name = cookies[i].split("=")[0].trim();
+        if (COOKIE.test(name)) deleteCookie(name);
+      }
+      try {
+        [localStorage, sessionStorage].forEach(function (store) {
+          Object.keys(store).forEach(function (key) {
+            if (STORAGE.test(key)) store.removeItem(key);
+          });
+        });
+      } catch (e) {}
+    }
+
+    window.sparkConsent = {
+      get: read,
+      set: function (value) {
+        try {
+          localStorage.setItem(KEY, value);
+        } catch (e) {}
+        if (value !== "accepted") clearTracking();
+        window.dispatchEvent(new CustomEvent(EVENT, { detail: value }));
+      },
+      onChange: function (fn) {
+        window.addEventListener(EVENT, function (e) {
+          fn(e.detail);
+        });
+      },
+      clearTracking: clearTracking,
+    };
+
+    // Left over from before the choice, or from before this fix.
+    if (read() !== "accepted") clearTracking();
+  })();
+</script>

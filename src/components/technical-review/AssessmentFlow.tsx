@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../../pages/api/submissions/server";
 import { trackMetaPixel } from "../../lib/metaPixel";
-import { api, type AssessmentStage } from "./api";
+import { ApiError, api, type AssessmentStage } from "./api";
 import { AssessmentBar, SignInToSave } from "./AssessmentBar";
 import { ChecklistHome, SectionView, sectionProgress, type ChecklistSection } from "./Checklist";
 import { isAnswered, isShown, missingRequired, pageError } from "./conditions";
 import { QuestionField } from "./QuestionField";
 import { ResultsView } from "./ResultsView";
+import { INTRO_PAGE, WIZARD_STEPS, concernsOf, concernsQuestion, wizardQuestion } from "./intake";
 import { clearAssessment, emptyAssessment, loadAssessment, saveAssessment, type SavedAssessment } from "./storage";
 import { Spinner } from "../ui/spinner";
+import { phAttrs, useStepViewed } from "../../lib/posthog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,7 +35,9 @@ import type { AnswerValue, Answers, IdeaEnrichment, Plan, Question, Questionnair
 //      finished; only Yes / No / Unsure checks count.
 //   3. All modules done → results, with an AGENTS.md for their repository.
 // Progress is kept in localStorage; signing in also lets them continue on
-// another device. The backend decides the questions and scores.
+// another device. The backend decides the checklist questions and scores;
+// the first page is hardcoded (./intro), so nothing is fetched before the
+// email (SPA-785).
 
 type View = { kind: "intake" } | { kind: "home" } | { kind: "section"; key: string } | { kind: "results" };
 
@@ -41,9 +45,9 @@ type View = { kind: "intake" } | { kind: "home" } | { kind: "section"; key: stri
 const BOOKING_URL = "https://cal.com/kabir-malkani-glnivq/consult";
 
 const buttonClass =
-  "px-6 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-40";
+  "px-6 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-text transition-colors disabled:opacity-40";
 const nextButtonClass =
-  "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-6 py-3 bg-accentOne text-smalltext font-bold text-text hover:opacity-90 transition-opacity disabled:opacity-50";
 const linkClass = "text-sm text-text/75 underline";
 
 const str = (v: AnswerValue | undefined) => (typeof v === "string" ? v.trim() : "");
@@ -53,12 +57,6 @@ function assessmentStage(v: AnswerValue | undefined): AssessmentStage {
   const stage = str(v);
   if (stage === "idea" || stage === "building" || stage === "mvp" || stage === "scaling") return stage;
   throw new Error("Choose where you are with the product.");
-}
-
-function concernsOf(v: AnswerValue | undefined, stage: string): string[] {
-  const allowed = new Set(concernsForStage(stage).map((option) => option.value));
-  if (!Array.isArray(v)) return [];
-  return v.filter((item) => allowed.has(item));
 }
 
 // Short line under each scored topic. The plan sends `copy` once the
@@ -195,14 +193,8 @@ export function AssessmentFlow() {
   const update = (patch: Partial<SavedAssessment>) =>
     setState((s) => ({ ...s, ...patch, updatedAt: new Date().toISOString() }));
 
-  // ── Load: questionnaire, this browser's progress, the session ────────────
+  // ── Load: this browser's progress, the session ──────────────────────────
   useEffect(() => {
-    api.questions().then(
-      (q) =>
-        // An older backend has no checklist modules yet (deploy order).
-        q.checklist ? setQs(q) : setLoadError("The assessment is being updated. Please try again in a few minutes."),
-      () => setLoadError("We couldn't load the assessment. Please refresh the page."),
-    );
     const saved = loadAssessment();
     if (saved) {
       setState(saved);
@@ -222,6 +214,20 @@ export function AssessmentFlow() {
     if (hydrated) saveAssessment(state);
   }, [state, hydrated]);
 
+  // The checklist questionnaire, only once the first page is done: the first
+  // page itself is static.
+  const questionsRequested = useRef(false);
+  useEffect(() => {
+    if (!state.intakeDone || questionsRequested.current) return;
+    questionsRequested.current = true;
+    api.questions().then(
+      (q) =>
+        // An older backend has no checklist modules yet (deploy order).
+        q.checklist ? setQs(q) : setLoadError("The assessment is being updated. Please try again in a few minutes."),
+      () => setLoadError("We couldn't load the assessment. Please refresh the page."),
+    );
+  }, [state.intakeDone]);
+
   // Signed in: continue their newest run, unless this browser's is newer.
   // Checked on load and whenever they come back to the tab (they may have
   // continued in another browser meanwhile).
@@ -237,7 +243,7 @@ export function AssessmentFlow() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
   useEffect(() => {
-    if (!session || !hydrated || !qs || resumedFor.current === session.email) return;
+    if (!session || !hydrated || resumedFor.current === session.email) return;
     resumedFor.current = session.email;
     api.resume(session.token).then(
       ({ review, intro }) => {
@@ -264,7 +270,7 @@ export function AssessmentFlow() {
       },
       () => undefined,
     );
-  }, [session, hydrated, qs, resumeTick]);
+  }, [session, hydrated, resumeTick]);
 
   // Signed in before the first page (it can be the first thing they do):
   // their account's email fills the empty email field.
@@ -410,10 +416,10 @@ export function AssessmentFlow() {
   }
 
   // ── First page ───────────────────────────────────────────────────────────
-  const intro = qs?.checklist.intro;
+  const intro = INTRO_PAGE;
 
   async function next() {
-    if (!intro || busy) return;
+    if (busy) return;
     if (pageError(intro.questions, state.answers)) {
       setError(null);
       setShowMissing(true);
@@ -439,8 +445,17 @@ export function AssessmentFlow() {
       // Existing run (they edited their details): updates it, so the report
       // and the sign-in passcode use this email. Stage is saved here; later
       // answers still go through /progress.
-      if (reviewId) await api.intro(reviewId, introDetails);
-      else reviewId = (await api.start({ ...introDetails, concerns: concernsOf(answers.concerns, introDetails.stage) })).reviewId;
+      if (reviewId) {
+        try {
+          await api.intro(reviewId, introDetails);
+        } catch (err) {
+          // The run saved in this browser is gone from the database. Start a
+          // new one with the same details instead of leaving them stuck.
+          if (!(err instanceof ApiError && err.status === 404)) throw err;
+          reviewId = null;
+        }
+      }
+      if (!reviewId) reviewId = (await api.start({ ...introDetails, concerns: concernsOf(answers.concerns, introDetails.stage) })).reviewId;
       // The lead now has their email. Invite them back.
       // A failed send still lets them into the checklist.
       const linkSent = firstLead
@@ -499,15 +514,27 @@ export function AssessmentFlow() {
     resumedFor.current = null;
   }
 
-  // ── Render ───────────────────────────────────────────────────────────────
-  if (loadError) return <p className="text-body text-text">{loadError}</p>;
-  if (!qs || !intro || !hydrated) {
-    return (
-      <div className="flex justify-center py-24">
-        <Spinner className="size-10 text-neutralOne" />
-      </div>
-    );
+  // SPA-782: each step triggers postHog.captures.
+  const sectionIndex = view.kind === "section" ? sections.findIndex((s) => s.key === view.key) : -1;
+  let viewStep: [number, string] | null = null;
+  if (hydrated && state.intakeDone) {
+    if (view.kind === "home") viewStep = [4, "checklist"];
+    else if (view.kind === "section" && sectionIndex !== -1) viewStep = [5 + sectionIndex, `module:${view.key}`];
+    else if (view.kind === "results" && results) viewStep = [5 + sections.length, "results"];
   }
+  useStepViewed("assessment", viewStep?.[0] ?? 0, viewStep?.[1] ?? null);
+
+  // ── Render ───────────────────────────────────────────────────────────────
+  const spinner = (
+    <div className="flex justify-center h-screen items-center mt-[-100px]">
+      <Spinner className="size-10 text-accentThree" />
+    </div>
+  );
+  if (!hydrated) return spinner;
+  // Past the first page, the checklist needs the questionnaire.
+  const onIntake = view.kind === "intake" || !state.intakeDone;
+  if (!onIntake && loadError) return <p className="text-body text-text">{loadError}</p>;
+  if (!onIntake && !qs) return spinner;
 
   const bar = (
     <AssessmentBar
@@ -524,7 +551,12 @@ export function AssessmentFlow() {
   if (view.kind === "results" && results && state.reviewId) {
     body = (
       <div className="space-y-6">
-        <button type="button" className={linkClass} onClick={() => setView({ kind: "home" })}>
+        <button
+          type="button"
+          className={linkClass}
+          onClick={() => setView({ kind: "home" })}
+          {...phAttrs("assessment-results-back", "Back to the checklist", "results")}
+        >
           ← Back to the checklist
         </button>
         <ResultsView results={results} reviewId={state.reviewId} email={str(state.answers.intro_email)} />
@@ -599,10 +631,16 @@ export function AssessmentFlow() {
                 setEditingDetails(true);
                 setView({ kind: "intake" });
               }}
+              {...phAttrs("assessment-edit-details", "Edit your details", "checklist")}
             >
               Edit your details
             </button>
-            <button type="button" className={linkClass} onClick={() => setConfirmReset(true)}>
+            <button
+              type="button"
+              className={linkClass}
+              onClick={() => setConfirmReset(true)}
+              {...phAttrs("assessment-start-over", "Start a new assessment", "checklist")}
+            >
               Start a new assessment
             </button>
           </p>
@@ -662,10 +700,17 @@ function StartOverDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="gap-3 pt-2">
-          <AlertDialogCancel className={`${buttonClass} h-auto rounded-none bg-transparent shadow-none hover:bg-transparent`}>
+          <AlertDialogCancel
+            className={`${buttonClass} h-auto rounded-none bg-transparent shadow-none hover:bg-transparent`}
+            {...phAttrs("assessment-start-over-cancel", "Keep my answers", "checklist")}
+          >
             Keep my answers
           </AlertDialogCancel>
-          <AlertDialogAction className={`${nextButtonClass} h-auto rounded-none hover:bg-accentOne`} onClick={onConfirm}>
+          <AlertDialogAction
+            className={`${nextButtonClass} h-auto rounded-none hover:bg-accentOne`}
+            onClick={onConfirm}
+            {...phAttrs("assessment-start-over-confirm", "Start over", "checklist")}
+          >
             Start over
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -677,7 +722,7 @@ function StartOverDialog({
 type IntakeProps = {
   title: string;
   copy?: string;
-  questions: Questionnaire["checklist"]["intro"]["questions"];
+  questions: Question[];
   answers: Answers;
   onChange: (id: string, value: AnswerValue) => void;
   busy: string | null;
@@ -752,6 +797,7 @@ function IntakePage({
               onChange={onChange}
               missing={missing.has(q.id)}
               hideRequiredMark
+              phStep="edit_details"
             />
           ))}
       </fieldset>
@@ -764,104 +810,28 @@ function IntakePage({
 
       <div className="flex flex-wrap items-center gap-4">
         {onBack && (
-          <button type="button" className={buttonClass} onClick={onBack} disabled={!!busy}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={onBack}
+            disabled={!!busy}
+            {...phAttrs("assessment-edit-details-back", "Back", "edit_details")}
+          >
             Back
           </button>
         )}
-        <button type="submit" className={`${nextButtonClass} inline-flex items-center gap-2`} disabled={!!busy}>
+        <button
+          type="submit"
+          className={`${nextButtonClass} inline-flex items-center gap-2`}
+          disabled={!!busy}
+          {...phAttrs("assessment-edit-details-continue", "Continue to your checklist", "edit_details")}
+        >
           {busy && <Spinner className="size-4" />}
           {busy ?? "Continue to your checklist"}
         </button>
       </div>
     </form>
   );
-}
-
-// First visit only. The value of the report sits above the question, and
-// why this step is being asked is in that same line. Stage moves on as soon
-// as it's chosen. Concerns, company, and role wait for Continue. The lead
-// is created only from the last button.
-const WIZARD_STEPS: { ids: string[]; kicker: string; title: string; body: string }[] = [
-  {
-    ids: ["stage"],
-    kicker: "Free code review & report",
-    title: "From vibe coded to production ready",
-    body: "Find the gaps between a product that demos well and one your business can rely on.",
-  },
-  {
-    ids: ["concerns"],
-    kicker: "Prevalent risks",
-    title: "Where should we start?",
-    body: "Pick what weighs most on your mind. We'll start there, but the assessment still covers everything.",
-  },
-  {
-    ids: ["intro_company", "intro_role"],
-    kicker: "Who you are",
-    title: "A report written for you",
-    body: "Whether you own the software, the product, or the whole company, the report has to make sense for you.",
-  },
-  {
-    ids: ["intro_name", "intro_email"],
-    kicker: "Your personalized report",
-    title: "Where should we send your report?",
-    body: "We'll send you a link to your assessment so you can work on it at your own pace, and a final copy of your report when you're done as well.",
-  },
-];
-
-// Order is the order shown. A concern is listed only for the stages in `stages`.
-const CONCERN_OPTIONS: { value: string; label: string; stages: readonly AssessmentStage[] }[] = [
-  { value: "not_ready_for_launch", label: "Not be ready for launch?", stages: ["idea", "building"] },
-  { value: "no_users", label: "Struggle to get users?", stages: ["idea", "building", "mvp"] },
-  { value: "get_hacked", label: "Get hacked?", stages: ["building", "mvp", "scaling"] },
-  { value: "break_on_features", label: "Break when you add features?", stages: ["idea", "building", "mvp", "scaling"] },
-  { value: "go_down_silently", label: "Go down silently?", stages: ["mvp", "scaling"] },
-  { value: "slow_with_users", label: "Slow down with a lot of users?", stages: ["idea", "scaling"] },
-  { value: "cost_too_much", label: "Cost too much to run?", stages: ["idea", "mvp", "scaling"] },
-  { value: "no_revenue", label: "Not generate revenue?", stages: ["idea", "building", "mvp"] },
-  { value: "leak_user_data", label: "Leak your users' data?", stages: ["idea", "mvp", "scaling"] },
-  { value: "fail_enterprise_review", label: "Fail an enterprise review?", stages: ["idea", "building", "mvp", "scaling"] },
-  { value: "messy_for_ai", label: "Get too messy for AI to handle?", stages: ["building", "mvp", "scaling"] },
-  { value: "lose_data", label: "Lose data with no backup?", stages: ["scaling"] },
-  { value: "fail_compliance", label: "Be out of compliance (GDPR, HIPAA, SOC 2)?", stages: ["idea", "mvp", "scaling"] },
-  { value: "risky_ai", label: "Give wrong or risky AI answers?", stages: ["building", "mvp", "scaling"] },
-  { value: "ship_slowly", label: "Ship features too slowly?", stages: ["scaling"] },
-  { value: "churning_users", label: "Lose users after signup?", stages: ["scaling"] },
-  { value: "hard_to_use", label: "Become hard to use over time?", stages: ["scaling"] },
-  { value: "glitch_on_mobile", label: "Glitch on mobile?", stages: ["building", "mvp"] },
-  { value: "hard_to_hand_off", label: "Be hard to hand to a new developer?", stages: ["building"] },
-  { value: "investor_diligence", label: "Fail investor due diligence?", stages: ["idea", "building", "mvp"] },
-  { value: "bad_reviews", label: "Get bad reviews?", stages: ["mvp"] },
-  { value: "bots_and_spam", label: "Get abused by bots or spammers?", stages: ["scaling"] },
-  { value: "vendor_locked", label: "Get vendor locked?", stages: ["scaling"] },
-  { value: "nobody_will_pay", label: "Solve a problem nobody will pay for?", stages: ["idea", "building"] },
-  { value: "miss_user_needs", label: "Miss what users actually need?", stages: ["idea", "building", "mvp"] },
-  { value: "confusing_for_new_users", label: "Be unintuitive for new users?", stages: ["building", "mvp"] },
-];
-
-function concernsForStage(stage: string | undefined) {
-  return CONCERN_OPTIONS.filter((option) => !!stage && option.stages.includes(stage as AssessmentStage));
-}
-
-function concernsQuestion(stage: AnswerValue | undefined): Question {
-  return {
-    id: "concerns",
-    text: "Are you worried your app will...",
-    type: "multi",
-    required: true,
-    options: concernsForStage(typeof stage === "string" ? stage : undefined).map(({ value, label }) => ({ value, label })),
-  };
-}
-
-const WIZARD_LABELS: Record<string, string> = {
-  intro_company: "Which company do you work for?",
-  intro_name: "What's your name?",
-};
-
-function wizardQuestion(q: Question): Question {
-  const text = WIZARD_LABELS[q.id];
-  if (q.id === "intro_company") return { ...q, text: text ?? q.text, required: true };
-  if (!text) return q;
-  return { ...q, text };
 }
 
 function stepForAnswers(answers: Answers): number {
@@ -901,7 +871,13 @@ function IntakeWizard({
   const detailsError = detailsMissing ? pageError(shown, answers) : null;
   const message = validation ?? concernsError ?? detailsError ?? (step === 3 ? error : null);
 
-  const go = (nextStep: number) => setStep(nextStep);
+  const go = (nextStep: number) => {
+    setStep(nextStep);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  // SPA-782: each step triggers postHog.captures.
+  useStepViewed("assessment", step, stepMeta.name);
 
   useEffect(() => {
     const id = step === 2 ? "intro_company" : step === 3 ? "intro_name" : null;
@@ -996,7 +972,9 @@ function IntakeWizard({
             onChange={onWizardChange}
             missing={missing.has(q.id)}
             hideRequiredMark
+            advances={q.id === "stage"}
             previewCount={step === 1 ? 6 : undefined}
+            phStep={stepMeta.name}
           />
         ))}
       </fieldset>
@@ -1009,17 +987,33 @@ function IntakeWizard({
 
       <div className="flex flex-wrap items-center gap-4">
         {step > 0 && (
-          <button type="button" className={linkClass} onClick={() => go(step - 1)} disabled={!!busy}>
+          <button
+            type="button"
+            className={linkClass}
+            onClick={() => go(step - 1)}
+            disabled={!!busy}
+            {...phAttrs(`assessment-${stepMeta.name}-back`, "Back", stepMeta.name)}
+          >
             Back
           </button>
         )}
         {(step === 1 || step === 2) && (
-          <button type="submit" className={`${nextButtonClass} ml-auto`} disabled={!!busy}>
+          <button
+            type="submit"
+            className={`${nextButtonClass} ml-auto`}
+            disabled={!!busy}
+            {...phAttrs(`assessment-${stepMeta.name}-continue`, "Continue", stepMeta.name)}
+          >
             Continue
           </button>
         )}
         {step === 3 && (
-          <button type="submit" className={`${nextButtonClass} ml-auto inline-flex items-center gap-2`} disabled={!!busy}>
+          <button
+            type="submit"
+            className={`${nextButtonClass} ml-auto inline-flex items-center gap-2`}
+            disabled={!!busy}
+            {...phAttrs("assessment-contact-submit", "Access your Assessment", stepMeta.name)}
+          >
             {busy && <Spinner className="size-4" />}
             {busy ?? "Access your Assessment"}
           </button>

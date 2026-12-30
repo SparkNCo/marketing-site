@@ -2,6 +2,7 @@
 
 import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../../lib/AppProvider";
+import { getCookieConsent, setCookieConsent, type CookieConsent } from "../../lib/consent";
 import ChatbaseWidget from "./ChatbaseWidget";
 import CookieBanner from "./CookieBanner";
 
@@ -18,14 +19,13 @@ export default function ConsentChatbaseIsland({
   const [consent, setConsent] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof globalThis.localStorage === "undefined") return;
-    setConsent(globalThis.localStorage.getItem("cookie_consent"));
+    setConsent(getCookieConsent());
   }, []);
 
   const cookieConsent = app?.cookieConsent ?? consent;
 
   const updateConsent = (value: string) => {
-    globalThis.localStorage?.setItem("cookie_consent", value);
+    setCookieConsent(value as CookieConsent);
     app?.setCookieConsent(value);
     setConsent(value);
   };

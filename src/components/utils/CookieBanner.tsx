@@ -2,16 +2,7 @@
 
 import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../../lib/AppProvider";
-
-type WindowWithPosthog = typeof globalThis & {
-  posthog?: {
-    opt_in_capturing: () => void;
-    opt_out_capturing: () => void;
-    capture: (event: string) => void;
-  };
-};
-
-const win = globalThis as WindowWithPosthog;
+import { getCookieConsent, setCookieConsent } from "../../lib/consent";
 
 type CookieBannerProps = Readonly<{
   /** When set with `onCookieConsentChange`, consent is owned by the parent (e.g. ConsentChatbaseIsland). */
@@ -32,8 +23,7 @@ export default function CookieBanner({
 
   useEffect(() => {
     if (controlled) return;
-    if (typeof globalThis.localStorage === "undefined") return;
-    setLocalConsent(globalThis.localStorage.getItem("cookie_consent"));
+    setLocalConsent(getCookieConsent());
   }, [controlled]);
 
   const cookieConsent = controlled
@@ -71,14 +61,13 @@ export default function CookieBanner({
     };
   }, [cookieConsent]);
 
+  // SPA-764: PostHog, the Meta Pixel and the chat follow the choice
+  // (components/Consent.astro); a reject also deletes what they stored.
   const accept = () => {
-    win.posthog?.opt_in_capturing();
-    win.posthog?.capture("$pageview");
-
     if (onCookieConsentChange) {
       onCookieConsentChange("accepted");
     } else {
-      globalThis.localStorage?.setItem("cookie_consent", "accepted");
+      setCookieConsent("accepted");
       app?.setCookieConsent("accepted");
       setLocalConsent("accepted");
     }
@@ -86,12 +75,10 @@ export default function CookieBanner({
   };
 
   const reject = () => {
-    win.posthog?.opt_out_capturing();
-
     if (onCookieConsentChange) {
       onCookieConsentChange("rejected");
     } else {
-      globalThis.localStorage?.setItem("cookie_consent", "rejected");
+      setCookieConsent("rejected");
       app?.setCookieConsent("rejected");
       setLocalConsent("rejected");
     }
@@ -99,21 +86,31 @@ export default function CookieBanner({
   };
 
   return (
+    // Non-modal dialog: it doesn't take focus or block the page, but screen
+    // readers announce it as a named region they can find and act on.
     <div
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="cookie-banner-title"
+      aria-describedby="cookie-banner-description"
+      aria-hidden={visible ? undefined : true}
       className={`cookie-banner ${visible ? "show" : ""} ${atBottom ? "inverted" : ""}`}
     >
-      <p>
+      <h2 id="cookie-banner-title" className="sr-only">
+        Cookie preferences
+      </h2>
+      <p id="cookie-banner-description">
         We use cookies to improve your experience and analyze site traffic.
         Choose whether to allow optional cookies or view our{" "}
         <a href="/privacy-policy">Privacy Policy</a> to learn more.
       </p>
 
       <div className="actions">
-        <button type="button" className="reject" onClick={reject}>
+        <button type="button" className="reject" aria-label="Reject optional cookies" onClick={reject}>
           Reject
         </button>
 
-        <button type="button" className="accept" onClick={accept}>
+        <button type="button" className="accept" aria-label="Accept all cookies" onClick={accept}>
           Accept
         </button>
       </div>

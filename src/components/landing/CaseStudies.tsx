@@ -84,9 +84,9 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
   return (
     <section className="bg-base ">
       <div className="px-6 lg:px-16 mt-16 lg:mt-28 mb-16 ">
-        <h1 className="text-largeBody md:text-heading1 text-left mb-4 text-left tracking-tight leading-tight">
+        <h2 className="font-display text-largeBody md:text-heading1 text-left mb-4 text-left tracking-tight leading-tight">
           Don't just take our word for it
-        </h1>
+        </h2>
 
         <p className="text-body md:text-heading2 text-text mb-12 text-left leading-relaxed lg:container">
           We partner with teams to ship software that holds up in production,
@@ -96,19 +96,24 @@ function CaseStudiesSection({ isMobile }: Readonly<{ isMobile: boolean }>) {
       </div>
 
       {/* Top row */}
-      <div className="relative mb-12 overflow-hidden [transform:translateZ(0)] isolate">
+      <div className="marquee relative mb-12 overflow-hidden [transform:translateZ(0)] isolate">
         <div className="animate-scroll-right gap-8">
-          {duplicatedStudies.map((study, index) => (
-            <CardComponent
-              key={`top-${study.id}-${index < caseStudies.length ? "a" : "b"}`}
-              study={study}
-            />
-          ))}
+          {duplicatedStudies.map((study, index) =>
+            index < caseStudies.length ? (
+              <CardComponent key={`top-${study.id}-a`} study={study} />
+            ) : (
+              // SPA-764: the second copy only makes the loop seamless; screen
+              // readers and Tab skip it so each testimonial is met once.
+              <div key={`top-${study.id}-b`} className="contents" aria-hidden="true" inert>
+                <CardComponent study={study} />
+              </div>
+            ),
+          )}
         </div>
       </div>
 
-      {/* Bottom row */}
-      <div className="relative overflow-hidden [transform:translateZ(0)] isolate">
+      {/* Bottom row: the same testimonials again, decorative only (SPA-764). */}
+      <div className="marquee marquee-copy relative overflow-hidden [transform:translateZ(0)] isolate" aria-hidden="true" inert>
         <div className="animate-scroll-left gap-8">
           {duplicatedStudies.map((study, index) => (
             <CardComponent

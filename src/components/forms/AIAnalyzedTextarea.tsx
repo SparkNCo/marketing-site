@@ -16,6 +16,11 @@ type Props<T extends Record<string, boolean>> = {
   readOnly?: boolean;
   className?: string;
   rows?: number;
+  id?: string;
+  required?: boolean;
+  describedBy?: string;
+  // SPA-782: PostHog attributes for the textarea (lib/posthog).
+  phProps?: Record<string, string>;
 };
 
 export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
@@ -30,6 +35,10 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   readOnly = false,
   className = "",
   rows,
+  id,
+  required = false,
+  describedBy,
+  phProps,
 }: Readonly<Props<T>>) {
   const [loading, setLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -99,12 +108,16 @@ export function AIAnalyzedTextarea<T extends Record<string, boolean>>({
   return (
     <div className="relative">
       <textarea
+        id={id}
+        aria-required={required || undefined}
+        aria-describedby={describedBy}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         readOnly={readOnly}
         disabled={readOnly}
         rows={rows}
+        {...phProps}
         className={`w-full min-h-48 bg-white px-4 pt-4 pb-8 text-body focus:outline-none focus:ring-2 focus:ring-accentOne resize-none disabled:cursor-default disabled:opacity-70 ${className}`}
       />
 

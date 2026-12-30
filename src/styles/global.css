@@ -127,6 +127,44 @@ h2,
   animation: scroll-left 90s linear infinite;
 }
 
+/* SPA-764 (WCAG 2.2.2): the case-study marquee stops while hovered or focused. */
+.marquee:hover > .animate-scroll-right,
+.marquee:hover > .animate-scroll-left,
+.marquee:focus-within > .animate-scroll-right,
+.marquee:focus-within > .animate-scroll-left {
+  animation-play-state: paused;
+}
+
+/* SPA-764: visitors who ask for reduced motion get no looping or sliding
+   animation (marquee, pixel squares, loaders, cursor blink). The case-study
+   marquee becomes one row they can scroll themselves; everyone else sees no
+   change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee {
+    overflow-x: auto !important;
+  }
+
+  .marquee-copy {
+    display: none;
+  }
+
+  .animate-scroll-right,
+  .animate-scroll-left {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 @keyframes loading-dot {
   0% {
     transform: translateX(120%) scale(0.9);
@@ -324,6 +362,18 @@ h2,
   filter: brightness(0.96);
 }
 
+/* SPA-764: visible keyboard focus on the banner's buttons and link. */
+.cookie-banner button:focus-visible,
+.cookie-banner p a:focus-visible {
+  outline: 2px solid var(--neutralOne);
+  outline-offset: 3px;
+}
+
+.cookie-banner.inverted button:focus-visible,
+.cookie-banner.inverted p a:focus-visible {
+  outline-color: var(--text);
+}
+
 .cookie-banner.inverted {
   background: var(--base);
   color: var(--text);
@@ -358,4 +408,25 @@ h2,
   .cookie-banner button {
     flex: 1;
   }
+}
+
+/* SPA-764: skip link, off screen until it gets keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--text);
+  color: var(--neutralOne);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--accentOne);
+  outline-offset: 2px;
 }

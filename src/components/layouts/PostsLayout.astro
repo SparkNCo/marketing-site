@@ -1,4 +1,6 @@
 ---
+import Consent from "../Consent.astro";
+import SkipLink from "../SkipLink.astro";
 import MetaPixel from "../MetaPixel.astro";
 import Theme from "./Theme.astro";
 import Posthog from "../posthog.astro";
@@ -15,6 +17,7 @@ const location = Astro.url.pathname;
 
 <html lang="en">
   <head>
+    <Consent />
     <Theme />
     <link rel="icon" type="image/svg+xml" href="/buildwithsparkSvg1.svg" />
     <Posthog />
@@ -37,6 +40,7 @@ const location = Astro.url.pathname;
   </head>
 
   <body class="bg-base">
+    <SkipLink />
     <slot />
     <CookieBanner client:load />
   </body>

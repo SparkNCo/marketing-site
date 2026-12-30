@@ -1,7 +1,9 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
+import { prefersReducedMotion } from "../../lib/reducedMotion";
 import type { HeroSectionProps } from "../utils/interfaces";
 import type { EngagementPath } from "./engagementPath";
+import { phAttrs, phSlug } from "../../lib/posthog";
 
 const PATHS = [
   {
@@ -151,7 +153,19 @@ const HeroSection: React.FC<
 > = ({ setMode, selectedPath = null, onSelectPath }) => {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [locked, setLocked] = React.useState(false);
+  // SPA-764 (WCAG 2.2.2): the rotation pauses with the button, while the
+  // pointer or keyboard focus is in the hero, and never starts for visitors
+  // who ask for reduced motion.
+  const [paused, setPaused] = React.useState(false);
+  const [hovering, setHovering] = React.useState(false);
+  const [reduceMotion, setReduceMotion] = React.useState(false);
   const activePath = PATHS[activeIndex];
+
+  React.useEffect(() => {
+    setReduceMotion(prefersReducedMotion());
+  }, []);
+
+  const rotating = !locked && !paused && !reduceMotion;
 
   React.useEffect(() => {
     if (!selectedPath) return;
@@ -162,12 +176,12 @@ const HeroSection: React.FC<
   }, [selectedPath]);
 
   React.useEffect(() => {
-    if (locked) return;
+    if (!rotating || hovering) return;
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % PATHS.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [locked]);
+  }, [rotating, hovering]);
 
   const selectPath = (index: number) => {
     const path = PATHS[index];
@@ -177,13 +191,19 @@ const HeroSection: React.FC<
   };
 
   return (
-    <main
+    <section
       style={{ minHeight: "calc(100vh - 120px)" }}
       className="relative flex justify-center overflow-hidden bg-text px-6 pb-20 pt-8"
     >
       <section
         data-header="light"
         className="relative flex w-full max-w-[600px] flex-col items-center pb-16 text-center justify-center"
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+        onFocus={() => setHovering(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHovering(false);
+        }}
       >
         <div className="flex w-full flex-col items-center">
           <p className="mb-6 text-body leading-snug text-base ">
@@ -194,19 +214,28 @@ const HeroSection: React.FC<
             </span>
             AI-powered delivery
           </p>
-          <h1 className="text-left w-full font-display leading-tight tracking-tight text-neutralOne text-heading1">
-            The kind of software that...<br/>{" "}
+          <h1 className="mb-8 w-full font-display leading-tight tracking-tight text-neutralOne text-heading1">
+            <span className="block text-left">The kind of software that...</span>{" "}
+            <span aria-live={rotating ? "off" : "polite"} aria-atomic="true" className="block text-right">
+              <TypewriterHeadline text={activePath.headline} />
+            </span>
           </h1>
-          <h1
-            aria-live="polite"
-            aria-atomic="true"
-            className="mb-8 text-right w-full font-display leading-tight tracking-tight text-neutralOne text-heading1"
-          >
-            <TypewriterHeadline text={activePath.headline} />
-          </h1>
-          <p className="mb-4 w-full text-body text-left leading-snug text-base">
-            What can we help you with?
-          </p>
+          <div className="mb-4 flex w-full items-center justify-between gap-3">
+            <p className="text-body text-left leading-snug text-base">
+              What can we help you with?
+            </p>
+            {!locked && !reduceMotion && (
+              <button
+                type="button"
+                onClick={() => setPaused((value) => !value)}
+                aria-label={paused ? "Resume rotating examples" : "Pause rotating examples"}
+                className="inline-flex shrink-0 items-center gap-1.5 px-2 py-1 text-smalltext text-base/75 transition-colors hover:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base"
+              >
+                {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+                <span aria-hidden="true">{paused ? "Play" : "Pause"}</span>
+              </button>
+            )}
+          </div>
           {/* <div className="mb-10 flex items-center justify-center gap-5">
             {[
               { src: "/awsIcon.png", alt: "AWS" },
@@ -236,6 +265,7 @@ const HeroSection: React.FC<
                     type="button"
                     aria-pressed={selected}
                     onClick={() => selectPath(index)}
+                    {...phAttrs(`landing-hero-path-${phSlug(path.title)}`, path.title, "home")}
                     className={`flex-1 border-2 border-base px-3 py-4 text-center text-base transition-colors ${selected ? "bg-base text-text" : "bg-transparent text-base hover:bg-base hover:text-text"}`}
                   >
                     <span className="font-title text-body">{path.title}</span>
@@ -244,13 +274,14 @@ const HeroSection: React.FC<
               })}
             </div>
             <div className="flex flex-col gap-4 border-2 border-base bg-base px-5 py-4 text-left font-body text-body leading-snug text-text md:flex-row md:items-center mb-10 lg:mb-0">
-              <p aria-live="polite" className="flex-1">
+              <p aria-live={rotating ? "off" : "polite"} className="flex-1">
                 {activePath.description}
               </p>
               <button
                 type="button"
                 onClick={() => setMode?.("form")}
-                className="w-full bg-accentOne px-4 py-3 text-center font-title text-body text-base transition-opacity hover:opacity-90 md:hidden"
+                {...phAttrs("landing-hero-start-mobile", "Let's Go", "home")}
+                className="w-full bg-accentOne px-4 py-3 text-center font-title text-body text-text transition-opacity hover:opacity-90 md:hidden"
               >
                 Let's Go
               </button>
@@ -258,7 +289,8 @@ const HeroSection: React.FC<
                 type="button"
                 aria-label="Continue"
                 onClick={() => setMode?.("form")}
-                className="hidden shrink-0 bg-accentOne p-2 text-base transition-opacity hover:opacity-90 md:inline-flex"
+                {...phAttrs("landing-hero-start", "Continue", "home")}
+                className="hidden shrink-0 bg-accentOne p-2 text-text transition-opacity hover:opacity-90 md:inline-flex"
               >
                 <ArrowRight className="size-6" aria-hidden="true" />
               </button>
@@ -266,7 +298,7 @@ const HeroSection: React.FC<
           </div>
         </div>
       </section>
-    </main>
+    </section>
   );
 };
 

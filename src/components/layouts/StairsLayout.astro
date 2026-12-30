@@ -1,4 +1,6 @@
 ---
+import Consent from "../Consent.astro";
+import SkipLink from "../SkipLink.astro";
 import MetaPixel from "../MetaPixel.astro";
 import Theme from "./Theme.astro";
 import Stairs from "../animation/StairsAstro";
@@ -18,6 +20,7 @@ const hideChat =
 
 <html lang="en">
   <head>
+    <Consent />
     <!-- Must come first: browsers only honour it within the first 1024 bytes,
          otherwise characters like … and — show up garbled. -->
     <Theme />
@@ -41,6 +44,7 @@ const hideChat =
   </head>
 
   <body class="bg-base">
+    <SkipLink />
     <Stairs location="{location}" client:load>
       <slot />
       <ConsentChatbaseIsland client:load hideChat={hideChat} />

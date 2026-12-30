@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "./api";
+import { phAttrs, phSlug } from "../../lib/posthog";
 import type { Finding, IdeaResults, OfferInfo, Results, TechnicalResults } from "./types";
 
 const STAGE_COPY: Record<TechnicalResults["stage"], string> = {
@@ -9,15 +10,15 @@ const STAGE_COPY: Record<TechnicalResults["stage"], string> = {
 };
 
 const STATUS: Record<string, { label: string; className: string }> = {
-  good: { label: "Good", className: "text-emerald-400 border-emerald-400/40" },
-  gap: { label: "Gap", className: "text-neutralOne border-accentOne/50" },
-  blind_spot: { label: "Blind spot", className: "text-yellow-300 border-yellow-300/40" },
+  good: { label: "Good", className: "text-emerald-800 border-emerald-800/50" },
+  gap: { label: "Gap", className: "text-text border-accentOne/50" },
+  blind_spot: { label: "Blind spot", className: "text-yellow-800 border-yellow-800/50" },
 };
 
 const buttonClass =
-  "px-5 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-neutralOne transition-colors disabled:opacity-50";
+  "px-5 py-3 border-2 border-text text-smalltext font-semibold text-text hover:border-accentOne hover:text-text transition-colors disabled:opacity-50";
 const primaryButtonClass =
-  "px-5 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-5 py-3 bg-accentOne text-smalltext font-bold text-text hover:opacity-90 transition-opacity disabled:opacity-50";
 
 function Section({ title, children }: Readonly<{ title: string; children: React.ReactNode }>) {
   return (
@@ -66,6 +67,7 @@ function ConfirmEmail({ reviewId, initialEmail }: Readonly<{ reviewId: string; i
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-label="Email for your report"
+          {...phAttrs("assessment-results-email", "Email for your report", "results")}
         />
       ) : (
         <p className="text-body text-text">
@@ -73,16 +75,27 @@ function ConfirmEmail({ reviewId, initialEmail }: Readonly<{ reviewId: string; i
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={primaryButtonClass} onClick={confirm} disabled={state === "sending" || !email.trim()}>
+        <button
+          type="button"
+          className={primaryButtonClass}
+          onClick={confirm}
+          disabled={state === "sending" || !email.trim()}
+          {...phAttrs("assessment-results-confirm-email", editing ? "Send to this email" : "Confirm", "results")}
+        >
           {state === "sending" ? "Sending…" : editing ? "Send to this email" : "Confirm"}
         </button>
         {!editing && (
-          <button type="button" className={buttonClass} onClick={() => setEditing(true)}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={() => setEditing(true)}
+            {...phAttrs("assessment-results-edit-email", "Edit email", "results")}
+          >
             Edit email
           </button>
         )}
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-800">{error}</p>}
     </div>
   );
 }
@@ -107,7 +120,12 @@ function FindingCard({ finding }: Readonly<{ finding: Finding }>) {
       <div className="space-y-2">
         <p className="text-sm text-text/75">Fix prompt — paste into Cursor, Lovable or Claude:</p>
         <pre className="whitespace-pre-wrap bg-text/5 p-3 text-sm text-text/75">{finding.fixPrompt}</pre>
-        <button type="button" className="text-sm font-semibold text-neutralOne hover:underline" onClick={copy}>
+        <button
+          type="button"
+          className="text-sm font-semibold text-text hover:underline"
+          onClick={copy}
+          {...phAttrs(`assessment-results-copy-prompt-${phSlug(finding.id)}`, "Copy prompt", "results")}
+        >
           {copied ? "Copied" : "Copy prompt"}
         </button>
       </div>
@@ -127,9 +145,14 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
     <section className="space-y-5 bg-text/5 p-6 md:p-8">
       <p className="text-body text-text md:text-heading2">{results.invite}</p>
       <div className="space-y-2">
-        <h3 className="text-body font-bold text-neutralOne">{primary.title}</h3>
+        <h3 className="text-body font-bold text-text">{primary.title}</h3>
         <p className="text-smalltext text-text/75">{primary.description}</p>
-        <button type="button" className={primaryButtonClass} onClick={() => book(primary)}>
+        <button
+          type="button"
+          className={primaryButtonClass}
+          onClick={() => book(primary)}
+          {...phAttrs(`assessment-results-book-${phSlug(primary.id)}`, "Book a time", "results")}
+        >
           Book a time
         </button>
       </div>
@@ -140,7 +163,12 @@ function Invite({ results, reviewId }: Readonly<{ results: Results; reviewId: st
               <p className="text-smalltext text-text/75">
                 <span className="font-semibold text-text">{offer.title}</span> — {offer.description}
               </p>
-              <button type="button" className={buttonClass} onClick={() => book(offer)}>
+              <button
+                type="button"
+                className={buttonClass}
+                onClick={() => book(offer)}
+                {...phAttrs(`assessment-results-book-${phSlug(offer.id)}`, "Book", "results")}
+              >
                 Book
               </button>
             </div>
@@ -161,7 +189,7 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
     <>
       <header className="space-y-2">
         <p className="text-smalltext uppercase tracking-[0.2em] text-text/75">{STAGE_COPY[results.stage]}</p>
-        <p className="text-[64px] font-bold leading-none text-neutralOne md:text-[88px]">
+        <p className="text-[64px] font-bold leading-none text-text md:text-[88px]">
           {result.overall}
           <span className="text-heading2 text-accentTwo">/100</span>
         </p>
@@ -169,8 +197,8 @@ function TechnicalView({ results }: Readonly<{ results: TechnicalResults }>) {
       </header>
 
       {result.flags.length > 0 && (
-        <section className="space-y-3 border-2 border-red-400/60 p-5">
-          <h2 className="text-heading2 font-bold text-red-300">Critical issues</h2>
+        <section className="space-y-3 border-2 border-red-800/60 p-5">
+          <h2 className="text-heading2 font-bold text-red-800">Critical issues</h2>
           <ul className="list-disc space-y-1 pl-5 text-body text-text">
             {result.flags.map((f) => (
               <li key={f.id}>{f.title}</li>
@@ -269,7 +297,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
           {profile.tags.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label="Scope">
               {profile.tags.map((t) => (
-                <li key={t} className="border border-accentOne/50 px-3 py-1 text-sm font-semibold text-neutralOne">
+                <li key={t} className="border border-accentOne/50 px-3 py-1 text-sm font-semibold text-text">
                   {t}
                 </li>
               ))}
@@ -290,7 +318,7 @@ function ProductCard({ profile }: Readonly<{ profile: IdeaResults["profile"] }>)
                 {TONE[r.tone]?.label && <span className="sr-only">({TONE[r.tone]?.label})</span>}
               </dt>
               <dd
-                className={`whitespace-pre-line text-smalltext sm:pl-0 pl-5 ${r.tone === "warn" ? "font-semibold text-neutralOne" : "text-text"}`}
+                className={`whitespace-pre-line text-smalltext sm:pl-0 pl-5 ${r.tone === "warn" ? "font-semibold text-text" : "text-text"}`}
               >
                 {r.value}
               </dd>
@@ -320,7 +348,7 @@ function IdeaView({ results }: Readonly<{ results: IdeaResults }>) {
             <h3 className="text-body font-bold text-text">{g.title}</h3>
             <p className="text-smalltext text-text/75">{g.explanation}</p>
             <p className="text-smalltext text-text">
-              <span className="font-semibold text-neutralOne">Next step:</span> {g.nextStep}
+              <span className="font-semibold text-text">Next step:</span> {g.nextStep}
             </p>
           </article>
         ))}
@@ -345,7 +373,12 @@ function BookConsultTop({ results, reviewId }: Readonly<{ results: Results; revi
   return (
     <section className="flex flex-col gap-4 border border-accentOne/40 bg-accentOne/5 p-5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-body text-text">{text}</p>
-      <button type="button" className={`${primaryButtonClass} shrink-0`} onClick={book}>
+      <button
+        type="button"
+        className={`${primaryButtonClass} shrink-0`}
+        onClick={book}
+        {...phAttrs("assessment-results-free-consult", "Book a free consult", "results")}
+      >
         Book a free consult
       </button>
     </section>
@@ -380,10 +413,20 @@ function AgentsMd({ content }: Readonly<{ content: string }>) {
         Code, Codex, Copilot and other AI coding agents read it, so they follow these rules and know about the gaps above.
       </p>
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={primaryButtonClass} onClick={copy}>
+        <button
+          type="button"
+          className={primaryButtonClass}
+          onClick={copy}
+          {...phAttrs("assessment-results-copy-agents-md", "Copy AGENTS.md", "results")}
+        >
           {copied ? "Copied" : "Copy AGENTS.md"}
         </button>
-        <button type="button" className={buttonClass} onClick={download}>
+        <button
+          type="button"
+          className={buttonClass}
+          onClick={download}
+          {...phAttrs("assessment-results-download-agents-md", "Download AGENTS.md", "results")}
+        >
           Download
         </button>
       </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "../ui/button";
-import type { Slot } from "./CalendlyBooking";
+import { slotText, type Slot } from "./CalendlyBooking";
+import { phAttrs, phSlug } from "../../lib/posthog";
 
 export const MobileTimes = ({
   slots,
@@ -21,15 +22,18 @@ export const MobileTimes = ({
   return (
     <div className="flex flex-col gap-4 md:hidden">
       {/* GRID 2 rows */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3" role="group" aria-labelledby="booking-time-heading">
         {visibleSlots.map((slot) => (
           <button
             key={slot.start}
+            type="button"
+            aria-pressed={selectedSlot?.start === slot.start}
             onClick={() => setSelectedSlot(slot)}
+            {...phAttrs(`landing-calendar-time-${phSlug(slot.start)}-mobile`, slotText(slot), "calendar")}
             className={`border-2 px-3 py-3 text-smalltext font-body transition-colors ${
               selectedSlot?.start === slot.start
-                ? "border-accentOne bg-accentOne font-semibold text-base"
-                : "border-accentThree/70 text-text hover:border-accentOne hover:text-neutralOne"
+                ? "border-accentOne bg-accentOne font-semibold text-text"
+                : "border-accentThree/70 text-text hover:border-accentOne hover:text-text"
             }`}
           >
             {new Date(slot.start).toLocaleTimeString([], {
@@ -52,23 +56,27 @@ export const MobileTimes = ({
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
           disabled={!canGoPrev}
+          aria-label="Earlier times"
           onClick={() => setTimeOffset((prev) => Math.max(0, prev - 6))}
+          {...phAttrs("landing-calendar-times-prev-mobile", "Previous times", "calendar")}
         >
-          &lt;
+          <span aria-hidden="true">&lt;</span>
         </Button>
 
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-neutralOne"
+          className="rounded-none border-2 border-text bg-transparent text-text shadow-none hover:border-accentOne hover:bg-transparent hover:text-text"
           disabled={!canGoNext}
+          aria-label="Later times"
           onClick={() =>
             setTimeOffset((prev) => (prev + 6 < slots.length ? prev + 6 : prev))
           }
+          {...phAttrs("landing-calendar-times-next-mobile", "Next times", "calendar")}
         >
-          &gt;
+          <span aria-hidden="true">&gt;</span>
         </Button>
       </div>
     </div>

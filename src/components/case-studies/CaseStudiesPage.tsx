@@ -223,8 +223,8 @@ function CaseStudyMeta({
   dense?: boolean;
 }>) {
   const labelClass = dense
-    ? "text-smalltext text-neutralOne font-semibold uppercase tracking-wide"
-    : "text-smalltext md:text-body text-neutralOne font-semibold uppercase tracking-wide";
+    ? "text-smalltext text-accentOne font-semibold uppercase tracking-wide"
+    : "text-smalltext md:text-body text-accentOne font-semibold uppercase tracking-wide";
   const valueClass = dense
     ? "text-smalltext text-text/75"
     : "text-body text-text/75";
@@ -298,7 +298,7 @@ function Testimonial({
         className={`mt-3 text-smalltext font-semibold text-text ${compact ? "" : "md:text-body"}`}
       >
         {author},{" "}
-        <span className="text-neutralOne font-semibold">{role}</span>
+        <span className="text-accentOne font-semibold">{role}</span>
       </figcaption>
     </figure>
   );

@@ -6,7 +6,7 @@ type DonutChatSectionProps = {
 
 export default function DonutChatSection({ setMode }: Readonly<DonutChatSectionProps>) {
   return (
-    <main className="relative overflow-hidden">
+    <section className="relative overflow-hidden">
       {/* Background grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
@@ -29,6 +29,6 @@ export default function DonutChatSection({ setMode }: Readonly<DonutChatSectionP
         <SDLCDonutChart setMode={setMode} />
 
       </div>
-    </main>
+    </section>
   );
 }

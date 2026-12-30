@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import "../../../../lib/reducedMotion";
 import EmailCapture from "../../../ui/EmailTemplate/EmailInput";
 import { cn } from "./utils";
 
@@ -729,7 +730,7 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
             "relative overflow-hidden px-8 py-3 font-semibold transition-all",
             isComplete
               ? "bg-text text-text hover:bg-text/80"
-              : "bg-accentOne text-base hover:brightness-110",
+              : "bg-accentThree text-neutralOne hover:brightness-110",
           )}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -756,17 +757,18 @@ export function SDLCDonutChart({ setMode }: Readonly<SDLCDonutChartProps>) {
           "lg:max-w-none lg:w-2/5 lg:items-start lg:px-0 lg:pr-8 lg:text-left",
         )}
       >
-        <h1 className="text-largeBody md:text-heading1 text-center mt-12 md:mt-0 tracking-tight text-text leading-tight">
+        <h2 className="font-display text-largeBody md:text-heading1 text-center mt-12 md:mt-0 tracking-tight text-text leading-tight">
           Ready for launch?
-        </h1>
+        </h2>
         <p className="text-body md:text-heading2 text-text mb-4">
           Prototypes and MVPs have never been easier, but are you ready for real users? Hover over the steps in the SDLC to see what you might be missing.
         </p>
         <EmailCapture
           containerClassName="w-full max-w-xl items-center lg:items-start"
           inputWrapperClassName="w-[260px] max-w-full sm:w-[320px] md:w-[378px]"
-          buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-base bg-text "
+          buttonClassName="w-[130px] h-[60px] self-center lg:self-start text-text bg-accentOne"
           onValidSubmit={() => setMode?.("form")}
+          phId="landing-sdlc-email"
         />
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { isAnswered, isShown } from "./conditions";
 import { QuestionField } from "./QuestionField";
+import { phAttrs } from "../../lib/posthog";
 import { Spinner } from "../ui/spinner";
 import type { AnswerValue, Answers, IdeaEnrichment, Question } from "./types";
 
@@ -19,9 +20,9 @@ export type ChecklistSection = {
 };
 
 const primaryButtonClass =
-  "px-6 py-3 bg-accentOne text-smalltext font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50";
+  "px-6 py-3 bg-accentOne text-smalltext font-bold text-text hover:opacity-90 transition-opacity disabled:opacity-50";
 const backButtonClass =
-  "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:text-neutralOne transition-colors";
+  "inline-flex items-center gap-2 text-smalltext font-semibold text-text/75 hover:underline underline-offset-4";
 
 // `shown` is every question on screen, including optional ones. `total` is
 // the required ones (or all of them, when none are required): that's what
@@ -129,7 +130,12 @@ export function ChecklistHome({
             From there, you can book 30 minutes with us to walk you through your report and review your codebase.
           </p>
           {nextSection ? (
-            <button type="button" className={primaryButtonClass} onClick={() => onOpen(nextSection.key)}>
+            <button
+              type="button"
+              className={primaryButtonClass}
+              onClick={() => onOpen(nextSection.key)}
+              {...phAttrs("assessment-checklist-start", "Ready to get started?", "checklist")}
+            >
                Ready to get started?
             </button>
           ) : null}
@@ -145,7 +151,13 @@ export function ChecklistHome({
               See your score, what to fix first, and an AGENTS.md file for your repository.
             </p>
           </div>
-          <button type="button" className={`${primaryButtonClass} inline-flex shrink-0 items-center gap-2`} onClick={onResults} disabled={loadingResults}>
+          <button
+            type="button"
+            className={`${primaryButtonClass} inline-flex shrink-0 items-center gap-2`}
+            onClick={onResults}
+            disabled={loadingResults}
+            {...phAttrs("assessment-checklist-results", "See my results", "checklist")}
+          >
             {loadingResults && <Spinner className="size-4" />}
             {loadingResults ? "Building your report…" : "See my results"}
           </button>
@@ -163,7 +175,7 @@ export function ChecklistHome({
             Table of contents
           </h2>
           <span className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-accentThree font-bold/75">
-            {updating && <Spinner className="size-3.5 text-neutralOne" />}
+            {updating && <Spinner className="size-3.5 text-accentOne" />}
             {updating ? "Updating your checklist…" : `${pad(sections.length)} topics`}
           </span>
         </div>
@@ -175,6 +187,7 @@ export function ChecklistHome({
                 <button
                   type="button"
                   onClick={() => onOpen(s.key)}
+                  {...phAttrs(`assessment-checklist-open-${s.key}`, s.title, "checklist")}
                   className="group flex w-full items-center gap-4 border border-text/15 bg-neutralOne px-5 py-4 text-left transition-colors hover:border-accentOne"
                 >
                   <span className="text-smalltext font-semibold text-accentTwo">{pad(i + 1)}</span>
@@ -182,7 +195,7 @@ export function ChecklistHome({
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-body font-semibold text-text group-hover:text-accentOne">{s.title}</span>
                       {newKeys.has(s.key) && (
-                        <span className="bg-accentOne px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-base">
+                        <span className="bg-accentThree px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-neutralOne">
                           {newKeys.get(s.key)}
                         </span>
                       )}
@@ -194,7 +207,7 @@ export function ChecklistHome({
                   </span>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-sm font-semibold ${
-                      p.done ? "bg-accentOne text-base" : "border border-text/20 text-text/75"
+                      p.done ? "bg-accentOne text-text" : "border border-text/20 text-text/75"
                     }`}
                   >
                     {p.done && <CheckIcon />}
@@ -211,13 +224,19 @@ export function ChecklistHome({
       {/* Off-white with black text, so it stands out on the dark page. */}
       <aside className="flex flex-col gap-4 bg-text p-6 text-base sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm uppercase tracking-[0.2em] text-neutralOne">code scan and consult</p>
-          <h2 className="text-body font-bold text-base">Want a second set of eyes?</h2>
+          <p className="text-sm uppercase tracking-[0.2em] text-neutralTwo">code scan and consult</p>
+          <h2 className="text-body font-bold text-accentOne">Want a second set of eyes?</h2>
           <p className="text-smalltext text-base/80">
             Book a 30 minute call with a specialist who can review both your code and your business, and help guide you to your next step
           </p>
         </div>
-        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${primaryButtonClass} shrink-0 text-center`}>
+        <a
+          href={bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${primaryButtonClass} shrink-0 text-center`}
+          {...phAttrs("assessment-checklist-book-consult", "Book a consult", "checklist")}
+        >
           Book a consult
         </a>
       </aside>
@@ -251,10 +270,16 @@ export function SectionView({
 }: Readonly<SectionProps>) {
   const p = sectionProgress(section, answers);
   const shown = section.questions.filter((q) => isShown(q, answers));
+  const phStep = `module:${section.key}`;
 
   return (
     <section className="space-y-8" aria-labelledby="section-title">
-      <button type="button" className={backButtonClass} onClick={onBack}>
+      <button
+        type="button"
+        className={backButtonClass}
+        onClick={onBack}
+        {...phAttrs(`assessment-${section.key}-all-topics`, "All topics", phStep)}
+      >
         <Chevron left /> All topics
       </button>
 
@@ -288,19 +313,30 @@ export function SectionView({
               onChange={onChange}
               hint={enrichment?.questions[q.id]?.hint}
               placeholder={enrichment?.questions[q.id]?.placeholder}
+              phStep={phStep}
             />
           </li>
         ))}
       </ol>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-text/10 pt-6">
-        <button type="button" className={backButtonClass} onClick={onBack}>
+        <button
+          type="button"
+          className={backButtonClass}
+          onClick={onBack}
+          {...phAttrs(`assessment-${section.key}-back`, "Back to all topics", phStep)}
+        >
           <Chevron left /> Back to all topics
         </button>
         <div className="flex items-center gap-4">
           <span className="text-sm text-accentTwo">Progress saves automatically</span>
           {p.done && (
-            <button type="button" className={primaryButtonClass} onClick={onNext ?? onFinish}>
+            <button
+              type="button"
+              className={primaryButtonClass}
+              onClick={onNext ?? onFinish}
+              {...phAttrs(`assessment-${section.key}-${onNext ? "next" : "finish"}`, onNext ? "Next topic" : "Finish", phStep)}
+            >
               {onNext ? "Next topic" : "Finish"}
             </button>
           )}

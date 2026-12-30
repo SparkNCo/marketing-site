@@ -7,8 +7,8 @@ import { QuestionField } from "../technical-review/QuestionField";
 import { missingRequired, pageError } from "../technical-review/conditions";
 import type { AnswerValue, Question } from "../technical-review/types";
 import { continueButtonClass } from "../landing/components/NextFormButton";
+import { phAttrs } from "../../lib/posthog";
 
-// Same first page as /assessment (checklist intro).
 const INTRO_QUESTIONS: Question[] = [
   {
     id: "intro_email",
@@ -117,6 +117,9 @@ export function ContactForm({
             answers={answers}
             onChange={setAnswer}
             missing={missing.has(question.id)}
+            invalid={question.id === "intro_email" && validation === "Please enter a valid email."}
+            phStep="contact"
+            phPrefix="landing"
           />
         ))}
       </fieldset>
@@ -128,7 +131,12 @@ export function ContactForm({
       )}
 
       <div className="flex w-full items-center">
-        <button type="submit" disabled={saving} className={`${continueButtonClass} ml-auto`}>
+        <button
+          type="submit"
+          disabled={saving}
+          className={`${continueButtonClass} ml-auto`}
+          {...phAttrs("landing-contact-continue", "Continue", "contact")}
+        >
           {saving ? "Saving..." : "Continue"}
         </button>
       </div>

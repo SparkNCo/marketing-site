@@ -9,6 +9,7 @@ import { Slider } from "../ui/slider2";
 import { QuestionField } from "../technical-review/QuestionField";
 import type { AnswerValue, Question } from "../technical-review/types";
 import type { IntakePath } from "../landing/engagementPath";
+import { phAttrs, phInputAttrs } from "../../lib/posthog";
 import {
   EMPTY_ANALYSIS_BY_PATH,
   TIPS_BY_PATH,
@@ -156,11 +157,23 @@ export function ProductIdeaForm({
         }}
         missing={showMissing && !stage}
         columns={3}
+        phStep="product"
+        phPrefix="landing"
       />
+      {showMissing && !stage && (
+        <p role="alert" className="-mt-6 text-smalltext text-red-400">
+          Choose a stage to continue.
+        </p>
+      )}
 
       <div className="space-y-4">
-        <p className="text-body font-semibold text-text">{TEXTAREA_LABELS[path]}</p>
+        <label htmlFor="product-idea" className="block text-body font-semibold text-text">
+          {TEXTAREA_LABELS[path]}
+        </label>
         <AIAnalyzedTextarea
+          id="product-idea"
+          required
+          describedBy="product-idea-tips"
           value={productIdea}
           onChange={setProductIdea}
           endpoint={debounceEndpoint(path)}
@@ -169,6 +182,7 @@ export function ProductIdeaForm({
           placeholder=""
           wait={500}
           rows={4}
+          phProps={phInputAttrs("product-idea", TEXTAREA_LABELS[path], "product", "product_idea")}
           className="!min-h-24 resize-y text-smalltext text-text placeholder:text-text/75"
         />
         <div
@@ -181,7 +195,7 @@ export function ProductIdeaForm({
         >
           <div className="h-full bg-accentOne transition-all duration-300" style={{ width: `${progress}%` }} />
         </div>
-        <ul className="space-y-2">
+        <ul id="product-idea-tips" className="space-y-2">
           {tips.map((tip) => {
             const isDone = Boolean(analysis[tip.key as string]);
             return (
@@ -202,8 +216,12 @@ export function ProductIdeaForm({
             min={200}
             max={20000}
             step={200}
+            thumbLabels={["Minimum monthly budget", "Maximum monthly budget"]}
+            formatValue={(v) => `$${v.toLocaleString()}${v >= 20000 ? " or more" : ""} per month`}
             value={budgetRange}
             onValueChange={(value) => setBudgetRange(value as [number, number])}
+            {...phAttrs("landing-product-budget", "Projected Monthly Budget", "product")}
+            data-ph-capture-attribute-value={`${budgetRange[0]}-${budgetRange[1]}`}
           />
           <div className="flex items-center justify-between text-smalltext">
             <span className="font-bold text-text">${budgetRange[0].toLocaleString()}</span>
@@ -222,8 +240,12 @@ export function ProductIdeaForm({
             min={1}
             max={24}
             step={1}
+            thumbLabels={["Shortest timeline", "Longest timeline"]}
+            formatValue={(v) => `${v} month${v > 1 ? "s" : ""}${v >= 24 ? " or more" : ""}`}
             value={timelineRange}
             onValueChange={(value) => setTimelineRange(value as [number, number])}
+            {...phAttrs("landing-product-timeline", "Estimated Project Timeline", "product")}
+            data-ph-capture-attribute-value={`${timelineRange[0]}-${timelineRange[1]}`}
           />
           <div className="flex items-center justify-between text-smalltext">
             <span className="font-bold text-text">
@@ -243,6 +265,8 @@ export function ProductIdeaForm({
         onClick={handleNext}
         disabled={!canProceed}
         loading={saving}
+        phStep="product"
+        phId="landing-product"
       />
     </form>
   );

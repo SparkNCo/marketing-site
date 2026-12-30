@@ -2,6 +2,7 @@
 
 import type { FormStep } from "./interfaces";
 import { FORM_STEPS } from "./formPage";
+import { phAttrs } from "../../lib/posthog";
 
 type AnimatedStepperProps = Readonly<{
   currentStep: number;
@@ -10,7 +11,7 @@ type AnimatedStepperProps = Readonly<{
 }>;
 
 function stepClass(isActive: boolean, isCompleted: boolean) {
-  if (isActive) return "border-accentOne bg-accentOne text-base";
+  if (isActive) return "border-accentOne bg-accentOne text-text";
   if (isCompleted) return "border-accentOne text-accentOne";
   return "border-text/75 text-text/75";
 }
@@ -36,6 +37,7 @@ export default function AnimatedStepper(props: AnimatedStepperProps) {
               }}
               disabled={isDisabled}
               aria-current={isActive ? "step" : undefined}
+              {...phAttrs(`landing-stepper-${FORM_STEPS[index]}`, String(stepNumber), FORM_STEPS[props.currentStep])}
               className={`flex size-9 items-center justify-center border-2 text-smalltext font-semibold transition-transform duration-500 disabled:opacity-100 ${stepClass(isActive, isCompleted)} ${isActive ? "rotate-12" : ""}`}
             >
               {stepNumber}
